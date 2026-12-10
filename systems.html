@@ -212,33 +212,38 @@
         <span class="ic"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 00-4 12.7V17h8v-2.3A7 7 0 0012 2z"/></svg></span>
         <h2>The Answer in One Page</h2>
       </div>
-      <p><strong>The constraint on doubling isn’t how leads arrive. It’s what happens after they arrive.</strong> Every incident in the last 90 days came from the shared handling behind the intake routes — identity, per-channel consent, duplicate/update rules, and silent failures — not from the endpoints themselves.</p>
+      <p><strong>Let’s put “every partner conforms to a standard endpoint” to bed.</strong> High-value partners like Harbrook serve 30+ referral partners for a flat $150 fee — they have zero incentive to build for us, and we never want Clever’s growth sitting in another company’s engineering queue. If our one engineer spends <strong>90% of their time shipping custom integrations for high-converting partners</strong>, that’s a great use of their time.</p>
       <div class="callout">
         <span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        <p><strong>Position:</strong> Standardize everything we control. Translate only what we can’t control and is worth it. Worth-it partners jump the queue — except ahead of <strong>systemic compliance gaps</strong>.</p>
+        <p><strong>Guiding Strategy:</strong> Fix the overlapping data-model gaps first, prioritize Harbrook and gated high-value partners above almost everything else, automate bug maintenance via an AI incident-to-PR pipeline, and compress partner coordination loops.</p>
       </div>
 
       <div class="stat-strip">
-        <div><span class="ss-val"><em>$100–330k</em></span><span class="ss-lbl">Monthly revenue leaking silently</span></div>
-        <div><span class="ss-val">Oct 29</span><span class="ss-lbl">Harbrook live · 1 eng, 0 hires</span></div>
-        <div><span class="ss-val">44 → 45</span><span class="ss-lbl">Working pipeline · 20/20 tests</span></div>
+        <div><span class="ss-val"><em>90%</em></span><span class="ss-lbl">Target eng time on high-value builds</span></div>
+        <div><span class="ss-val">$100–330k</span><span class="ss-lbl">Monthly leak tackled via AI auto-fix</span></div>
+        <div><span class="ss-val">Oct 29</span><span class="ss-lbl">Harbrook live on shared data model</span></div>
       </div>
 
       <div class="ed-phases">
         <div class="ed-phase">
-          <div class="ep-tag">Phase 1 · Oct 2 – Oct 29</div>
-          <h3>Ship Harbrook on time, with the shared fixes it depends on</h3>
-          <p>Phone opt-outs + stop overwriting numbers, per-channel eligibility (our opt-out beats partner consent), updates treated as updates, and duplicate linking with partner credit — built once as shared capabilities so Harbrook and existing partners both benefit.</p>
-        </div>
-        <div class="ed-phase">
-          <div class="ep-tag">Phase 2 · November</div>
-          <h3>Finish plugging the silent leaks</h3>
-          <p>Silent-failure daily digest, email-only leads routed to digital concierge, automated phone-based identity rules, and a true lead record with a full decision audit trail.</p>
+          <div class="ep-tag">1 · Shared Foundation &amp; Data Model First (Weeks 0–2)</div>
+          <h3>Fix the overlapping issues that hit everyone — and unblock Harbrook</h3>
+          <p>Update the shared data model and compliance rules once: phone-level opt-outs (stop overwriting numbers), per-channel consent (our opt-out always beats partner consent), multi-contact &amp; update-event support, and duplicate linking with partner credit.</p>
         </div>
         <div class="ed-phase g">
-          <div class="ep-tag">Phase 3 · Dec – Jan</div>
-          <h3>Make partner onboarding cheap</h3>
-          <p>Extended standard endpoint v2 (consent, events, multiple people) required for our own landing pages and small partners; thin edge translation onto that same record for worth-it partners who won’t conform.</p>
+          <div class="ep-tag">2 · Harbrook &amp; High-Value Partners Above Almost Everything Else (Oct 29 + Ongoing)</div>
+          <h3>Ship Harbrook on time, backed by a Partner Valuation &amp; Priority Framework</h3>
+          <p>High-converting partners jump the queue so no external roadmap gates us. Pair this with a clear valuation framework (volume × conversion × value/lead) to decide which partners earn custom engineering — and in what order — while smaller partners stay on the standard endpoint.</p>
+        </div>
+        <div class="ed-phase">
+          <div class="ep-tag">3 · AI Incident-to-PR Pipeline &amp; Standardizing What We Control (November)</div>
+          <h3>Automate maintenance drag, fix the standard API, and govern Clever landing pages</h3>
+          <p>Pair same-day silent-failure alerts with an automated <strong>Incident → AI Research → Implement Fix → Open PR → Eng Review</strong> loop to recover lost revenue and protect eng time. Upgrade the standard endpoint (add consent, route no-phone leads) and enforce an extensible capture schema across all Clever-owned landing pages.</p>
+        </div>
+        <div class="ed-phase g">
+          <div class="ep-tag">4 · Compress Partner Coordination &amp; Custom Build Loops (Dec – Jan + Ongoing)</div>
+          <h3>Attack the real time sink in custom integrations: waiting on partners</h3>
+          <p>Most integration latency isn’t mapping code — it’s spec ambiguity, sandbox waits, and debugging back-and-forth. Combine cosmetic mapping configs with AI-drafted spec reviews/proposals, self-serve payload validators, and turnkey partner test kits to shrink end-to-end onboarding loops.</p>
         </div>
       </div>
     </section>
@@ -313,19 +318,25 @@
         <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span>
         <h2>The Position</h2>
       </div>
-      <p class="lead-in">Standardize everything we control. Translate only what we can’t control and is worth it.</p>
-      <p>When a partner clears the revenue bar, their integration jumps the queue — another company’s roadmap should never set our timeline. The one exception: <strong>systemic compliance gaps go first.</strong></p>
+      <p class="lead-in">Put “everyone conforms” to bed. Gate custom work by partner value — and keep 90% of eng time on revenue-generating builds.</p>
+      <p>Large partners like Harbrook already send one payload to 30+ referral partners for a flat $150 fee. They have little incentive to conform — and even if they agreed, we never want Clever’s growth sitting as a low-priority ticket on another company’s roadmap. Instead, we use a <strong>Partner Valuation &amp; Priority Framework</strong> to decide <em>who</em> gets custom work and <em>when</em> they jump the queue (with systemic compliance gaps as the only work that goes ahead).</p>
 
       <div class="tbl-wrap">
         <table class="tbl">
-          <thead><tr><th>Source Type</th><th>Policy</th></tr></thead>
+          <thead><tr><th>Tier / Source Type</th><th>Valuation &amp; Routing Policy</th><th>Priority Rule</th></tr></thead>
           <tbody>
-            <tr><td><strong>Our own pages</strong> (main site, landing pages)</td><td>Must use the standard required-field template (consent, email, zip). Zero exceptions; we control them.</td></tr>
-            <tr><td><strong>New small partners</strong></td><td>Must use the extended standard endpoint v2 (or form endpoint with required fields).</td></tr>
-            <tr><td><strong>Worth-it partners who won’t conform</strong> (Harbrook, existing 3, incoming lenders)</td><td>We build a thin edge translation onto the same standard lead record. Their eng queue never blocks ours.</td></tr>
-            <tr><td><strong>Small partners who won’t conform</strong></td><td>Standard endpoint or nothing — judged against partner-lead revenue bar set with Partnerships.</td></tr>
+            <tr><td><strong>Tier 1 · High-Value Custom</strong><br><span class="mono">Harbrook, Keyrock, incoming lenders</span></td><td>High expected monthly revenue (volume × conversion × value/lead) who won’t conform. We build a thin translation onto our shared data model.</td><td><span class="pill ok"><i></i>Jumps queue</span><br><span class="mono">Ranked by $/eng-day</span></td></tr>
+            <tr><td><strong>Tier 2 · Standard Endpoint</strong><br><span class="mono">Small / unproven partners</span></td><td>Must use upgraded standard endpoint (now capturing consent) or prove volume &amp; conversion before earning custom eng investment.</td><td><span class="pill blue"><i></i>Self-serve</span><br><span class="mono">Zero custom code</span></td></tr>
+            <tr><td><strong>Clever-Owned Properties</strong><br><span class="mono">Main site &amp; landing pages</span></td><td>100% in our control: enforce an extensible standard capture schema (consent, email, zip + modular fields for richer forms).</td><td><span class="pill warn"><i></i>Phase 3</span><br><span class="mono">After Harbrook + auto-fix</span></td></tr>
+            <tr><td><strong>Low-Value Non-Conforming</strong></td><td>Won’t conform and falls below the Partnerships revenue bar → standard endpoint or pass.</td><td><span class="pill mute"><i></i>Decline custom</span></td></tr>
           </tbody>
         </table>
+      </div>
+
+      <p class="sub-h">Two Force Multipliers That Keep 90% of Eng Time on Growth</p>
+      <div class="asks packet">
+        <div class="ask"><span class="n">AI</span><div class="at">Automated Incident → PR Pipeline</div><p>Drift alert triggers AI root-cause research against the retained payload, drafts the fix + regression test, and opens a review-ready PR — turning days-long outages into 15-minute eng reviews.</p></div>
+        <div class="ask"><span class="n">⚡</span><div class="at">Compressed Partner Feedback Loops</div><p>Because coordination (specs, sandbox access, testing, debugging) drives most custom build latency, we pair cosmetic configs with AI-drafted spec reviews, gap checklists, and self-serve payload validators.</p></div>
       </div>
 
       <div class="acc">
@@ -455,8 +466,8 @@
                 <tr class="hi"><td><strong>Wk 2</strong><br><span class="mono">Oct 12–16</span></td><td>F4 updates/events; F10 Harbrook endpoints (2xx &lt;10s async, idempotent, multi-person, loan officer excluded).</td><td><strong>Fri Oct 16 Checkpoint:</strong> Credit &amp; opt-out rules locked. On track or trigger fallback.</td></tr>
                 <tr><td><strong>Wk 3</strong><br><span class="mono">Oct 19–23</span></td><td>F6 duplicate linking + credit rule; Harbrook E2E in sandbox; minimum F3 (3 core signals) if room.</td><td>Concierge walkthrough (Kris) of linked leads, manual queue &amp; exceptions.</td></tr>
                 <tr><td><strong>Wk 4</strong><br><span class="mono">Oct 26–29</span></td><td>Sandbox bug buffer, backfill check on existing raw payloads. <strong>Thu Oct 29: Harbrook live.</strong></td><td>Go / no-go sign-off Wed Oct 28.</td></tr>
-                <tr><td><strong>Phase 2</strong><br><span class="mono">Nov 2–25</span></td><td>Full F3 silent-failure digest, F5 no-phone → digital flow, F8b automated phone matching, F7b full lead record, Brightside overflow.</td><td>Tasha agrees daily digest actions; Marcy + Kris finalize Brightside overflow.</td></tr>
-                <tr><td><strong>Phase 3</strong><br><span class="mono">Dec – Jan</span></td><td>F9 mapping-as-config + extended standard endpoint v2 + landing-page template; migrate existing 3 custom partners internally (zero ask of partners).</td><td>Marketing adopts landing-page template; onboard next 3–4 partners measuring time-to-live.</td></tr>
+                <tr><td><strong>Phase 2</strong><br><span class="mono">Nov 2–25</span></td><td>Full F3 drift alerts wired into <strong>Incident → AI Research → Fix → Open PR → Eng Review</strong> loop; F5 no-phone → digital flow; F8b phone identity; F7b full lead record; standard endpoint consent upgrade + Brightside overflow.</td><td>Tasha agrees daily digest actions; Marcy + Kris finalize Brightside overflow.</td></tr>
+                <tr><td><strong>Phase 3</strong><br><span class="mono">Dec – Jan</span></td><td>F9 cosmetic mapping configs + extensible standard endpoint v2 + Clever landing-page capture schema; AI-drafted partner spec reviews &amp; self-serve sandbox validator to compress coordination loops; migrate existing 3 custom partners internally.</td><td>Marketing adopts modular LP capture schema; Partnerships applies Value Gate to next 3–4 partners.</td></tr>
               </tbody>
             </table>
           </div>
