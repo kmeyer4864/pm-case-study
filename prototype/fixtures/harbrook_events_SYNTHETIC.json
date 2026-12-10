@@ -1,0 +1,18 @@
+[
+  {
+    "_note": "SYNTHETIC: not from the packet. Shaped on the event example in Harbrook_Referral_Partner_API_v3.md to exercise update handling.",
+    "event_id": "HHL-E-SYN-001",
+    "referral_id": "HHL-R-000202",
+    "type": "referral.target_area_changed",
+    "occurred_at": "2026-10-01T21:30:00Z",
+    "changes": { "target_area": { "city": "Charlotte", "state": "NC", "postalCode": "28203" } }
+  },
+  {
+    "_note": "SYNTHETIC retry: Harbrook re-sends the same event_id when it gets no 2xx within 10s.",
+    "event_id": "HHL-E-SYN-001",
+    "referral_id": "HHL-R-000202",
+    "type": "referral.target_area_changed",
+    "occurred_at": "2026-10-01T21:30:00Z",
+    "changes": { "target_area": { "city": "Charlotte", "state": "NC", "postalCode": "28203" } }
+  }
+]

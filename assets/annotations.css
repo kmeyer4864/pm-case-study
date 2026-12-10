@@ -1,0 +1,145 @@
+/* ============================================================
+   Hand annotations — sticky note + "sharpie" arrow geometry
+   ------------------------------------------------------------
+   WHY THIS IS ITS OWN FILE
+   site.css was overwritten three times in one session by a parallel agent
+   writing the whole file from a stale snapshot, each time reverting these
+   rules (arrow box, shaft weight, dash length, chevron head, note type).
+   Loading them AFTER site.css means such an overwrite can no longer win:
+   identical selectors, later source order.
+
+   GEOMETRY IS AN INVARIANT, NOT A TASTE CHOICE. Verified across 14 widths by
+   tools/check-annotations.mjs. Every offset below is a constant relative to a
+   CENTRE (the note's rotation origin, the card's centre line). Do not convert
+   any of them to vw/%/edge offsets — that reintroduces the original bug, where
+   rotation turned a fluid horizontal lever arm into viewport-dependent
+   vertical error and the arrowhead sat outside the card at every width.
+     apex_x = noteCentre - 18 + 48 = noteCentre + 30 = cardCentre
+     apex_y = noteTop + 8 - 92 + 10 = noteTop - 74    (17px inside the card)
+     tail   = noteCentre - 12, noteTop + 4            (on the note, all widths)
+   ============================================================ */
+
+.postit .sharpie{position:absolute;left:calc(50% - 18px);bottom:calc(100% - 8px);
+  width:60px;height:92px;overflow:visible}
+
+.postit .sharpie .shaft{fill:none;stroke:#F0A11B;stroke-width:3;stroke-linecap:round;
+  vector-effect:non-scaling-stroke;stroke-dasharray:110;stroke-dashoffset:110;
+  transition:stroke-dashoffset .95s cubic-bezier(.42,.02,.3,1) .7s}
+
+/* Open chevron drawn as two subpaths from the apex. It must be STROKED —
+   a fill-only rule gives it zero area and the arrowhead vanishes silently.
+   The first coordinate pair of its `d` is the apex; the gate reads it. */
+.postit .sharpie .head{fill:none;stroke:#F0A11B;stroke-width:3;stroke-linecap:round;
+  stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:0;
+  transition:opacity .3s ease 1.55s}
+
+.prail.in .postit .sharpie .shaft{stroke-dashoffset:0}
+.prail.in .postit .sharpie .head{opacity:1}
+
+/* normal-type line on the note; the handwritten aside sits below it */
+.postit .plain{margin:0 0 9px;font-family:'Poppins',-apple-system,sans-serif;
+  font-size:clamp(11.5px,.92vw,13px);font-weight:600;line-height:1.36;color:#6B4A0B;
+  letter-spacing:-0.012em}
+.postit .plain em{font-style:italic}
+
+/* Re-declared here on purpose: because this file loads after site.css, the plain
+   rule above would otherwise beat site.css's stacked-layout `display:none`. */
+@media(max-width:1080px){.postit .sharpie{display:none}}
+
+@media (prefers-reduced-motion: reduce){
+  .postit .sharpie .shaft{stroke-dashoffset:0!important}
+  .postit .sharpie .head{opacity:1!important}
+}
+
+/* ============================================================
+   RECOMMENDED-TRACK FLAG (#trials) — note column + sharpie arrow
+   ------------------------------------------------------------
+   WHAT CHANGED AND WHY
+   The note used to sit in a 218px band wedged between the section header and
+   the cards (.trial-grid.has-rec{margin-top:clamp(176px,23vh,248px)}), which
+   pushed the cards down by ~185px relative to the same page without a
+   recommendation. The band was dead space, the cards no longer sat under the
+   copy, and the arrow had to travel sideways across it. The note now lives in
+   a reserved column to the RIGHT of the section header — space that was empty
+   in both variants — and the cards keep their normal flush margin either way.
+
+   THE ONE INVARIANT: HORIZONTAL OFFSETS ARE PERCENTAGES, NOT PIXELS.
+   The arrow SVG is stretched to the .trial-grid width with
+   preserveAspectRatio="none", so an x of 400 in the viewBox is always 40% of
+   the grid. The 2-up grid puts the card centres at ~24.2% and ~75.8% at every
+   desktop width (gap/width stays near 3% from 810px to 1052px of content), so
+   percentage x-coords track the cards for free. Giving the note a px or
+   clamp() width breaks exactly that: the tail's x-fraction would then move
+   with the viewport while the path's would not — the original arrowhead bug,
+   reintroduced. Keep .note width in %.
+
+   VERTICAL IS PIXELS, ON PURPOSE. Container height == viewBox height (220), so
+   1 user unit = 1px and the container's bottom edge is pinned 4px above the
+   card tops. That makes the card's top edge the constant y=224 in path space,
+   which is what lets the apex sit a fixed 12px inside the card at every width.
+   Change .recflag height and you must change the viewBox in index.html and
+   every y in both paths.
+
+   THE SHAFT STARTS BEHIND THE NOTE (y=118), not at its bottom edge. The
+   handwriting rewraps from 5 to 6 lines across the width sweep, so the note's
+   bottom edge is not a fixed y — anchoring the tail to it floats the tail off
+   the note at some widths. Starting under the note (which paints on top: it
+   follows the svg in the DOM) is height-independent.
+   ============================================================ */
+
+/* cards stay flush under the copy in both variants — see above */
+.trial-grid.has-rec{margin-top:clamp(22px,3vh,34px)}
+
+/* reserve the right-hand column for the note. Scoped to #trials + .has-rec so
+   the no-recommendation variant keeps the full 840px measure. site.js adds
+   .has-rec to #trials. */
+@media(min-width:901px){
+  #trials.has-rec .section-hd{max-width:56%}
+}
+
+.recflag{position:absolute;left:0;right:0;bottom:calc(100% + 4px);height:232px;
+  z-index:8;pointer-events:none}
+.recflag svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.recflag .shaft{fill:none;stroke:#F0A11B;stroke-width:7;stroke-linecap:round;
+  vector-effect:non-scaling-stroke;stroke-dasharray:226;stroke-dashoffset:226;  /* == shaft getTotalLength()+5 (measured 220.5); far above the length stalls the draw-on */
+  transition:stroke-dashoffset 1.05s cubic-bezier(.42,.02,.3,1) .5s}
+/* Open chevron, not a filled triangle, and STROKED — a fill-only rule on a
+   path with no Z gives it zero area and the head vanishes silently (same trap
+   as .postit above). Same 7px weight as the shaft and sharing its end point,
+   so the two read as one continuous sharpie stroke. */
+.recflag .head{fill:none;stroke:#F0A11B;stroke-width:7;stroke-linecap:round;
+  stroke-linejoin:round;vector-effect:non-scaling-stroke;
+  opacity:0;transition:opacity .3s ease 1.5s}
+.trial-grid.in .recflag .shaft{stroke-dashoffset:0}
+.trial-grid.in .recflag .head{opacity:1}
+
+/* the note: right-anchored, width in % (see the invariant above) */
+.recflag .note{position:absolute;top:0;right:.55%;width:38%;
+  background:linear-gradient(168deg,#FFFAE0 0%,#FFF3C4 100%);
+  border-radius:3px;padding:15px 17px 17px;
+  box-shadow:0 14px 30px rgba(120,88,10,.22),0 2px 0 rgba(0,0,0,.04);
+  opacity:0;transform:translateY(14px) rotate(-4deg);
+  transition:opacity .6s ease .15s,transform .7s cubic-bezier(.22,1.3,.4,1) .15s}
+.trial-grid.in .recflag .note{opacity:1;transform:rotate(-3.4deg)}
+.recflag .note::before{content:"";position:absolute;left:26%;top:-11px;width:74px;height:20px;
+  background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.045);border-radius:2px;
+  transform:rotate(-3deg)}
+.recflag .note .txt{font-family:'Caveat',cursive;font-size:clamp(18px,1.42vw,19px);font-weight:600;
+  line-height:1.2;color:#7A4703;letter-spacing:0}
+
+/* stacked layout: the note becomes a normal block above the cards, no arrow */
+@media(max-width:900px){
+  .recflag{position:relative;left:auto;right:auto;bottom:auto;height:auto;
+    margin:0 0 18px;grid-column:1/-1}
+  /* site.js puts the recommended card LAST in the DOM because the side-by-side
+     layout needs it in the right-hand cell under the note. Stacked, the note is a
+     block at the top, so the recommended card has to come back up to sit directly
+     beneath it. This is the only place visual order differs from DOM order, and it
+     is two peer links, so nothing meaningful is resequenced. */
+  .trial-grid .recflag{order:-2}
+  .trial-grid .tcard.rec{order:-1}
+  .recflag svg{display:none}
+  .recflag .note{position:relative;top:auto;right:auto;width:auto;
+    opacity:1;transform:rotate(-1.4deg)}
+  .trial-grid.in .recflag .note{transform:rotate(-1.4deg)}
+}
