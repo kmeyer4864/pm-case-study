@@ -1686,13 +1686,13 @@
 
       <div class="scenarios-grid">
         <div class="scenario-col chosen">
-          <div class="scenario-kicker">1 · Before Oct 29 (~10–12 eng-days)</div>
+          <div class="scenario-kicker">1 · Plan A — Live Thu, Oct 29 (~18–19 eng-days)</div>
           <h4 class="scenario-title">Minimum Safe Harbrook (True Day-1 Blockers Only)</h4>
           <ul class="scenario-bullets">
-            <li><strong>Phone + email opt-out check &amp; stop overwriting phones:</strong> closes the email-only opt-out hole for Harbrook and every existing partner.<button class="cite" data-cite="11">11</button></li>
-            <li><strong>Per-channel consent where our opt-out always wins:</strong> stops Harbrook’s <code>text: true</code> from texting opted-out customers like Keisha Grant on Day 1.<button class="cite" data-cite="12">12</button></li>
-            <li><strong>Raw payload + retry log:</strong> additive log next to today’s database so Harbrook’s 5× retries never create duplicate deals.</li>
-            <li><strong>Harbrook’s 2 webhooks:</strong> respond in &lt;10s, handle borrower + co-borrower, never dial loan officers, and create 2 deals under 1 $150 fee for buy+sell referrals.</li>
+            <li><strong>Phone + email opt-out check &amp; stop overwriting phones (~2.5d):</strong> closes the email-only opt-out hole for Harbrook and every existing partner.<button class="cite" data-cite="11">11</button></li>
+            <li><strong>Per-channel consent &amp; person roles (~3d):</strong> stops Harbrook’s <code>text: true</code> from texting opted-out customers like Keisha Grant on Day 1, and separates loan officers from consumer leads.<button class="cite" data-cite="12">12</button></li>
+            <li><strong>Additive “Inbound Lead” + retry log (~2.5d):</strong> Stage-1 lead table next to today’s database so Harbrook’s 5× retries never create duplicate deals.</li>
+            <li><strong>Harbrook’s 2 webhooks (~10–11d):</strong> respond in &lt;10s, handle borrower + co-borrower, never dial loan officers, and create 2 deals under 1 $150 fee—<strong>live Thursday, Oct 29</strong>.</li>
           </ul>
         </div>
 
@@ -1825,9 +1825,9 @@
           <p class="scenario-body">Texts an opted-out co-borrower on the second test referral, risks dialing loan officers, and drops follow-up events. Hacking fixes into Harbrook-only code takes nearly the same time, fixes nothing for existing partners, and gets rewritten a month later.</p>
         </div>
         <div class="scenario-col chosen">
-          <div class="scenario-kicker">Chosen · Lowest Risk</div>
+          <div class="scenario-kicker">Chosen · Plan A Hits Oct 29</div>
           <h4 class="scenario-title">Minimum Safe Harbrook + Parallel Wait-Time Fixes</h4>
-          <p class="scenario-body">Ships only true Day-1 compliance and spec blockers (~10–12 core eng-days), fills Harbrook partner-wait windows with shared updates, and fast-follows duplicate linking and drift monitoring right after Oct 29. Zero TCPA risk; Oct 29 stays safe.</p>
+          <p class="scenario-body">Plan A ships ONLY true Day-1 blockers (~8d compliance &amp; Stage-1 lead core + ~10–11d Harbrook = ~18–19 eng-days inside 19 business days) so <strong>Harbrook goes live Thursday, Oct 29</strong> with zero TCPA risk. Shared updates fill partner wait windows, and duplicate linking fast-follows in November.</p>
         </div>
         <div class="scenario-col">
           <div class="scenario-kicker">Rejected · Misses Launch</div>
@@ -1901,16 +1901,16 @@
         <details class="roadmap-phase">
           <summary>
             <span><span class="status-tag tag-progress">PRE-LAUNCH</span></span>
-            <span><strong>Harbrook live integration:</strong> 2 async webhooks (&lt;10s accept), 5× retry deduplication, multi-person parsing, and buy+sell mapping (2 deals under 1 $150 fee)</span>
-            <span class="rm-window">Oct 14 – Oct 30*</span>
-            <span class="rm-days">~14d*</span>
+            <span><strong>Harbrook live integration (Plan A → Live Thu, Oct 29):</strong> 2 async webhooks (&lt;10s accept), 5× retry deduplication, multi-person parsing, and buy+sell mapping (2 deals under 1 $150 fee)</span>
+            <span class="rm-window">Oct 14 – Oct 28</span>
+            <span class="rm-days">~10–11d</span>
             <span class="rm-chev">+</span>
           </summary>
           <div class="rm-body">
             <div class="rm-work-item">
               <div class="rm-work-top">
                 <span class="rm-work-title">1. Async referral &amp; event webhooks (&lt;10s SLA + idempotency)</span>
-                <span class="rm-work-est">~5 eng-days</span>
+                <span class="rm-work-est">~3.5 eng-days</span>
               </div>
               <div class="rm-work-grid">
                 <div><span class="rm-work-lbl">What the work actually is</span>Build Harbrook’s two dedicated endpoints that write immediately to the Inbound Lead table, return HTTP 2xx within 10 seconds, process asynchronously, and ignore repeat deliveries sharing the same <code>referral_id</code> or <code>event_id</code>.</div>
@@ -1920,7 +1920,7 @@
             <div class="rm-work-item">
               <div class="rm-work-top">
                 <span class="rm-work-title">2. Multi-person referral &amp; 2-deals / 1-fee mapping</span>
-                <span class="rm-work-est">~5 eng-days</span>
+                <span class="rm-work-est">~3.5 eng-days</span>
               </div>
               <div class="rm-work-grid">
                 <div><span class="rm-work-lbl">What the work actually is</span>Parse borrower and co-borrower onto separate person records (linking co-borrower to the borrower’s deal so they are only dialed if the borrower is unreachable), store loan officer as partner contact only, and split <code>purchase_and_sale</code> referrals into 2 deals tied to a single $150 fee.</div>
@@ -1929,12 +1929,12 @@
             </div>
             <div class="rm-work-item">
               <div class="rm-work-top">
-                <span class="rm-work-title">3. Field normalization, sandbox QA &amp; launch verification</span>
-                <span class="rm-work-est">~4 eng-days</span>
+                <span class="rm-work-title">3. Field normalization, sandbox QA &amp; Oct 29 launch verification</span>
+                <span class="rm-work-est">~3–4 eng-days</span>
               </div>
               <div class="rm-work-grid">
-                <div><span class="rm-work-lbl">What the work actually is</span>Handle phone extensions and ranked contact points, gracefully route referrals where <code>target_area</code> is null at open, and run end-to-end validation against Harbrook’s sandbox and test batch.</div>
-                <div><span class="rm-work-lbl">Problems it solves</span>Prevents silent drops when zip/area arrives later in follow-up events and eliminates launch-week payload surprises.</div>
+                <div><span class="rm-work-lbl">What the work actually is</span>Handle phone extensions and ranked contact points, gracefully route referrals where <code>target_area</code> is null at open, and run end-to-end validation against Harbrook’s sandbox and test batch ahead of Oct 28 go/no-go.</div>
+                <div><span class="rm-work-lbl">Problems it solves</span>Prevents silent drops when zip/area arrives later in follow-up events and protects the Thursday, October 29 go-live date.</div>
               </div>
             </div>
           </div>
@@ -2081,7 +2081,7 @@
       </div>
 
       <p class="body-para" style="margin-top:14px;font-size:12px;color:var(--muted-lead);">
-        *<strong>Friday, Oct 16 Checkpoint:</strong> Anchored to Clever’s ~2-week typical build benchmark, Phase 1 (~8d) + Harbrook (~14d) totals ~22 eng-days against 19 business days before Oct 29. If Harbrook’s bespoke work isn’t tracking cleanly by Oct 16, bring in a 2–3 week contractor or negotiate a short launch buffer—Day-1 opt-out, consent, and Stage-1 lead logging never slip.<button class="cite" data-cite="22">22</button>
+        <strong>Plan A vs. Friday, Oct 16 Checkpoint:</strong> Plan A hits <strong>Thursday, October 29</strong> on time (~8d Day-1 compliance &amp; Stage-1 lead core + ~10–11d Harbrook = ~18–19 eng-days inside 19 business days). Because buffer is tight, Friday Oct 16 is our hard Plan B gate: if Harbrook’s bespoke logic runs longer or incidents steal days, bring in a 2–3 week contractor (or temporary second engineer) so <strong>Oct 29 still holds</strong>—Day-1 opt-out, consent, and Stage-1 lead logging never slip.<button class="cite" data-cite="22">22</button>
       </p>
 
       <!-- Resources & Metrics -->
@@ -2414,15 +2414,15 @@
       </div>
       <div class="modal-beat">
         <strong>0:30 – 1:30 · Why I Made It</strong>
-        Pure Harbrook first breaches TCPA on the second test referral (Keisha Grant texted over opt-out) and wastes time on throwaway code. Fixing every downstream leak first misses Oct 29. Minimum Safe Harbrook keeps Day 1 compliant while trimming ~15–20 eng-days down to ~10–12 core eng-days.
+        Pure Harbrook first breaches TCPA on the second test referral (Keisha Grant texted over opt-out) and wastes time on throwaway code. Fixing every downstream leak first misses Oct 29. Plan A (Minimum Safe Harbrook: ~8d Day-1 compliance &amp; Stage-1 lead core + ~10–11d Harbrook) keeps Day 1 compliant and lands cleanly on Thursday, Oct 29.
       </div>
       <div class="modal-beat">
         <strong>1:30 – 2:15 · Why I’m Still Unsure</strong>
-        Even trimmed down, Harbrook is bespoke (borrower + co-borrower + loan officer, follow-up events, 2 deals / 1 fee), and a typical partner build already runs ~2 focused weeks. The schedule still assumes strong AI-assisted velocity and timely Harbrook sandbox access.
+        Even trimmed to ~18–19 eng-days inside 19 business days, buffer is tight: Harbrook is bespoke (borrower + co-borrower + loan officer, follow-up events, 2 deals / 1 fee), and a typical partner build already runs ~2 focused weeks. Any unexpected outage or late sandbox access puts Oct 29 under pressure.
       </div>
       <div class="modal-beat">
         <strong>2:15 – 3:00 · What Would Change My Mind</strong>
-        Two gates: Dev’s real estimate for Harbrook’s bespoke logic on Day 1, and our Friday Oct 16 checkpoint. If pace is typical or Harbrook runs over 2 weeks, bring in a 2–3 week contractor or negotiate a short launch buffer—Day-1 opt-out and consent fixes never slip.
+        Two gates: Dev’s real estimate for Harbrook’s bespoke logic on Day 1, and our Friday Oct 16 checkpoint. If Harbrook runs over ~10–11 days or incidents eat capacity, trigger Plan B (2–3 week contractor or temporary extra engineer) so Oct 29 still holds—Day-1 opt-out and consent fixes never slip.
       </div>
     </div>
   </div>
@@ -2461,7 +2461,7 @@
         "07": { title: "Called More Than Expected (4 Documented Cases)", body: "Aug 12 / Owen Pruitt (email-only opt-out miss); Sep 15 Brightside (implied consent autodialed); Harbrook test co-borrower Keisha Grant (text: true vs Clever text opt-out); Ruth Abernathy (196-day active Brightside deal cleared 180-day dup window → called & paid twice).", meta: "Source: Packet Incident Log & Sample Payloads", link: "#prototype", linkLabel: "Compare Before vs. After ↓" },
         "08": { title: "Why 2× Volume Roughly Triples the Incident Surface", body: "New builds scale with partner count (3–4 expected over 2 quarters), while incidents and compliance risk scale with partners × volume (~7 sources growing to ~11 at 2× volume). Clever confirmed typical builds take ~2 focused weeks (~40–55 hrs/mo across 3–4 builds) while 2× incidents are modeled at ~40–125 hrs/mo.", meta: "Source: scenarios.md + Clever Q10 answer (#054)" },
         "09": { title: "Why Harbrook Will Not Conform to Clever’s API", body: "Harbrook sends one standardized webhook format to 30+ referral partners for a flat $150 per referral fee and explicitly will not customize payloads for Clever. Requiring conformance puts Clever’s launch inside another company’s backlog.", meta: "Source: Harbrook Spec & Partnerships Slack thread" },
-        "10": { title: "Why Minimum Safe Harbrook Beats Both Extremes", body: "Pressing on what truly blocks Oct 29 separates Day-1 legal/spec blockers (~10–12 eng-days) from high-value shared fixes (NestQuote updates, cross-partner duplicate linking) that can fill partner wait windows or ship immediately in November.", meta: "Source: Prioritization pressure-test · Oct 29 (19 business days)" },
+        "10": { title: "Why Minimum Safe Harbrook Beats Both Extremes", body: "Plan A hits Harbrook’s Thursday, Oct 29 launch by scoping pre-launch strictly to true Day-1 legal/spec blockers (~8d compliance & Stage-1 lead core + ~10–11d Harbrook = ~18–19 eng-days inside 19 business days), while pulling shared updates into partner wait windows and fast-following duplicate linking in November.", meta: "Source: Prioritization pressure-test · Oct 29 (19 business days)" },
         "11": { title: "Why Stop Overwriting Phone Numbers Ships With Phone Opt-Outs", body: "Today a customer record holds one email and one phone, overwritten by each new lead (seen in Sam Cho’s payload). Checking opt-outs by phone only works reliably if we stop overwriting past phone numbers at the same time.", meta: "Source: Packet Current State + Sam Cho payload" },
         "12": { title: "Keisha Grant — Harbrook Day-1 TCPA Proof", body: "In Harbrook’s 3-referral test batch (harbrook_test_02), co-borrower Keisha Grant arrives with text: true and a consent certificate, while Clever’s customer record (C-391451) shows she opted out of Texts. Per-channel eligibility ensures Clever’s opt-out always overrides partner flags.", meta: "Source: Harbrook test batch · Customer C-391451", link: "#prototype", linkLabel: "See Keisha Grant decision ↓" },
         "13": { title: "Partner Wait Time Is Built Into Every Custom Build", body: "Clever confirmed a typical custom integration takes ~2 focused weeks including internal testing and partner testing. Waiting on Harbrook sandbox credentials, test webhooks, and QA sign-off creates natural windows to build internal shared fixes in parallel.", meta: "Source: Clever Q10 confirmation (#054)" },
@@ -2473,7 +2473,7 @@
         "19": { title: "Harbrook Net Revenue per Conversion ($4,480)", body: "Gross per converted side ($3,882) × (1 + 33% buy+sell mix) minus one $150 flat referral fee = $986 net per referral, or ~$4,480 per converted referral (~$246k/month at 250 referrals).", meta: "Source: Proposal Appendix B", link: "#appendix", linkLabel: "Adjust Buy+Sell Mix in Simulator ↓" },
         "20": { title: "Why Human Review Queues Collapse (~840/mo vs. 8.7 Ops hrs)", body: "Phone-only matches (~3% ≈ 450/mo) plus cross-partner duplicates (~3% ≈ 390/mo) create ~840 manual decisions/month (~1,680 at 2× volume) against ~8.7 hours/month of Ops capacity. Pre-launch policy defaults are mandatory.", meta: "Source: Scrutiny audit · Decision #035 & #042" },
         "21": { title: "Clever’s Real Build-Time Benchmark (Q10)", body: "Clever confirmed a typical custom integration takes ‘a couple of weeks of mostly focused time’ (build, internal test, partner test), longer with bespoke work, and that new builds are intermittent with ‘the majority of the time’ spent on maintenance or unrelated work.", meta: "Source: Clever Q10 answer (#054)", link: "#appendix", linkLabel: "Read Entry #054 in Decision Log ↓" },
-        "22": { title: "Oct 16 Checkpoint & Schedule Math", body: "There are 19 business days from Fri Oct 2 to Thu Oct 29. Phase 1 (~8 eng-days) + Harbrook (~14 eng-days) totals ~22 eng-days—tight enough that Friday Oct 16 serves as a clear checkpoint to add a 2–3 week contractor or negotiate a short buffer while keeping Day-1 opt-out and consent fixes non-negotiable.", meta: "Source: Schedule math · Decision #031" },
+        "22": { title: "Plan A (Oct 29 Live) vs. Friday Oct 16 Checkpoint", body: "There are 19 business days from Fri Oct 2 to Thu Oct 29. Plan A (~8d Day-1 compliance & Stage-1 lead core + ~10–11d Harbrook = ~18–19 eng-days) meets the Oct 29 launch deadline on time. Because slack is tight, Friday Oct 16 triggers Plan B (2–3 week contractor or extra eng support) if Harbrook’s bespoke scope runs hot—keeping Oct 29 intact without cutting Day-1 compliance.", meta: "Source: Schedule math · Decision #031" },
         "23": { title: "North Star & Team Operating Metrics", body: "North star: revenue from partner leads (raw lead count doubles regardless). Team metrics: (1) time to get a new partner live (baseline ~2 focused weeks per Clever), and (2) time to detect format drift & open a fix PR (baseline 3 days–3 weeks; prototype detects HomeBase on payload #1).", meta: "Source: Proposal §10 · Decision #040" },
         "24": { title: "Honest Answer to Engineering’s Standard-Endpoint Push", body: "Engineering is right that absorbing a partner’s format is still a custom translation. What changes: (1) we enforce the upgraded standard endpoint on everything we control + small partners, (2) translations land in one shared schema so downstream rules are built once, and (3) format drift alerts fire same day.", meta: "Source: Proposal §3.3 · Decision #038" },
         "25": { title: "1 in 5 Phone-Only Matches Is a Household Member", body: "Phone matching recovers ~3% more returning customers (~2× conversion), but 20% of phone-only matches are different household members sharing a number (e.g., Jen & Marcus Okafor). Auto-merging corrupts records irreversibly; link with explicit rules instead.", meta: "Source: Packet Matching Stats & Keyrock payload 02" },
