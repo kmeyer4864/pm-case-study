@@ -429,5 +429,135 @@ window.DECISION_LOG = [
     "confidence": "",
     "conf_code": "",
     "body": "- **Output:** `proposal.md`. Covers what we'd do, resources, considered and rejected, deliberately not doing and timeline, plus metrics, the working piece, assumptions, risks and a Loom outline.\n- **Draft choices for the candidate to confirm or change:**\n  1. Phase 1 folds in F8a (stop overwriting phones) and F7a (append-only log) because of the scrutiny findings.\n  2. An Oct 16 checkpoint for policy decisions and the fallback switch.\n  3. Interim use of the suggested defaults if Partnerships or Compliance haven't decided by Oct 16.\n  4. Loom topic set as CA3, with sequencing as the alternative.\n  5. \"Third-party lead platform: not assessed\" listed honestly under not doing.\n- **Status:** awaiting candidate review"
+  },
+  {
+    "id": "044",
+    "type": "EXPLORE",
+    "title": "Incident-by-incident revenue math",
+    "who": "Candidate asked to size each logged incident bottom-up: leads affected (from volume \u00d7 days unnoticed), what a same-day fix would have captured (~90%), valued per partner. AI analysis.",
+    "who_bucket": "Candidate",
+    "confidence": "",
+    "conf_code": "",
+    "body": "- **Output:** `incident-math.md`\n- **Findings:**\n  1. Our fixes recover about **$45k/month** (~$35k\u2013$67k): NestQuote re-sends ~$32k, MoveMate no-phone ~$7k, HomeBase-type breaks ~$6k. The opt-out fix is $0 revenue but avoids compliance exposure. That's well below the top-down $100k\u2013$330k, because NestQuote's failures are ~75% re-sends and Keyrock's are mostly duplicates of people already being worked.\n  2. **New leak found:** since Sep 15, ~1 in 3 Brightside leads (~670/month) misses the 5-minute window under manual-only dialing. That's ~$84k\u2013$168k/month, invisible in the 2% failure rate. It needs decision 4 (Compliance + Concierge) and ideally Brightside capturing consent, not engineering.\n  3. Cross-checks: the HomeBase incident \u2248 a month of HomeBase failures. MoveMate's implied ~190/month exceeds its reported 6%, so flag it.\n- **Implication:** the dollar case for the shared layer weakens further. Compliance, Harbrook inheritance, detection speed and ops time carry it. Brightside overflow may be the biggest revenue lever and belongs in the proposal.\n- **Status:** awaiting candidate"
+  },
+  {
+    "id": "045",
+    "type": "QUESTION",
+    "title": "Why not add consent to the standard endpoint? Why do Brightside and MoveMate look different?",
+    "who": "Candidate asked; AI analysis",
+    "who_bucket": "Candidate",
+    "confidence": "",
+    "conf_code": "",
+    "body": "- **Finding 1: there are two \"standard\" endpoints.** Brightside posts to the JSON endpoint (`/api/leads`: fixed fields, extras dropped, no consent). MoveMate forwards its own quote form as-is to the form endpoint (`/intake/form`: accepts anything, maps name/email/phone/call_consent, the rest becomes a text blob). \"Standard\" is loose today: the form endpoint is effectively \"send whatever.\"\n- **Finding 2: adding a consent field is cheap for us (~a day) but doesn't create consent.** Brightside members agreed only through membership terms (implied consent). To autodial, Brightside has to capture express consent from members and send it. The field is necessary, not sufficient; Brightside's change is the slow part.\n- **Implication (AI suggestion):** move the consent fields on the standard endpoints from phase 3 into phase 1\u20132, and ask Brightside on day 1. Their timeline is the long pole, so start it early. Manual dialing plus the digital flow covers us meanwhile (\"ask, don't wait\"). It's the cheapest path to most of the ~$84k\u2013$168k/month overflow (044).\n- **Status:** awaiting candidate"
+  },
+  {
+    "id": "046",
+    "type": "DECISION",
+    "title": "Brightside overflow: only what's in our control, no partner work assumed",
+    "who": "Candidate. Rejected 045's \"ask Brightside to capture consent\": \"assuming Brightside will do any work is an assumption I don't want to make.\" Focus only on what's in engineering's control. Proposed:",
+    "who_bucket": "Candidate",
+    "confidence": "pending candidate on the refinements; H on the principle (engineering-controlled only)",
+    "conf_code": "",
+    "body": "1. prioritize the leads we do call by quality/value\n  2. optimize the digital flow\n  3. AI voice calling on lower-value leads that allow autodialing\n  4. an A/B test of which path converts better (both scale)\n- **AI pushback / refinements:**\n  - **AI voice can't be used on the Brightside overflow itself.** The FCC ruled in Feb 2024 that AI-generated voices count as \"artificial voice\" under the TCPA. That needs prior express consent (written, for telemarketing), which is stricter than autodial, and implied consent doesn't qualify. **The version that works:** AI voice on lower-value leads that *do* have express consent (e.g. NestQuote with certificates, MoveMate), freeing human dialers to call more Brightside leads by hand. Brightside is worth ~$420/lead vs NestQuote ~$162 and MoveMate ~$105. Compliance must confirm each partner's consent language covers artificial voice.\n  - **Prioritization re-sorts value; it doesn't add capacity.** The gain depends on how much value varies across leads (price, sell vs buy, existing customer at ~2\u00d7 conversion, completeness).\n  - **A/B power:** ~670 overflow leads/month at ~12% conversion. Detecting 6% vs 9% needs ~1,200 per arm, so months of overflow. Read early on leading metrics (contact rate, digital-flow completion), confirm on conversion."
+  },
+  {
+    "id": "047",
+    "type": "DECISION",
+    "title": "Capacity shift with AI voice + AI text",
+    "who": "Candidate. Confirmed the capacity-shift version (\"yes capacity shift\") and added AI text alongside AI voice in step 1: \"we would utilize both in that flow.\"",
+    "who_bucket": "Candidate",
+    "confidence": "H on direction; the A/B decides the mix",
+    "conf_code": "H",
+    "body": "- **Shape:** AI voice and text on lower-value leads with express consent (text only where the per-channel flag allows); freed human capacity goes to Brightside, ranked by expected value; remaining overflow to the digital flow; A/B tests on both paths.\n- **Gating (AI note):** Compliance confirms each partner's consent covers artificial voice and automated texts (FCC 2024; texts are treated as calls). Never on implied-consent leads.\n- **Proposal updated:** \u00a71, \u00a72.3 (incident-based revenue + Brightside overflow), new \u00a74.4, decision 4, phase 2, resources, \u00a78 (three new rejected options, incl. asking Brightside), \u00a710 metrics, \u00a712 (CA1 restated, new CA8)."
+  },
+  {
+    "id": "048",
+    "type": "DECISION",
+    "title": "AI voice/text framed as a potential solution for Brightside *and* overall team capacity",
+    "who": "Candidate (\"add it as a potential solution to Brightside's problem and just overall team capacity/scaling\")",
+    "who_bucket": "Candidate",
+    "confidence": "M (unproven conversion; the pilot decides)",
+    "conf_code": "M",
+    "body": "- **Proposal \u00a74.4:** retitled. Added \"Beyond Brightside\": once intake is fixed, the bottleneck moves to dialing capacity. AI on express-consent, lower-value leads across all sources concentrates human time on high-value and manual-only leads. Pilot first (November, on Brightside overflow); team-wide only if the A/B and Compliance support it."
+  },
+  {
+    "id": "049",
+    "type": "DRAFT",
+    "title": "Reply to Dev's Slack ask (\"pressure test that assumption\")",
+    "who": "Candidate asked for the reply; content restates \u00a73.3 / S1 (no new decisions)",
+    "who_bucket": "Candidate",
+    "confidence": "H (already pressure-tested in scrutiny.md S1 and #036\u2013#038)",
+    "conf_code": "H",
+    "body": "- **Shape:** verdict up front (half right), three reasons, what Dev gets, ask for a 30-min review of the shared-layer plan"
+  },
+  {
+    "id": "050",
+    "type": "EDIT",
+    "title": "Removed \"calling it an adapter doesn't change that\" phrasing",
+    "who": "Candidate. The line came from our session, not the packet; it shouldn't read as if Dev or the packet said it.",
+    "who_bucket": "Candidate",
+    "confidence": "",
+    "conf_code": "",
+    "body": "- **Changed:** proposal.md \u00a73.3, scrutiny.md S1 revisited, site/systems.html, site/thinking.html. The concession now reads \"per partner, we still write and maintain a translation.\""
+  },
+  {
+    "id": "051",
+    "type": "DRAFT",
+    "title": "Dev Slack reply shortened, ~$45k/mo added",
+    "who": "Candidate",
+    "who_bucket": "Candidate",
+    "confidence": "",
+    "conf_code": "",
+    "body": ""
+  },
+  {
+    "id": "052",
+    "type": "QUESTION",
+    "title": "Requirements re-check + which 2\u20133 questions to send Clever",
+    "who": "Candidate asked to re-read the brief after the brain dump and pick the questions with the most leverage. AI analysis.",
+    "who_bucket": "Candidate",
+    "confidence": "M on ranking; H that #1 and #2 are the two load-bearing unknowns",
+    "conf_code": "M",
+    "body": "- **Brief re-check:** all three deliverables covered (proposal with do / resources / rejected / not doing / timeline; prototype run on the packet; Loom outline on least-sure decision). Links must be \"anyone with the link.\" They judge \"the decisions you made,\" not tool output.\n- **Drift flagged:** \u00a74.4 (Brightside overflow, AI voice/text) answers \"what happens after we call,\" not \"how they get in.\" Strong finding, but it's the main place the proposal wanders from the question. Suggest demoting to an \"adjacent finding / follow-on\" box unless Q16 says concierge is also capped. Proposal length (~47 KB) vs \"mindful of your time\": the one-page \u00a71 has to stand alone.\n- **Questions proposed (ranked by how much an answer would move the plan):**\n  1. Engineer time split: build new integrations vs keep existing ones running (Q10, settles CA3 and the Loom decision).\n  2. Mix of the 2\u00d7 growth: new partners (and which kind) vs Clever's own pages (Q15, settles the Partnerships-vs-Engineering split directly).\n  3. Is concierge/dialing capacity also flat? (Q16, decides whether \u00a74.4 belongs.)\n- **Not chosen:** Harbrook ramp (scenarios.md showed sequencing holds across the range), credit/opt-out policy (already framed as owner decisions with defaults), ops hours per incident (refines, doesn't flip).\n- **Status:** awaiting candidate"
+  },
+  {
+    "id": "053",
+    "type": "DECISION",
+    "title": "Questions sent to Clever (Erin): 2 of the 3 from 052",
+    "who": "Candidate chose Q10 (engineer time split, scoped to a *typical* custom integration) and Q16 (does \"team won't grow\" cover concierge/dialing). Dropped Q15 (growth mix). AI edited for grammar/structure only.",
+    "who_bucket": "Candidate",
+    "confidence": "H on the validation; M on the scope assumption pending Erin",
+    "conf_code": "H",
+    "body": "- **Validated (AI analysis):** Harbrook does need data-model changes beyond mapping: co-borrowers with per-person consent, follow-up events on an existing referral, buy+sell in one referral (Harbrook spec v3). Corrected the source of the scope assumption from \"job description\" to the brief (\"without growing the team that supports lead ingestion\").\n- **Working assumption until answered:** concierge/dialing is out of the constraint, so \u00a74.4 is a follow-on opportunity, not core scope."
+  },
+  {
+    "id": "054",
+    "type": "REVISED",
+    "title": "Clever's answers (Francesca) to Q10 and Q16",
+    "who": "Clever answered; AI analysis of what changes, pending candidate",
+    "who_bucket": "Clever",
+    "confidence": "H on the scope change; M on CA3 (still lumped with unrelated work)",
+    "conf_code": "H",
+    "body": "- **Q10 answer:** a typical integration takes \"a couple of weeks of mostly focused time\" (build, internal test, partner test), longer with bespoke work and one engineer. New builds are intermittent; \"the majority of the time\" goes to maintenance or unrelated work.\n- **What it means (AI analysis):**\n  - ~2 weeks \u2248 ~80 hrs/build. 3\u20134 builds in 6 months \u2248 40\u201355 hrs/mo, the *low* end of Appendix C. Incidents at 2\u00d7 were estimated at 40\u2013125 hrs/mo. So at 2\u00d7, keeping things running likely matches or beats building. CA3 moves from untested (\ud83d\udd34) to partly supported (\ud83d\udfe1).\n  - Caveat: \"maintenance **or unrelated** work\" lumps the two together, so we still don't know maintenance's share alone.\n  - The \u00a712 trigger (\"builds take months, incidents take hours\") did not fire. The shared-layer bet holds.\n  - Harbrook is bespoke (data-model work) and must land with the shared fixes in 19 business days. A typical build alone is ~10. Sequencing under the deadline (#023/#029) is now the riskier call \u2192 consider it as the Loom topic instead of CA3.\n- **Q16 answer:** the constraint applies only to the lead-ingestion team. Concierge/dialing ideas are welcome as follow-on opportunities \"IF you have the capacity.\"\n  - \u2192 \u00a74.4 (Brightside overflow, AI voice/text), decision 4, the Phase 2 overflow item and CA8 move out of core scope into a follow-on section.\n- **Status:** awaiting candidate on (a) applying the proposal edits, (b) switching the Loom topic"
+  },
+  {
+    "id": "055",
+    "type": "EDIT",
+    "title": "Proposal restructured after Clever's answers (applies 054)",
+    "who": "Candidate approved edits 1\u20134 from 054. AI applied them.",
+    "who_bucket": "Candidate",
+    "confidence": "",
+    "conf_code": "",
+    "body": "- **Changed in proposal.md:**\n  1. \u00a71: Brightside/AI removed from action 2. \"Four decisions\" \u2192 three, all before launch. Added an \"Out of scope, as a follow-on\" line that points to \u00a715.\n  2. \u00a74.4 moved to a new **\u00a715 Follow-on: concierge and dialing capacity**, along with decision 4 (\u00a75), the Phase 2 overflow item (\u00a76), the AI tooling resource and Compliance's AI review (\u00a77), the two Brightside rows from \u00a78, CA8 (\u00a712) and the Brightside health check (\u00a710). \u00a79 now lists concierge/dialing as deliberately not doing. \u00a72.3 keeps the overflow finding, labeled out of scope. In \u00a715.1, the \"team won't grow\" premise was reworded, since only the ingestion team is fixed.\n  3. \u00a710, \u00a712 and Appendix C: build time is now Clever's answer (~2 weeks, ~40\u201355 hrs/mo). CA3 is \ud83d\udfe1 \"supported, not proven.\" The open question for Dev is now maintenance hours on their own.\n  4. \u00a714: Loom topic switched to shipping Harbrook with its shared fixes by Oct 29 (#023/#029), with a new outline.\n- **Not changed:** the site/ pages (systems.html still shows the Brightside cards as in scope) and scrutiny.md.\n- **Backup:** pre-edit copy at /private/tmp/claude-501/s/321662734014/scratchpad/proposal.pre054.md (temporary)"
+  },
+  {
+    "id": "056",
+    "type": "EDIT",
+    "title": "Folders combined",
+    "who": "Candidate (\"combine the folder directories, it's confusing having them separate\")",
+    "who_bucket": "Candidate",
+    "confidence": "",
+    "conf_code": "",
+    "body": "- **Changed:** moved `~/Downloads/packet` to `~/Downloads/clever-trial/packet`. Left a symlink at the old path so open sessions and old links still resolve. Updated the prototype READMEs to run against `../packet`."
   }
 ];

@@ -1210,9 +1210,9 @@
       </p>
       <ul class="editorial-list">
         <li>The traffic case — why 90-day incident patterns break down as partner count and volume double.<button class="cite" data-cite="05">05</button></li>
-        <li>The revenue case — ~$45k/mo in recoverable intake fixes, ~$84k–$168k/mo in Brightside overflow, and ~$246k/mo in Harbrook base upside.<button class="cite" data-cite="06">06</button></li>
+        <li>The revenue case — ~$45k/mo in recoverable intake fixes, ~$246k/mo in Harbrook base upside, plus ~$84k–$168k/mo Brightside overflow flagged as a follow-on.<button class="cite" data-cite="06">06</button></li>
         <li>The build plan — 10 ranked deliverables (F1–F10) sequenced so Harbrook ships October 29 on top of the shared fixes it depends on.<button class="cite" data-cite="07">07</button></li>
-        <li>The governance case — a valuation bar for custom builds plus four explicit cross-team policy decisions so Ops stays within ~2 hrs/wk.<button class="cite" data-cite="08">08</button></li>
+        <li>The governance case — a valuation bar for custom builds plus three pre-launch policy decisions so Ops stays within ~2 hrs/wk.<button class="cite" data-cite="08">08</button></li>
       </ul>
       <p class="body-para">
         Trade-offs and rejected alternatives are addressed below in <a href="#considered-rejected" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Considered &amp; Rejected</a>, <a href="#deliberately-not-doing" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Deliberately Not Doing</a>, and <a href="#key-risks" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Key Risks</a>.
@@ -1469,7 +1469,7 @@
         <strong>Recoverable intake fixes: ~$45k/mo (~$35k–$67k), doubling to ~$90k/mo at 2× volume.</strong> NestQuote status re-sends (~$32k/mo from lost “pre-approved” signals), MoveMate no-phone leads routed to digital (~$7k/mo), and same-day detection of HomeBase-class schema outages (~$6k/mo). Most of Keyrock’s ~$118k ceiling is cross-partner duplicates already being worked.<button class="cite" data-cite="18">18</button>
       </p>
       <p class="body-para">
-        <strong>Brightside overflow (since Sep 15): ~$84k–$168k/mo.</strong> After Compliance halted autodialing on Brightside’s implied-consent leads, concierge can hand-dial ~60/day within 5 minutes against ~90/day arriving. Roughly 670 leads/mo miss the 5-minute window at ~$420/lead — invisible in Brightside’s pre-incident 2% failure rate.<button class="cite" data-cite="19">19</button>
+        <strong>Adjacent finding (out of core scope): Brightside overflow (~$84k–$168k/mo since Sep 15).</strong> After Compliance halted autodialing on Brightside’s implied-consent leads, concierge can hand-dial ~60/day within 5 minutes against ~90/day arriving (~670/mo miss the window at ~$420/lead). Because Clever confirmed the flat-team constraint covers only lead ingestion, ideas for dialing capacity sit in <a href="#follow-on" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Follow-On Opportunities</a> below rather than core scope.<button class="cite" data-cite="19">19</button>
       </p>
       <p class="body-para">
         <strong>Unpriced compliance &amp; ops drag.</strong> Two TCPA breaches in 90 days carry per-call/text statutory exposure that scales with volume. Ops has ~2 hrs/wk (~8.7 hrs/mo) for intake; a single silent backlog like MoveMate’s 112 leads consumes the entire month.<button class="cite" data-cite="20">20</button>
@@ -1545,16 +1545,16 @@
           </tr>
           <tr class="deliverable-row">
             <td>F5</td>
-            <td>No-phone leads routed to digital concierge + Brightside overflow AI/digital pilot</td>
+            <td>No-phone leads routed to digital concierge &amp; email queue (visible to ops)</td>
             <td><span class="status-tag tag-todo">PHASE 2</span></td>
-            <td class="pace-date" data-ai="Nov 6–11" data-typical="Dec 3–10">Nov 6–11</td>
-            <td class="pace-days" data-ai="2.5d" data-typical="6d">2.5d</td>
+            <td class="pace-date" data-ai="Nov 6" data-typical="Dec 3–4">Nov 6</td>
+            <td class="pace-days" data-ai="0.5d" data-typical="2d">0.5d</td>
           </tr>
           <tr class="deliverable-row">
             <td>F7b + F8b</td>
             <td>Full lead record before customer/deal + phone identity matching with rules</td>
             <td><span class="status-tag tag-todo">PHASE 2</span></td>
-            <td class="pace-date" data-ai="Nov 12–24" data-typical="Dec 11–24">Nov 12–24</td>
+            <td class="pace-date" data-ai="Nov 9–24" data-typical="Dec 5–22">Nov 9–24</td>
             <td class="pace-days" data-ai="4.5d" data-typical="9d">4.5d</td>
           </tr>
           <tr class="deliverable-row">
@@ -1568,7 +1568,7 @@
       </table>
 
       <p class="body-para">
-        At double volume, “flag it for a human” (~840 decisions/mo vs ~8.7 ops hours) collapses. Four cross-team policy decisions let the system decide by default and send only exceptions to people; each comes with a suggested default.
+        At double volume, “flag it for a human” (~840 decisions/mo vs ~8.7 ops hours) collapses. Three pre-launch cross-team policy decisions let the system decide by default and send only exceptions to people; each comes with a suggested default.
       </p>
 
       <table class="data-table">
@@ -1590,12 +1590,6 @@
             <td>Written policy confirmation: Clever opt-outs always override partner consent flags</td>
             <td>Marcy (Compliance)</td>
             <td>Oct 16</td>
-          </tr>
-          <tr>
-            <td><span class="status-tag tag-decision">DECISION</span></td>
-            <td>Brightside overflow (~90/day vs 60 manual): confirm which express-consent partners cover AI voice/text</td>
-            <td>Marcy &amp; Kris</td>
-            <td>November</td>
           </tr>
         </tbody>
       </table>
@@ -1646,24 +1640,24 @@
             <text x="646" y="18" font-family="Roboto, sans-serif" font-size="11" fill="#111111">Phase 1b · Harbrook (Oct 29)</text>
           </g>
 
-          <!-- Row 3: Phase 2 Drift Monitor + AI PR + Leaks (9d AI-native vs 20d typical) -->
+          <!-- Row 3: Phase 2 Drift Monitor + AI PR + Leaks (7d AI-native vs 16d typical) -->
           <g transform="translate(0, 126)">
-            <rect x="132" y="0" width="72" height="28" rx="8" fill="#059666" />
-            <text x="168" y="18" font-family="Roboto, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle">9d</text>
-            <rect x="402" y="0" width="160" height="28" rx="8" fill="#059666" opacity="0.28" />
-            <text x="482" y="18" font-family="Roboto, sans-serif" font-size="11" fill="#161e26" text-anchor="middle">20d typical</text>
+            <rect x="132" y="0" width="56" height="28" rx="8" fill="#059666" />
+            <text x="160" y="18" font-family="Roboto, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle">7d</text>
+            <rect x="402" y="0" width="128" height="28" rx="8" fill="#059666" opacity="0.28" />
+            <text x="466" y="18" font-family="Roboto, sans-serif" font-size="11" fill="#161e26" text-anchor="middle">16d typical</text>
             <text x="646" y="18" font-family="Roboto, sans-serif" font-size="11" fill="#111111">Phase 2 · Monitor, AI-PR &amp; leaks</text>
           </g>
 
           <!-- Row 4: Phase 3 Configs, Standard v2 & Coordination Kit (5d AI-native vs 15d typical) -->
           <g transform="translate(0, 178)">
-            <rect x="204" y="0" width="40" height="28" rx="8" fill="#9ca3af" />
-            <text x="224" y="18" font-family="Roboto, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle">5d</text>
+            <rect x="188" y="0" width="40" height="28" rx="8" fill="#9ca3af" />
+            <text x="208" y="18" font-family="Roboto, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle">5d</text>
             <rect x="498" y="0" width="120" height="28" rx="8" fill="#9ca3af" opacity="0.32" />
             <text x="558" y="18" font-family="Roboto, sans-serif" font-size="11" fill="#161e26" text-anchor="middle">15d typical</text>
             <text x="646" y="18" font-family="Roboto, sans-serif" font-size="11" fill="#111111">Phase 3 · Configs, Std v2 &amp; kit</text>
           </g>
-          <text x="646" y="248" font-family="Roboto Mono, monospace" font-size="8" fill="#777777">Solid = AI-native (~28d) · Tinted = typical (~73d)</text>
+          <text x="646" y="248" font-family="Roboto Mono, monospace" font-size="8" fill="#777777">Solid = AI-native (~26d) · Tinted = typical (~69d)</text>
         </svg>
       </div>
 
@@ -1671,7 +1665,7 @@
       <div class="scenarios-grid">
         <div>
           <h3 class="scenario-title">Primary — AI-native pace</h3>
-          <p class="scenario-body">Phase 1 (shared foundation + Harbrook, ~14–18 eng-days) ships Thursday, October 29. Phase 2 closes remaining leaks, Brightside overflow, and the AI Incident→PR loop in November; Phase 3 finishes December–January.</p>
+          <p class="scenario-body">Phase 1 (shared foundation + Harbrook, ~14–18 eng-days) ships Thursday, October 29. Phase 2 closes remaining intake leaks and the AI Incident→PR loop in November; Phase 3 finishes December–January.</p>
         </div>
         <div>
           <h3 class="scenario-title">Fallback — Friday, October 16 checkpoint</h3>
@@ -1704,7 +1698,7 @@
           </tr>
           <tr>
             <td>Compliance (Marcy)</td>
-            <td>~2 hrs by Oct 16 (opt-out rules), plus November review of which partner consents cover AI voice/text</td>
+            <td>~2 hrs by Oct 16 — number-level opt-out rule and opt-out-beats-consent sign-off</td>
           </tr>
           <tr>
             <td>Operations (Tasha)</td>
@@ -1712,7 +1706,7 @@
           </tr>
           <tr>
             <td>Concierge (Kris)</td>
-            <td>~1 hr to align on linked-lead display and value-ranked manual-dial queue</td>
+            <td>~1 hr to align on linked-lead display and manual-dial list</td>
           </tr>
           <tr>
             <td>Marketing</td>
@@ -1729,7 +1723,7 @@
         <strong>North star: Revenue from partner leads.</strong> Raw lead count isn’t the goal — leads double regardless. Two team-level metrics track whether the architecture is actually scaling:
       </p>
       <ul class="editorial-list">
-        <li>Time to get a new partner live — cosmetic-only partner in days; partner with semantic differences (multi-person, events, per-channel consent) in ≤2–3 weeks.<button class="cite" data-cite="22">22</button></li>
+        <li>Time to get a new partner live — today ~2 focused weeks for a typical custom build (longer with bespoke work, per Clever); target: cosmetic-only partner in days, semantic-difference partner in ≤2–3 weeks.<button class="cite" data-cite="22">22</button></li>
         <li>Time until a partner’s format change is detected and a fix PR opens — today 3 days (HomeBase) to ~3 weeks (MoveMate), found by accident; target same day (first affected payload).<button class="cite" data-cite="23">23</button></li>
       </ul>
     </section>
@@ -1749,21 +1743,21 @@
         <li><strong>Match on phone and auto-merge customer records.</strong><button class="cite" data-cite="28">28</button> Rejected: 1 in 5 phone-only matches is a household member (C4); merges are hard to undo. Link records with explicit rules instead.</li>
         <li><strong>Flag every uncertain case for human ops review.</strong><button class="cite" data-cite="29">29</button> Rejected: ~840 decisions/mo (~450 phone-only + ~390 cross-partner) swamps Ops’s ~8.7 hrs/mo. Owner-decided defaults handle the rule; humans handle exceptions only.</li>
         <li><strong>Build translation-as-config first.</strong><button class="cite" data-cite="30">30</button> Rejected: cosmetic mapping is the cheap part; semantic and downstream failures cost the money. Building config before modeling semantic cases is premature — moved to Phase 3.</li>
-        <li><strong>Use AI voice directly on Brightside overflow leads.</strong><button class="cite" data-cite="31">31</button> Rejected: FCC 2024 rules treat AI voice as artificial voice requiring express consent; Brightside is implied consent only. Instead, run AI voice/text on lower-value express-consent leads (NestQuote, MoveMate) to free human dialers for ~$420 Brightside leads.</li>
+        <li><strong>Stop dialing Brightside until it captures express consent.</strong><button class="cite" data-cite="31">31</button> Rejected: zero compliance risk, but Brightside brings ~$840k/mo. Manual dialing plus the digital flow covers implied consent lawfully today.</li>
       </ul>
     </section>
 
     <!-- Deliberately Not Doing -->
     <section id="deliberately-not-doing" class="editorial-section">
       <p class="eyebrow">DELIBERATELY NOT DOING</p>
-      <h2 class="section-heading">Eleven things this plan leaves out</h2>
+      <h2 class="section-heading">Twelve things this plan leaves out</h2>
       <p class="lead-para">
-        Scope discipline is half the architecture. Every item below was a plausible addition and is explicitly excluded.
+        Scope discipline is half the architecture. Every item below was a plausible addition and is explicitly excluded from core intake scope.
       </p>
       <ul class="editorial-list">
         <li>Asking Harbrook or any major partner to change their payload — that dependency is what the strategy eliminates.<button class="cite" data-cite="32">32</button></li>
         <li>Migrating the three existing custom partners onto the standard endpoint — we move them onto our shared translation layer with zero partner ask.<button class="cite" data-cite="33">33</button></li>
-        <li>Inventing the credit rule, number-level opt-out rule, or Brightside AI consent policy unilaterally — we bring suggested defaults to Partnerships and Compliance.<button class="cite" data-cite="34">34</button></li>
+        <li>Inventing the credit rule or number-level opt-out rule unilaterally — we bring suggested defaults to Partnerships and Compliance.<button class="cite" data-cite="34">34</button></li>
         <li>Changing partner payouts retroactively — the new credit rule applies going forward only.<button class="cite" data-cite="35">35</button></li>
         <li>Renegotiating the 180-day duplicate window or Harbrook’s $150 referral fee — commercial terms are out of scope; we change what happens to duplicates (routed, not dropped).<button class="cite" data-cite="36">36</button></li>
         <li>Replacing the customer + deal model before Harbrook go-live — too risky in 4 weeks; append-only log (F7a) first, full lead record (F7b) in November.<button class="cite" data-cite="37">37</button></li>
@@ -1771,6 +1765,7 @@
         <li>Keeping raw payloads forever — retain decision trails permanently, bound raw payload retention (e.g., 90–180 days) with Compliance.<button class="cite" data-cite="39">39</button></li>
         <li>Real-time paging or 24/7 on-call — with one engineer and 2 hrs/wk of ops, a daily digest naming an owner and action beats pages nobody answers.<button class="cite" data-cite="40">40</button></li>
         <li>Running geocoder and price-format hygiene as a standalone project — handled by validation during translation.<button class="cite" data-cite="41">41</button></li>
+        <li>Concierge and dialing capacity (including Brightside overflow) — Clever confirmed the flat-team constraint covers lead ingestion only; captured as a separate follow-on below.<button class="cite" data-cite="19">19</button></li>
         <li>Evaluating a third-party lead-distribution / iPaaS platform — out of scope for now; revisit only if partner count outgrows one engineer’s translation layer.<button class="cite" data-cite="42">42</button></li>
       </ul>
     </section>
@@ -1802,7 +1797,7 @@
         Forty-four payloads produce 45 auditable decisions with plain-English reasons: 19 autodial, 7 manual-dial, 5 digital concierge + email, 9 linked/merged/updated/idempotent, 1 suppressed (Owen Pruitt), and 1 ops exception (<code>cash-offer-v3</code>). The monitor raises 9 alerts catching every documented incident pattern — including HomeBase’s field rename on the very first payload.
       </p>
       <p class="body-para">
-        Inspect every decision side-by-side against today’s broken rules in the <a href="pipeline.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Live Pipeline Explorer</a>, or explore the 6 economics charts and full 43-entry decision log in <a href="thinking.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Thinking &amp; Artifacts</a>.
+        Inspect every decision side-by-side against today’s broken rules in the <a href="pipeline.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Live Pipeline Explorer</a>, or explore the 6 economics charts and full 56-entry decision log in <a href="thinking.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Thinking &amp; Artifacts</a>.
       </p>
     </section>
 
@@ -1811,14 +1806,31 @@
       <p class="eyebrow">3-MINUTE LOOM</p>
       <h2 class="section-heading">The decision I’m least sure of</h2>
       <p class="lead-para">
-        The walkthrough video focuses on the single biggest bet in this proposal — investing in the shared layer to free up our one engineer, which rests on assumption CA3 (maintenance and downstream triage cost more engineering time than new builds, and the gap widens at 2×).
+        Switched from CA3 after Clever confirmed typical custom builds take ~2 focused weeks and most engineering time goes elsewhere (#054). The riskiest call now is shipping Harbrook on October 29 together with the shared fixes it depends on inside 19 business days (#023, #029).
       </p>
       <ol class="editorial-ol">
-        <li><strong>The decision (0:00–0:30):</strong> don’t push major partners to a standard endpoint; fix the shared layer first and build Harbrook on top of it.</li>
-        <li><strong>Why I made it (0:30–1:30):</strong> all five incidents were downstream, caught late by accident; incident cost scales with partners × volume while build cost scales with partners only; Brightside proved the standard endpoint doesn’t prevent compliance failures.</li>
-        <li><strong>Why I’m unsure (1:30–2:15):</strong> the packet contains zero engineering-hour logs — five escalated incidents could be the tip of the iceberg or just two-hour patches.</li>
-        <li><strong>What would change my mind (2:15–3:00):</strong> Dev’s real numbers for build hours vs. maintenance hours. If builds take months and incidents take hours, shift investment faster toward build acceleration while still shipping Harbrook’s compliance dependencies.</li>
+        <li><strong>The decision (0:00–0:30):</strong> neither Harbrook standalone nor “fix everything first” — ship the shared fixes Harbrook pours into (phone opt-outs, per-channel consent, updates as updates, duplicate linking) and Harbrook on top of them in 19 business days with one engineer.</li>
+        <li><strong>Why I made it (0:30–1:30):</strong> Harbrook standalone inherits every broken rule on day one (Keisha Grant texted over opt-out, events dropped, loan officer dialed, Dana Whitfield double-called); fixing everything first (~20.5d fast / ~55d typical) misses the launch window; Harbrook’s ~$87k–$399k/mo value depends on those fixes working.</li>
+        <li><strong>Why I’m unsure (1:30–2:15):</strong> Clever notes a typical integration takes ~2 focused weeks, longer when bespoke — and Harbrook is bespoke (multi-person referrals, events, buy+sell). Post-scrutiny, the bundle is ~15–20d against ~15–18 working days after incidents, and assumes an AI-native pace (CA4).</li>
+        <li><strong>What would change my mind (2:15–3:00):</strong> the Friday Oct 16 checkpoint (switch to compliance-only fallback if behind, flagging duplicates to ops for two weeks) and Dev’s bespoke Harbrook estimate (if well over 2 weeks, add a contractor or negotiate a short slip — opt-out and consent fixes never slip).</li>
       </ol>
+    </section>
+
+    <!-- Follow-On Opportunity (Out of Core Scope) -->
+    <section id="follow-on" class="editorial-section">
+      <p class="eyebrow">FOLLOW-ON OPPORTUNITY · OUT OF CORE SCOPE</p>
+      <h2 class="section-heading">Concierge &amp; dialing capacity (Brightside overflow)</h2>
+      <p class="lead-para">
+        Clever confirmed the “team won’t grow” constraint applies strictly to lead ingestion, and welcomed dialing/concierge ideas as follow-on opportunities (#054). Nothing in the core intake plan above depends on this section.
+      </p>
+      <p class="body-para">
+        <strong>The ~$84k–$168k/mo leak, solved without waiting on Brightside.</strong> Brightside sends ~90 implied-consent leads/day against ~60/day of manual 5-minute dialing capacity (~670/mo miss the window at ~$420/lead). Because FCC 2024 rules classify AI voice as “artificial voice” requiring prior express consent, AI voice is never used on Brightside directly.
+      </p>
+      <ul class="editorial-list">
+        <li><strong>Capacity shift via AI voice &amp; text on express-consent lower-value leads:</strong> run AI outreach on lower-value express-consent leads (e.g., NestQuote ~$162/lead, MoveMate ~$105/lead — text only where F2 allows and Compliance confirms consent wording covers artificial voice/automated texts) to free human dialers for ~$420 Brightside leads.</li>
+        <li><strong>Expected-value queue ranking + prefilled digital overflow:</strong> prioritize Brightside manual 5-minute slots by expected value (existing customer ~2×, seller vs. buyer, price point, zip completeness) and send remaining overflow straight into a prefilled digital flow while staying in queue.</li>
+        <li><strong>A/B tested pilot (only if prioritized):</strong> randomize overflow (late manual call vs. digital-first) and lower-value leads (AI-first vs. human), reading early on contact rate and digital completion before expanding team-wide as volume doubles.</li>
+      </ul>
     </section>
   </main>
 
@@ -1848,6 +1860,7 @@
             <a href="#key-risks">Key Risks</a>
             <a href="#working-piece">Working Piece</a>
             <a href="#loom-walkthrough">3-Minute Loom</a>
+            <a href="#follow-on">Follow-On (§15)</a>
           </div>
         </div>
         <div class="footer-col">
@@ -1914,42 +1927,42 @@
         });
       }
 
-      // 1. Evidence Drawer Data (01-47 — grounded in proposal.md, findings.md, scrutiny.md, decision-log.md)
+      // 1. Evidence Drawer Data (01-47 — grounded in proposal.md, findings.md, scrutiny.md, decision-log.md #001-#056)
       const citations = {
-        "01": { title: "2× Volume, Same Team Constraint", body: "Leadership brief (Oct 1, 2026): leads will roughly double next year (~7 sources growing to ~11, plus monthly Marketing landing pages) while engineering and ops headcount stay fixed.", meta: "Source: Leadership Brief · Oct 1, 2026 · Decision #001", link: "thinking.html#decision-log", linkLabel: "View Decision Log →" },
+        "01": { title: "2× Volume, Same Ingestion Team (#001, #054)", body: "Leadership brief (Oct 1, 2026): leads will roughly double next year (~7 sources growing to ~11, plus monthly Marketing landing pages). Clever confirmed (#054) the flat-team constraint applies strictly to lead ingestion.", meta: "Source: Leadership Brief & Clever Q16 · Decisions #001, #054", link: "thinking.html#decisions", linkLabel: "View 56-Entry Decision Log →" },
         "02": { title: "Shared Layer Reframing (#014)", body: "Every documented incident in the last 90 days (B1–B5) originated in shared downstream handling — identity, consent, duplicates, and silent breaks — rather than partner-specific intake routes.", meta: "Source: findings.md (B1–B5) · Decision #014", link: "pipeline.html", linkLabel: "Inspect 45 Pipeline Decisions →" },
-        "03": { title: "Same-Day Drift + Automated Incident→PR Loop", body: "Every 90-day incident was caught by accident days to weeks late. Pairing same-day shape/rate monitoring with AI research + fix PR drafts (mandatory human review) protects the lone engineer’s calendar.", meta: "Source: proposal.md §4.1 · Working Prototype", link: "pipeline.html#monitor", linkLabel: "View 9 Live Monitor Alerts →" },
-        "04": { title: "Partner Valuation & Priority Framework (#038)", body: "Standardize everything we control (Clever pages + small partners). Translate only partners who won’t conform and clear a revenue-per-engineer-day bar set with Partnerships.", meta: "Source: proposal.md §3.2 · Decision #038", link: "thinking.html#harbrook-sim", linkLabel: "Open Harbrook Simulator →" },
-        "05": { title: "Why 2× Volume Triples the Incident Surface", body: "Incident cost scales with partners × volume while build cost scales with partners only. Going from 7 to ~11 sources at 2× volume roughly triples incident exposure against ~8.7 ops hrs/mo.", meta: "Source: scenarios.md · proposal.md §2.4", link: "thinking.html#charts", linkLabel: "Explore Economics Charts →" },
-        "06": { title: "Revenue at Risk & Harbrook Upside", body: "Bottom-up recoverable intake fixes: ~$45k/mo (~$35k–$67k). Brightside manual-dial overflow: ~$84k–$168k/mo. Top-down 5-partner ceiling: up to ~$330k/mo. Harbrook base upside: ~$246k/mo.", meta: "Source: proposal.md §2.3 · incident-math.md (#044)", link: "thinking.html#charts", linkLabel: "View Leakage Breakdown →" },
-        "07": { title: "10 Ranked Deliverables & Oct 29 Window", body: "19 business days from Fri Oct 2 to Thu Oct 29 minus ~2–5d ongoing incident load leaves ~15–18 eng-days. Phase 1 (shared fixes Harbrook depends on + F10) fits at AI-native pace (~14–18d) with an explicit Oct 16 fallback.", meta: "Source: fix-list.md · proposal.md §6 (#028, #031)", link: "thinking.html#decision-log", linkLabel: "Read Sizing Assumptions →" },
-        "08": { title: "Why Human Review Queues Collapse at 2×", body: "Phone-only matches (~450/mo) plus cross-partner duplicates (~390/mo) create ~840 human decisions/mo (~1,680 at 2×) against ~8.7 hrs/mo of Ops capacity. Owner-decided defaults are mandatory.", meta: "Source: proposal.md §5 · Decision #035, #042", link: "thinking.html#scrutiny", linkLabel: "Inspect Scrutiny Matrix →" },
+        "03": { title: "Same-Day Drift + Automated Incident→PR Loop", body: "Every 90-day incident was caught by accident days to weeks late. Pairing same-day shape/rate monitoring with AI research + fix PR drafts (mandatory human review) protects the lone engineer’s calendar.", meta: "Source: proposal.md §4.1 · Working Prototype", link: "pipeline.html#alerts", linkLabel: "View 9 Live Monitor Alerts →" },
+        "04": { title: "Partner Valuation & Priority Framework (#038)", body: "Standardize everything we control (Clever pages + small partners). Translate only partners who won’t conform and clear a revenue-per-engineer-day bar set with Partnerships.", meta: "Source: proposal.md §3.2 · Decision #038", link: "thinking.html#simulator", linkLabel: "Open Harbrook Simulator →" },
+        "05": { title: "Why 2× Volume Triples the Incident Surface", body: "Incident cost scales with partners × volume while build cost scales with partners only. Clever confirmed typical builds take ~2 focused weeks (~40–55 hrs/mo for 3–4 builds) while 2× incidents reach ~40–125 hrs/mo.", meta: "Source: scenarios.md · proposal.md §2.4 & Appendix C (#054)", link: "thinking.html#charts", linkLabel: "Explore Economics Charts →" },
+        "06": { title: "Revenue at Risk & Harbrook Upside", body: "Bottom-up recoverable intake fixes: ~$45k/mo (~$35k–$67k). Harbrook base upside: ~$246k/mo. Top-down 5-partner ceiling: up to ~$330k/mo. Brightside manual-dial overflow (~$84k–$168k/mo) sits out of core scope in §15 Follow-On.", meta: "Source: proposal.md §1, §2.3 & §15 · Decisions #044, #055", link: "thinking.html#charts", linkLabel: "View Leakage Breakdown →" },
+        "07": { title: "10 Ranked Deliverables & Oct 29 Window", body: "19 business days from Fri Oct 2 to Thu Oct 29 minus ~2–5d ongoing incident load leaves ~15–18 eng-days. Phase 1 (shared fixes Harbrook depends on + F10) fits at AI-native pace (~14–18d) with an explicit Oct 16 fallback.", meta: "Source: fix-list.md · proposal.md §6 (#028, #031)", link: "thinking.html#decisions", linkLabel: "Read Sizing Assumptions →" },
+        "08": { title: "Why Human Review Queues Collapse at 2×", body: "Phone-only matches (~450/mo) plus cross-partner duplicates (~390/mo) create ~840 human decisions/mo (~1,680 at 2×) against ~8.7 hrs/mo of Ops capacity. Three pre-launch policy defaults are mandatory.", meta: "Source: proposal.md §5 · Decisions #035, #042, #055", link: "thinking.html#scrutiny", linkLabel: "Inspect Scrutiny Matrix →" },
         "09": { title: "Shared Layer vs. Partner Code (B1–B5, D1–D5)", body: "Harbrook’s spec exercises every existing shared-layer gap at once: multi-person referrals (D1), per-channel consent (D2), purchase+sale 1-fee deals (D3), follow-up events (D4), and 5× retries (D5).", meta: "Source: findings.md (B1–B5, D1–D5)", link: "pipeline.html", linkLabel: "See Harbrook Test Batch Results →" },
-        "10": { title: "Harbrook Flat $150/Referral Economics (D8)", body: "Harbrook sends one webhook format to 30+ referral partners for a flat $150 per referral fee and will not build to Clever’s schema. Asking them to conform puts Clever’s launch in their backlog.", meta: "Source: Harbrook Spec (D8) · proposal.md §3.3", link: "thinking.html#harbrook-sim", linkLabel: "Run Harbrook Scenarios →" },
-        "11": { title: "Harbrook Volume & Conversion Assumptions (CA2)", body: "Base model: ~250 referrals/mo at launch (spec), ≥22% conversion (Keyrock pre-approved mortgage benchmark). Sensitivity tested from 12% low ($87k/mo) to 30% high ($399k/mo).", meta: "Source: scenarios.md · Assumption CA2 (#021)", link: "thinking.html#harbrook-sim", linkLabel: "Adjust Conversion Assumptions →" },
+        "10": { title: "Harbrook Flat $150/Referral Economics (D8)", body: "Harbrook sends one webhook format to 30+ referral partners for a flat $150 per referral fee and will not build to Clever’s schema. Asking them to conform puts Clever’s launch in their backlog.", meta: "Source: Harbrook Spec (D8) · proposal.md §3.3", link: "thinking.html#simulator", linkLabel: "Run Harbrook Scenarios →" },
+        "11": { title: "Harbrook Volume & Conversion Assumptions (CA2)", body: "Base model: ~250 referrals/mo at launch (spec), ≥22% conversion (Keyrock pre-approved mortgage benchmark). Sensitivity tested from 12% low ($87k/mo) to 30% high ($399k/mo).", meta: "Source: scenarios.md · Assumption CA2 (#021)", link: "thinking.html#simulator", linkLabel: "Adjust Conversion Assumptions →" },
         "12": { title: "Harbrook Net Revenue per Converted Referral", body: "Appendix B math: gross/side ($3,882) × (1 + 33% purchase-and-sale mix) − $150 referral fee → $986/referral, or ~$4,480 per converted referral (~$246k/mo at 250 referrals).", meta: "Source: proposal.md Appendix B · analysis/analyze.py", link: "thinking.html#charts", linkLabel: "Inspect Source Economics →" },
-        "13": { title: "Harbrook Integration Effort (F10)", body: "Estimated 5 eng-days (AI-native) to 14 eng-days (typical) for Harbrook’s two endpoints, <10s 2xx async intake, idempotency on referral_id/event_id, multi-person parsing, and 2-deal/1-fee logic.", meta: "Source: fix-list.md (F10) · Assumption CA4 (Dev to validate)", link: "thinking.html#scrutiny", linkLabel: "Review Estimate Scrutiny →" },
+        "13": { title: "Harbrook Integration Effort (F10)", body: "Estimated 5 eng-days (AI-native) to 14 eng-days (typical) for Harbrook’s two endpoints, <10s 2xx async intake, idempotency on referral_id/event_id, multi-person parsing, and 2-deal/1-fee logic. Clever notes typical builds take ~2 focused weeks, longer when bespoke (#054).", meta: "Source: fix-list.md (F10) · Clever Q10 (#054)", link: "thinking.html#scrutiny", linkLabel: "Review Estimate Scrutiny →" },
         "14": { title: "Not Called When Expected (5 Documented Cases)", body: "B1 NestQuote Jul 22 (~340 status re-sends dropped as dups); B3 MoveMate Sep 2 (112 no-phone leads untouched ~3 wks); B4 HomeBase Sep 8 (~130 leads lost over 3.3d rename); C8 Monica Reyes (171d lost deal dropped); C13 cash-offer-v3 (no consent/email).", meta: "Source: findings.md (B1, B3, B4, C8, C13)", link: "pipeline.html", linkLabel: "Inspect All 5 Cases in Pipeline →" },
-        "15": { title: "Called More Than Expected (Compliance & Dupes)", body: "B2 Aug 12 / Owen Pruitt (keyrock_05, email-only opt-out miss); B5 Sep 15 Brightside (implied consent autodialed); C7 Keisha Grant (Harbrook text:true vs Clever opt-out); C2 Ruth Abernathy (196d active deal double-called/paid) & C11 Derek Mills (11-min dup).", meta: "Source: findings.md (B2, B5, C2, C7, C11)", link: "pipeline.html", linkLabel: "Compare Old vs. New Outcomes →" },
-        "16": { title: "Schema Drift & Silent Failure Evidence", body: "HomeBase renamed phone → phone_number on Sep 8 with zero alert; cash-offer-v3 and agent-match shipped to /intake/web with no consent field; only 2 of 7 sources retain raw payloads (30 days).", meta: "Source: findings.md (B4, C13, P2, P4)", link: "pipeline.html#monitor", linkLabel: "See First-Payload Drift Alert →" },
+        "15": { title: "Called More Than Expected (Compliance & Dupes)", body: "B2 Aug 12 / Owen Pruitt (keyrock_05, email-only opt-out miss); B5 Sep 15 Brightside (implied consent autodialed); C7 Keisha Grant (Harbrook text:true vs Clever opt-out); C2 Ruth Abernathy (196d active deal double-called/paid) & C11 Derek Mills (11-min dup).", meta: "Source: findings.md (B2, B5, C2, C7, C11)", link: "pipeline.html#outcomes", linkLabel: "Compare Old vs. New Outcomes →" },
+        "16": { title: "Schema Drift & Silent Failure Evidence", body: "HomeBase renamed phone → phone_number on Sep 8 with zero alert; cash-offer-v3 and agent-match shipped to /intake/web with no consent field; only 2 of 7 sources retain raw payloads (30 days).", meta: "Source: findings.md (B4, C13, P2, P4)", link: "pipeline.html#alerts", linkLabel: "See First-Payload Drift Alert →" },
         "17": { title: "Duplicate Credit & Household Identity Evidence", body: "~390 cross-partner duplicates/mo (1 in 20 Keyrock leads) with ad-hoc credit decisions causing payout disputes. Phone-only matching catches +~3% existing customers, but 1 in 5 is a household member (C4).", meta: "Source: findings.md (C3, C4, A1–A4) · proposal.md §2.3", link: "thinking.html#charts", linkLabel: "View Matching Analysis →" },
         "18": { title: "Bottom-Up Recoverable Intake Fixes (~$45k/mo)", body: "NestQuote re-sends: ~740/mo × $162 × 30% recoverable × 90% ≈ $32k/mo ($22k–$54k). MoveMate no-phone: ~190/mo × $105 × 40% × 90% ≈ $7k/mo. HomeBase-class drift: ~$19k/incident × ~1/qtr ≈ $6k/mo. Total ~$45k/mo (~$35k–$67k).", meta: "Source: proposal.md §2.3 · Assumption CA1 (#044)", link: "thinking.html#charts", linkLabel: "See Leakage Math →" },
-        "19": { title: "Brightside Manual-Dial Overflow (~$84k–$168k/mo)", body: "Since Sep 15, Brightside’s ~90 implied-consent leads/day exceed concierge’s ~60/day manual-dial capacity within 5 min. ~670 leads/mo miss the window at ~$420/lead (30–60% value decay = ~$84k–$168k/mo).", meta: "Source: proposal.md §2.3 & §4.4 (#046)", link: "thinking.html#decision-log", linkLabel: "Read Brightside Overflow Plan →" },
+        "19": { title: "Brightside Manual-Dial Overflow (~$84k–$168k/mo · Follow-On §15)", body: "Since Sep 15, Brightside’s ~90 implied-consent leads/day exceed concierge’s ~60/day manual-dial capacity within 5 min (~670/mo miss the window at ~$420/lead). Moved out of core ingestion scope into §15 Follow-On after Clever confirmed only ingestion headcount is fixed (#054–#055).", meta: "Source: proposal.md §2.3 & §15 · Decisions #046, #054, #055", link: "thinking.html#decisions", linkLabel: "Read Clever Q16 Scope Decision →" },
         "20": { title: "TCPA Statutory Exposure & Ops Capacity Ceiling", body: "Two TCPA breaches in 90 days (B2, B5); statutory damages accrue per call/text and scale with volume. Ops has ~2 hrs/wk (~8.7 hrs/mo) for intake — one MoveMate-size backlog consumes the whole month.", meta: "Source: proposal.md §2.3 · findings.md (B2, B5)", link: "thinking.html#scrutiny", linkLabel: "Review Compliance & Ops Risks →" },
-        "21": { title: "Harbrook Sensitivity & Break-Even Analysis", body: "At 250 referrals/mo: Low (12% conv, 20% buy+sell) = $87k/mo; Base (22%, 33%) = $246k/mo; High (30%, 50%) = $399k/mo. Harbrook’s value depends on F1, F2, F4, and F6 working on day one.", meta: "Source: scenarios.md · proposal.md Appendix B", link: "thinking.html#harbrook-sim", linkLabel: "Open Harbrook Simulator →" },
-        "22": { title: "Team Metric: Time to Partner Live", body: "Today: custom builds take weeks (Dev to confirm exact baseline). Target: cosmetic-only partners in days via config; semantic-difference partners (multi-person, events) in ≤2–3 weeks.", meta: "Source: proposal.md §10 · questions-for-stakeholders.md", link: "thinking.html#decision-log", linkLabel: "See Stakeholder Validation Plan →" },
-        "23": { title: "Team Metric: Time to Detect Drift & Open PR", body: "Today: 3 days (HomeBase) to ~3 weeks (MoveMate), discovered by accident. Target: same day on the first affected payload — verified by the prototype catching HomeBase’s rename on payload #1.", meta: "Source: proposal.md §10–11 · prototype/", link: "pipeline.html#monitor", linkLabel: "Verify HomeBase Alert →" },
-        "24": { title: "Rejected: Require Standard Endpoint for Everyone", body: "Dev’s fair pushback pressure-tested (#038): Harbrook (30+ partners) won’t conform; 3 existing partners don’t; and Brightside proved the standard endpoint didn’t prevent the worst compliance incident because it lacked consent.", meta: "Source: proposal.md §3.3 & §8 · Decision #038", link: "thinking.html#decision-log", linkLabel: "Read Decision #038 →" },
+        "21": { title: "Harbrook Sensitivity & Break-Even Analysis", body: "At 250 referrals/mo: Low (12% conv, 20% buy+sell) = $87k/mo; Base (22%, 33%) = $246k/mo; High (30%, 50%) = $399k/mo. Harbrook’s value depends on F1, F2, F4, and F6 working on day one.", meta: "Source: scenarios.md · proposal.md Appendix B", link: "thinking.html#simulator", linkLabel: "Open Harbrook Simulator →" },
+        "22": { title: "Team Metric: Time to Partner Live (Clever Q10 Baseline)", body: "Today: ~2 focused weeks for a typical custom integration, longer with bespoke work (Clever Q10, #054). Target: cosmetic-only partners in days via config; semantic-difference partners in ≤2–3 weeks.", meta: "Source: proposal.md §10 · Decision #054", link: "thinking.html#decisions", linkLabel: "Read Clever Q10 Answer (#054) →" },
+        "23": { title: "Team Metric: Time to Detect Drift & Open PR", body: "Today: 3 days (HomeBase) to ~3 weeks (MoveMate), discovered by accident. Target: same day on the first affected payload — verified by the prototype catching HomeBase’s rename on payload #1.", meta: "Source: proposal.md §10–11 · prototype/", link: "pipeline.html#alerts", linkLabel: "Verify HomeBase Alert →" },
+        "24": { title: "Rejected: Require Standard Endpoint for Everyone", body: "Dev’s fair pushback pressure-tested (#038): Harbrook (30+ partners) won’t conform; 3 existing partners don’t; and Brightside proved the standard endpoint didn’t prevent the worst compliance incident because it lacked consent.", meta: "Source: proposal.md §3.3 & §8 · Decision #038", link: "thinking.html#decisions", linkLabel: "Read Decision #038 →" },
         "25": { title: "Rejected: Ship Harbrook Standalone First", body: "Fastest visible demo, but Harbrook immediately hits every broken rule: Keisha Grant texted over opt-out, follow-up events dropped as dups, loan officer dialed, Dana Whitfield & J. Pike double-called.", meta: "Source: proposal.md §4.3 & §8 · findings.md (D1–D5)", link: "pipeline.html", linkLabel: "See Harbrook Test Cases →" },
-        "26": { title: "Rejected: Fix Everything Downstream Before Harbrook", body: "Pure ‘plug the holes’ instinct (#023) totals ~20.5 eng-days fast / ~55d typical for F1–F8 + F10, missing Oct 29. Resolved (#029) by fixing the specific shared holes Harbrook pours into first.", meta: "Source: proposal.md §8 · Decisions #023, #029", link: "thinking.html#decision-log", linkLabel: "Read Sequencing Decisions →" },
-        "27": { title: "Rejected: Add Permanent Engineering Headcount", body: "Leadership’s explicit constraint is 2× volume with the same team. External engineering is kept strictly as a 2–3 week contractor contingency triggered Oct 16 if pace proves typical.", meta: "Source: proposal.md §6–8 · Decision #031", link: "thinking.html#scrutiny", linkLabel: "Review Pace Assumptions →" },
+        "26": { title: "Rejected: Fix Everything Downstream Before Harbrook", body: "Pure ‘plug the holes’ instinct (#023) totals ~20.5 eng-days fast / ~55d typical for F1–F8 + F10, missing Oct 29. Resolved (#029) by fixing the specific shared holes Harbrook pours into first.", meta: "Source: proposal.md §8 · Decisions #023, #029", link: "thinking.html#decisions", linkLabel: "Read Sequencing Decisions →" },
+        "27": { title: "Rejected: Add Permanent Engineering Headcount", body: "Leadership’s explicit constraint is 2× volume with the same lead-ingestion team (#054). External engineering is kept strictly as a 2–3 week contractor contingency triggered Oct 16 if pace proves typical.", meta: "Source: proposal.md §6–8 · Decisions #031, #054", link: "thinking.html#scrutiny", linkLabel: "Review Pace Assumptions →" },
         "28": { title: "Rejected: Phone Match & Auto-Merge", body: "Phone matching recovers ~3% of returning customers (~2× conversion), but 1 in 5 phone-only matches is a spouse or household member (C4). Merging corrupts records irreversibly; link with rules instead.", meta: "Source: findings.md (C3, C4) · proposal.md §8", link: "pipeline.html", linkLabel: "Inspect J. Pike Match Case →" },
         "29": { title: "Rejected: Human Review Queue for Uncertain Cases", body: "Used in the prototype to avoid inventing policy (#034), but scrutiny (#035) proved ~840 decisions/mo (~450 phone-only + ~390 cross-partner) overwhelms ~8.7 ops hrs/mo.", meta: "Source: scrutiny.md · Decisions #034, #035, #042", link: "thinking.html#scrutiny", linkLabel: "Read Scrutiny Audit →" },
-        "30": { title: "Rejected: Translation-as-Config First", body: "Field renaming is the cheap part (0.5–2d). The costly incidents are semantic and downstream (consent, updates, multi-person, dupes). Building generic config before modeling real semantic patterns is premature.", meta: "Source: proposal.md §8 · fix-list.md (F9)", link: "thinking.html#decision-log", linkLabel: "See Phase 3 Scope →" },
-        "31": { title: "Rejected: AI Voice on Brightside Overflow Itself", body: "FCC 2024 ruling classifies AI voice as ‘artificial voice’ under TCPA, requiring prior express written consent. Brightside has implied consent only. AI runs on express-consent lower-value leads instead, freeing humans for Brightside.", meta: "Source: proposal.md §4.4 & §8 · Assumption CA8 (#046, #047)", link: "thinking.html#decision-log", linkLabel: "Read Brightside AI Plan →" },
+        "30": { title: "Rejected: Translation-as-Config First", body: "Field renaming is the cheap part (0.5–2d). The costly incidents are semantic and downstream (consent, updates, multi-person, dupes). Building generic config before modeling real semantic patterns is premature.", meta: "Source: proposal.md §8 · fix-list.md (F9)", link: "thinking.html#decisions", linkLabel: "See Phase 3 Scope →" },
+        "31": { title: "Rejected: Stop Dialing Brightside Until Consent Is Captured", body: "Zero compliance risk, but Brightside brings ~$840k/mo. Manual dialing plus the digital flow covers implied-consent leads lawfully without halting revenue. (AI voice on Brightside overflow is addressed separately in §15 Follow-On.)", meta: "Source: proposal.md §8 & §15 · Decision #055", link: "thinking.html#decisions", linkLabel: "See Scope Restructuring (#055) →" },
         "32": { title: "Not Doing: Asking Major Partners to Change", body: "Eliminating external roadmap dependencies for Tier 1 partners is the core thesis. Clever absorbs translation on its side when the partner clears the revenue-per-day bar.", meta: "Source: proposal.md §9 · Decision #038" },
         "33": { title: "Not Doing: Migrating Existing Custom Partners to Standard", body: "NestQuote, Keyrock, and HomeBase move onto our shared internal translation layer in Phase 3 with zero engineering work requested from them.", meta: "Source: proposal.md §6 & §9" },
-        "34": { title: "Not Doing: Unilateral Policy Invention", body: "Credit rules, number-level opt-out precedence, and AI consent coverage belong to Partnerships (Rachel) and Compliance (Marcy). Product brings clear defaults and dates.", meta: "Source: proposal.md §5 & §9 · Decision #042" },
+        "34": { title: "Not Doing: Unilateral Policy Invention", body: "Credit rules and number-level opt-out precedence belong to Partnerships (Rachel) and Compliance (Marcy). Product brings clear defaults and Oct 16 dates.", meta: "Source: proposal.md §5 & §9 · Decision #042" },
         "35": { title: "Not Doing: Retroactive Payout Adjustments", body: "The written partner credit rule applies going forward from go-live with an auditable trail on every lead, avoiding historical accounting churn while resolving future disputes.", meta: "Source: proposal.md §5 & §9" },
         "36": { title: "Not Doing: Renegotiating 180-Day Window or $150 Fee", body: "Commercial terms stay untouched. The engineering fix changes what happens to a duplicate (linked and routed, not silently dropped) rather than rewriting contracts.", meta: "Source: proposal.md §9 · findings.md (C2, D3)" },
         "37": { title: "Not Doing: Full Customer/Deal Schema Rewrite Before Oct 29", body: "Too high-risk inside a 4-week deadline. Stage A (F7a append-only log) ships pre-launch; Stage B (F7b full lead record before customer/deal) lands in November.", meta: "Source: proposal.md §4.2, §9 & §13" },

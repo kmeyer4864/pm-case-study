@@ -307,7 +307,7 @@
       <div class="stat rv d1">
         <div class="big g" data-target="330" data-prefix="$" data-suffix="k">$330k</div>
         <p class="lbl">Top-down monthly revenue ceiling at risk across 5 partners</p>
-        <p class="sub">Bottom-up fixes recover ~$45k/mo plus ~$84k–$168k/mo in Brightside overflow<button type="button" data-cite="leak-range" aria-label="Citation 01">01</button> — tackled via Incident → AI Research → Open PR → Review.</p>
+        <p class="sub">Bottom-up intake fixes recover ~$45k/mo (~$35k–$67k), with ~$84k–$168k/mo Brightside overflow flagged as a follow-on<button type="button" data-cite="leak-range" aria-label="Citation 01">01</button> — tackled via Incident → AI Research → Open PR → Review.</p>
       </div>
       <div class="stat rv d2">
         <div class="big" data-target="44">44</div>
@@ -372,23 +372,23 @@
       <svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg>
     </div>
     <h3 id="loomTitle" style="margin:0">3-Minute Loom · Ready to Embed</h3>
-    <p style="margin-top:8px">Topic: <strong>Betting that automating maintenance frees our engineer to spend ~90% of time on gated high-value custom builds (CA3 + partner coordination share).</strong></p>
+    <p style="margin-top:8px">Topic: <strong>Shipping Harbrook on October 29 together with the shared fixes it depends on inside 19 business days (#023, #029 — switched from CA3 after Clever’s Q10 answer, #054).</strong></p>
     <div class="mbeats">
       <div class="mbeat">
         <b>0:00 – 0:30 · The Decision</b>
-        <span>Put “every partner conforms” to bed. Fix the overlapping shared data model first, dedicate ~90% of eng time to high-value custom partners like Harbrook, and let an AI incident-to-PR pipeline absorb routine bug maintenance.</span>
+        <span>Neither Harbrook standalone nor “fix everything first.” Build the shared fixes Harbrook pours into (phone opt-outs, per-channel consent, updates as updates, duplicate linking) and Harbrook on top of them in 19 business days with one engineer.</span>
       </div>
       <div class="mbeat">
         <b>0:30 – 1:30 · Why I Made It</b>
-        <span>Harbrook won’t change for 1 of 30 partners, Brightside broke on our standard API, and silent downstream failures scale with partners × volume — so automating triage and compressing partner feedback loops is the only way one engineer doubles volume.</span>
+        <span>Harbrook standalone inherits every broken rule on day one (Keisha Grant texted over opt-out, events dropped, loan officer dialed, Dana Whitfield double-called); fixing everything first (~20.5d fast / ~55d typical) misses Oct 29; Harbrook’s ~$87k–$399k/mo value depends on those fixes working.</span>
       </div>
       <div class="mbeat">
         <b>1:30 – 2:15 · Why I’m Unsure</b>
-        <span>Zero engineering-hour data in the packet. If those 5 escalated incidents were quick 2-hour patches and custom builds are mostly slow internal CRM plumbing rather than partner coordination waits, AI triage frees far less capacity than I’m betting.</span>
+        <span>Clever confirmed a typical integration takes ~2 focused weeks, longer when bespoke — and Harbrook is bespoke (multi-person referrals, events, buy+sell). Post-scrutiny, the bundle is ~15–20d against ~15–18 working days after incidents, assuming AI-native pace (CA4).</span>
       </div>
       <div class="mbeat">
         <b>2:15 – 3:00 · What Would Change My Mind</b>
-        <span>Dev’s real split of build vs. maintenance hours and coding vs. coordination days. If internal build work dominates, pull schema/config tooling ahead of the AI incident pipeline — while keeping Phase 1 compliance &amp; Harbrook unchanged.</span>
+        <span>The Fri Oct 16 checkpoint (switch to compliance-only fallback if behind, flagging duplicates to ops for two weeks) and Dev’s bespoke Harbrook estimate (if well over 2 weeks, add a contractor or negotiate a short slip — opt-out &amp; consent fixes never move).</span>
       </div>
     </div>
     <p style="margin-top:16px;font-size:12.5px">To swap in the recorded video, paste your Loom embed link into <code>LOOM_EMBED_URL</code> at the top of <code>assets/site.js</code>.</p>

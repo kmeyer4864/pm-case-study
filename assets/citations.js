@@ -108,11 +108,11 @@
     },
     'leak-range': {
       type: 'math',
-      title: '$100k–$330k/mo silent revenue leak (restated)',
-      source: 'Derived from Packet §6 volume × fail rate × conv × rev/conv (Decision #036)',
-      summary: 'Upper bound (~$330k/mo) assumes every failed lead is never worked. Lower bound (~$100k/mo) discounts NestQuote’s 18% failure rate because many are status re-sends on active deals.',
-      detail: 'Breakdown of upper bound: NestQuote ~$157k, Keyrock ~$118k, HomeBase ~$29k, Brightside ~$17k, MoveMate ~$11k. At 2× volume with unchanged failure rates, exposure doubles to ~$200k–$660k/mo (excluding TCPA damages).',
-      pushback: 'Scrutiny caught that our initial $200k–$330k estimate overstated NestQuote; restating honestly to $100k–$330k makes the case stronger and more defensible.',
+      title: '~$45k/mo bottom-up intake fixes (up to ~$330k ceiling)',
+      source: 'Derived bottom-up from incident log (Decision #044) & Packet §6 ceiling (#036)',
+      summary: 'Top-down failure rates put up to ~$330k/mo at risk (ceiling). Sizing each logged incident bottom-up puts recoverable intake fixes at ~$45k/mo (~$35k–$67k, ~$90k/mo at 2×): NestQuote re-sends ~$32k, MoveMate no-phone ~$7k, HomeBase-class drift ~$6k.',
+      detail: 'Separately, Brightside manual-dial overflow (~$84k–$168k/mo since Sep 15) sits outside core intake scope in §15 Follow-On after Clever confirmed the flat-team constraint applies only to lead ingestion (#054–#055).',
+      pushback: 'Restated twice (#036 and #044): NestQuote’s 18% is mostly status re-sends and Keyrock’s 7% is mostly duplicates already worked, so bottom-up sizing is far more defensible than quoting the $330k ceiling.',
       link: { label: 'Explore Leak Breakdown Chart →', href: 'thinking.html#charts' }
     },
     'harbrook-val': {
@@ -149,14 +149,14 @@
     },
     'ca3-maint': {
       type: 'assumption',
-      exposure: 'high',
-      title: 'CA3: Maintenance & triage eat more eng time than builds',
-      source: 'Stated Assumption · Decision #015 · 3-Min Loom Topic',
-      summary: 'The packet gives zero engineering-hour figures. Five escalated incidents in 90 days is a floor, not a ceiling — we assume keeping fragile downstream logic alive steals the time needed for custom builds.',
-      detail: 'If incidents actually take hours while builds take months, freeing eng time via downstream automation saves less than expected.',
-      flip: 'Dev Patel reports custom builds take months each and incidents are quick 2-hour patches. Then we pull build-acceleration & partner loop tooling ahead of downstream polish, and justify Phase 1 shared fixes purely on compliance + Harbrook.',
-      validate: 'Dev Patel (Engineering): hours per custom build vs. hours/month on maintenance & incidents.',
-      link: { label: 'Inspect Decision #015 & Loom Outline →', href: 'thinking.html#decisions' }
+      exposure: 'med',
+      title: 'CA3: Maintenance & triage cost more eng time than builds',
+      source: 'Partly Supported by Clever Q10 · Decisions #015, #054',
+      summary: 'Clever confirmed a typical integration takes ~2 focused weeks (~80 hrs, intermittent) and “the majority of the time” goes to maintenance or unrelated work (~40–55 hrs/mo for 3–4 builds vs. ~40–125 hrs/mo estimated 2× incidents).',
+      detail: 'Because maintenance is lumped with unrelated work, CA3 is supported rather than proven — and the 3-minute Loom shifted to the riskier Oct 29 Harbrook + shared-fixes deadline call (#023/#029).',
+      flip: 'Dev unbundles “maintenance or unrelated” and shows pure maintenance is tiny. Then the shared layer is justified primarily on compliance & Harbrook, and build acceleration (F9) moves up.',
+      validate: 'Dev Patel (Engineering): pure integration maintenance hours separate from unrelated work.',
+      link: { label: 'Inspect Clever Q10 Answer (#054) →', href: 'thinking.html#decisions' }
     },
     'ca4-pace': {
       type: 'assumption',

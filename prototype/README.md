@@ -2,8 +2,8 @@
 
 Runs every payload in the packet through the phase-1 plan (decision-log 029) and a silent-failure monitor (032).
 
-    python3 -I run.py ~/Downloads/packet                      # writes out/report.html + out/decisions.json
-    python3 -I tests/test_pipeline.py ~/Downloads/packet      # 19 tests
+    python3 -I run.py ../packet                      # writes out/report.html + out/decisions.json
+    python3 -I tests/test_pipeline.py ../packet      # 20 tests
 
 Python 3.9+, standard library only.
 

@@ -159,8 +159,8 @@
   <div class="thero-in">
     <div class="thero-txt">
       <p class="kick"><span class="bar"></span>Systems track · Evidence &amp; Judgment</p>
-      <h1>Data, Charts &amp; the 43-Decision Thinking Trail</h1>
-      <p class="role">6 Interactive Charts · Harbrook Simulator · 43 Logged Decisions · 26 Adversarial Pushbacks</p>
+      <h1>Data, Charts &amp; the 56-Decision Thinking Trail</h1>
+      <p class="role">6 Interactive Charts · Harbrook Simulator · 56 Logged Decisions · 26 Adversarial Pushbacks</p>
     </div>
     <div class="thero-art" aria-hidden="true">
       <div class="tpanel">
@@ -201,7 +201,7 @@
         <circle class="breathe" cx="186" cy="30" r="3.4" fill="#0075EB"/>
         <circle class="halo" cx="186" cy="30" r="8.6" fill="none" stroke="#0075EB" stroke-opacity=".35"/>
         <text class="lb" x="202" y="34">EVIDENCE &amp; JUDGMENT</text>
-        <text class="lb q" x="544" y="34" text-anchor="end">43 DECISIONS · 26 PUSHBACKS</text>
+        <text class="lb q" x="544" y="34" text-anchor="end">56 DECISIONS · 26 PUSHBACKS</text>
         <line x1="170" y1="50" x2="544" y2="50" stroke="url(#thDv)" stroke-opacity=".15" stroke-width="1"/>
 
         <!-- Upper: Signal / Revenue & Leak chart bars -->
@@ -264,7 +264,7 @@
         <text class="lb s" x="438" y="248" text-anchor="middle">#036</text>
 
         <rect class="chip" x="476" y="213" width="68" height="26" rx="13"/>
-        <text class="lb s br" x="510" y="230" text-anchor="middle">#043 LIVE</text>
+        <text class="lb s br" x="510" y="230" text-anchor="middle">#056 LIVE</text>
         <rect class="chip" x="476" y="246" width="68" height="24" rx="12"/>
         <text class="lb s q" x="510" y="261.5" text-anchor="middle">AUDIT LOG</text>
       </svg>
@@ -277,7 +277,7 @@
   <div class="tnav-in">
     <a href="#charts" class="active">Interactive Charts</a>
     <a href="#simulator">Harbrook Simulator</a>
-    <a href="#decisions">Decision Log (43)</a>
+    <a href="#decisions">Decision Log (56)</a>
     <a href="#scrutiny">Adversarial Scrutiny</a>
     <a href="#questions">Stakeholder Questions</a>
   </div>
@@ -445,19 +445,19 @@
       </div>
     </section>
 
-    <!-- ══════════════════ 3. DECISION LOG EXPLORER (43) ══════════════════ -->
+    <!-- ══════════════════ 3. DECISION LOG EXPLORER (56) ══════════════════ -->
     <section id="decisions" data-sect>
       <div class="sh">
         <span class="ic"><svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg></span>
-        <h2>The 43-Decision Thinking Trail</h2>
+        <h2>The 56-Decision Thinking Trail</h2>
       </div>
-      <p>Every major decision, assumption, challenge, revision, and dead end logged live from Session 1 through the final proposal. Shows explicitly what was <strong>Keenan’s call</strong> versus <strong>AI analysis</strong>, where confidence changed, and where scrutiny overturned earlier instincts.</p>
+      <p>Every major decision, assumption, challenge, revision, and Clever Q&amp;A logged live from Session 1 through the final restructured proposal (`#001–#056`). Shows explicitly what was <strong>Keenan’s call</strong>, <strong>Clever’s answer</strong>, and <strong>AI analysis</strong>.</p>
 
       <div class="kstrip" id="decKpis"></div>
 
       <div class="filter-bar">
         <div class="search-row" style="margin:0 0 12px">
-          <input type="search" id="decSearch" class="search-in" placeholder="Search 43 entries by keyword, partner, ID (#014, Harbrook, Owen, CA3, consent)…" aria-label="Search decision log">
+          <input type="search" id="decSearch" class="search-in" placeholder="Search 56 entries by keyword, partner, ID (#014, #054, Harbrook, Owen, CA3, Brightside)…" aria-label="Search decision log">
         </div>
         <div class="filter-group" id="decTypeFilters">
           <span class="fg-lbl">Type</span>
@@ -467,11 +467,13 @@
           <button type="button" class="chip-btn" data-val="QUESTION">QUESTION</button>
           <button type="button" class="chip-btn" data-val="EXPLORE">EXPLORE</button>
           <button type="button" class="chip-btn" data-val="REVISED">REVISED</button>
+          <button type="button" class="chip-btn" data-val="EDIT">EDIT</button>
         </div>
         <div class="filter-group" id="decWhoFilters">
           <span class="fg-lbl">Whose Call</span>
           <button type="button" class="chip-btn active" data-val="ALL">All</button>
           <button type="button" class="chip-btn" data-val="Candidate">Candidate</button>
+          <button type="button" class="chip-btn" data-val="Clever">Clever</button>
           <button type="button" class="chip-btn" data-val="AI analysis">AI analysis</button>
         </div>
         <div class="filter-group" id="decConfFilters">
@@ -484,7 +486,7 @@
       </div>
 
       <div class="filter-meta">
-        <span id="decCount">Showing 43 of 43 entries</span>
+        <span id="decCount">Showing 56 of 56 entries</span>
         <div class="meta-actions">
           <button type="button" class="link-btn" id="decExpandAll">Expand all visible</button>
           <button type="button" class="link-btn" id="decCollapseAll">Collapse all</button>
@@ -505,19 +507,19 @@
 
       <p class="sub-h">The 5 Findings That Actually Changed the Proposal</p>
       <div class="asks packet">
-        <div class="ask"><span class="n">1</span><div class="at">CA1 · Leak Restated to $100k–$330k</div><p>Earlier $200k–$330k overstated NestQuote (mostly status re-sends of active customers). Restated honestly (#036); inheritance, compliance &amp; labor carry more weight.</p></div>
+        <div class="ask"><span class="n">1</span><div class="at">CA1 · Sized Bottom-Up to ~$45k/mo</div><p>Top-down $330k is a ceiling (#036). Incident-by-incident math (#044) puts recoverable intake fixes at ~$45k/mo (~$35k–$67k), with ~$84k–$168k/mo Brightside overflow moved to follow-on §15.</p></div>
         <div class="ask"><span class="n">2</span><div class="at">CA6 / F8 / A1 · Rules Required Pre-Launch</div><p>~450 phone-match reviews + ~390 credit decisions/mo break 8.7 ops hrs/mo. Replaced “flag for review” with owner-signed defaults needed by Oct 16 (#042).</p></div>
-        <div class="ask"><span class="n">3</span><div class="at">CA3 · Maintenance &gt; Build Is Untested</div><p>The packet has zero engineering-hour figures. Central premise for freeing the engineer — surfaced head-on as the 3-minute Loom topic.</p></div>
+        <div class="ask"><span class="n">3</span><div class="at">CA3 · Partly Supported After Clever Q10 (#054)</div><p>Clever confirmed typical builds take ~2 focused weeks (~80 hrs) and “the majority of the time” goes to maintenance or unrelated work. Loom shifted to Oct 29 deadline sequencing (#023/#029).</p></div>
         <div class="ask"><span class="n">4</span><div class="at">F1 Depends on F8a (Stop Overwriting)</div><p>Checking opt-outs by phone fails if every new lead overwrites the customer’s single phone field. Bundled F8a directly into Phase 1 alongside F1.</p></div>
-        <div class="ask"><span class="n">5</span><div class="at">F7 / S3 · Data Model Pushes Bundle to 15–20d</div><p>Harbrook bundle is closer to 15–20d than 11.5d even AI-native. Staged append-only log (F7a) first and added an explicit Oct 16 fallback checkpoint.</p></div>
+        <div class="ask"><span class="n">5</span><div class="at">F7 / S3 · Data Model Pushes Bundle to 15–20d</div><p>Harbrook bundle is closer to 15–20d than 11.5d even AI-native. Staged append-only log (F7a) first, added an explicit Oct 16 fallback checkpoint, and made this the 3-minute Loom topic.</p></div>
       </div>
 
       <div class="filter-bar">
         <div class="filter-group" id="scExpFilters">
           <span class="fg-lbl">Exposure</span>
           <button type="button" class="chip-btn active" data-val="ALL">All (26)</button>
-          <button type="button" class="chip-btn" data-val="hole">Real Hole (8)</button>
-          <button type="button" class="chip-btn" data-val="care">Needs Care (14)</button>
+          <button type="button" class="chip-btn" data-val="hole">Real Hole (7)</button>
+          <button type="button" class="chip-btn" data-val="care">Needs Care (15)</button>
           <button type="button" class="chip-btn" data-val="solid">Solid Ground (4)</button>
         </div>
         <div class="filter-group" id="scCatFilters">
@@ -604,14 +606,14 @@
             Maintenance &amp; downstream triage cost more total engineering time than upfront integration builds (widening at 2× volume), and the engineer works AI-native (~15–20d Phase 1).
           </div>
           <ol class="st-qs">
-            <li><strong>Build effort:</strong> Roughly how many engineer-hours does it take to build a custom integration end-to-end (e.g., Keyrock or HomeBase v2)?</li>
-            <li><strong>Ongoing upkeep:</strong> Roughly how many engineer-hours per month go to keeping existing integrations running (incidents, partner schema changes, backfills, ops questions)?</li>
+            <li><strong>Build effort (answered by Clever Q10):</strong> Typical integration takes ~2 focused weeks (~80 hrs); confirm estimate for bespoke Harbrook data-model work specifically.</li>
+            <li><strong>Ongoing upkeep (unbundled):</strong> Separate pure integration maintenance/incidents from unrelated work inside that “majority of the time.”</li>
             <li><strong>Mapping vs. downstream logic:</strong> Of those hours, how much is translating fields (mapping) versus shared logic (matching, duplicates, consent, update events)?</li>
             <li><strong>Dialer &amp; data model fit (CA7 / F7):</strong> Can the dialer consume autodial vs. manual list assignments directly, and how tightly coupled is reporting to “lead = customer + deal”?</li>
           </ol>
           <div class="st-day1">
             <b>Verify on Day 1</b>
-            Validate Phase 1 sizing (15–20d AI-native vs. typical), confirm CA3 build/maintenance split (the Loom hinge), and decide whether contractor contingency is needed by Oct 16.
+            Validate Phase 1 sizing (15–20d AI-native vs. typical) and Harbrook’s bespoke estimate (the Loom hinge), unbundle maintenance hours, and decide by Oct 16 whether contractor contingency is needed.
           </div>
         </article>
 
@@ -649,12 +651,12 @@
           <ol class="st-qs">
             <li><strong>Opt-out precedence:</strong> Is “our opt-out always wins over a partner’s consent flag” already written policy, or do we need formal sign-off before Harbrook goes live?</li>
             <li><strong>Number-level opt-out rule:</strong> When an opted-out phone arrives under a different name (household or name change), should the system automatically block contact until cleared?</li>
-            <li><strong>Brightside overflow (A2):</strong> With ~90 implied-consent leads/day vs. 60/day manual dial capacity, is “top 60 by value manually dialed + rest to digital flow” acceptable while we ask Brightside for express consent?</li>
+            <li><strong>Brightside overflow follow-on (§15, out of core scope):</strong> If we pilot AI voice &amp; text on lower-value express-consent leads (NestQuote, MoveMate) to free human dialers for Brightside’s ~$420 implied-consent leads, which partners’ consent wording covers artificial voice &amp; automated texts?</li>
             <li><strong>Raw payload retention (P4):</strong> Was the 30-day payload deletion an intentional privacy policy or accidental — and is 90–180d raw payload + retained decision trail compliant?</li>
           </ol>
           <div class="st-day1">
             <b>Verify on Day 1</b>
-            Sign off on number-level opt-out blocking and opt-out precedence by Oct 16, and align on Brightside overflow + raw payload retention window for November.
+            Sign off on number-level opt-out blocking and opt-out precedence by Oct 16 (~2 hrs), and align on raw payload retention window. AI consent review only needed if the §15 follow-on pilot is greenlit.
           </div>
         </article>
       </div>
@@ -1136,7 +1138,7 @@
     );
   })();
 
-  /* ══════════════════ DECISION LOG EXPLORER (43) ══════════════════ */
+  /* ══════════════════ DECISION LOG EXPLORER (56) ══════════════════ */
   (function () {
     const LOG = Array.isArray(window.DECISION_LOG) ? window.DECISION_LOG : [];
 
@@ -1147,7 +1149,7 @@
       if (d.who_bucket === 'Candidate') counts.cand++;
     });
     $('#decKpis').innerHTML = `
-      <div class="kbox"><b class="b">${counts.total}</b><span>Total logged entries (#001–#043)</span></div>
+      <div class="kbox"><b class="b">${counts.total}</b><span>Total logged entries (#001–#056)</span></div>
       <div class="kbox"><b class="g">${counts.DECISION}</b><span>Formal decisions made</span></div>
       <div class="kbox"><b class="w">${counts.ASSUMPTION + counts.REVISED}</b><span>Assumptions (${counts.ASSUMPTION}) &amp; Revisions (${counts.REVISED})</span></div>
       <div class="kbox"><b>${counts.cand} / ${counts.total}</b><span>Driven by Keenan’s call or challenge</span></div>
@@ -1465,12 +1467,12 @@
         settles: 'Rachel’s launch/ramp numbers and conversion benchmarks.'
       },
       {
-        id: 'CA3', cat: 'Assumptions', exp: 'hole', expLbl: 'Real Hole (Untested · Loom)',
+        id: 'CA3', cat: 'Assumptions', exp: 'care', expLbl: 'Needs Care (Supported #054)',
         title: 'Maintenance & triage cost more engineering time than new builds',
-        who: 'Dev (Engineering)',
+        who: 'Dev (Engineering) · Clever Q10',
         pushback: '“Our engineer spends most of the time on new builds; incidents are only a few hours each.”',
-        answer: 'The structural scaling argument (incidents scale with partners × volume; builds with partners) holds regardless, but if incidents are truly cheap, freeing the engineer saves far less time than assumed.',
-        settles: 'Dev’s actual build vs. maintenance hour split — named front and center in the 3-minute Loom.'
+        answer: 'Partly supported by Clever’s Q10 answer (#054): typical builds take ~2 focused weeks (~80 hrs, intermittent) and “the majority of the time” goes to maintenance or unrelated work. Because maintenance is lumped with unrelated work, Dev’s unbundled split still matters — and the Loom shifted to Oct 29 deadline sequencing (#023/#029).',
+        settles: 'Dev’s split of pure maintenance hours vs. unrelated work inside that “majority.”'
       },
       {
         id: 'CA4', cat: 'Assumptions', exp: 'care', expLbl: 'Needs Care',
