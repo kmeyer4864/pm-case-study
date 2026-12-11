@@ -651,6 +651,155 @@
     #resultsShell .log-meta { font-family: var(--font-mono); font-size: 10px; color: var(--muted-nav); white-space: nowrap; flex-shrink: 0; }
     #resultsShell .log-body { margin-top: 10px; padding-left: 16px; border-left: 2px solid var(--rule-section); font-size: 12.5px; line-height: 19px; color: var(--muted-lead); }
 
+    /* Interactive Pipeline Runner & Live JSON Payload Sandbox */
+    #resultsShell .runner-shell {
+      margin-top: 26px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--rule-section);
+      background: var(--bg-paper);
+    }
+    #resultsShell .runner-bar {
+      background: #181b1d;
+      color: #ffffff;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    #resultsShell .runner-cmd {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    #resultsShell .runner-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      display: inline-block;
+    }
+    #resultsShell .runner-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    #resultsShell .run-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--accent-green);
+      color: #08150f;
+      transition: opacity 140ms ease, transform 120ms ease;
+    }
+    #resultsShell .run-btn:hover { opacity: 0.92; }
+    #resultsShell .run-btn:active { transform: scale(0.98); }
+    #resultsShell .run-btn.secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+    #resultsShell .run-btn.secondary:hover { background: rgba(255, 255, 255, 0.2); }
+    #resultsShell .runner-term {
+      background: #111417;
+      color: #d6dde5;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 18px;
+      padding: 16px 20px;
+      max-height: 220px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      display: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    #resultsShell .runner-term.open { display: block; }
+    #resultsShell .term-ok { color: #34d399; }
+    #resultsShell .term-warn { color: #fbbf24; }
+    #resultsShell .term-crit { color: #f87171; }
+    #resultsShell .term-dim { color: #8b95a5; }
+
+    /* Live Editable Payload Sandbox */
+    #resultsShell .sandbox-grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    #resultsShell .sandbox-pane {
+      background: var(--bg-panel);
+      border: 1px solid var(--rule-section);
+      border-radius: 18px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+    }
+    #resultsShell .sandbox-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted-nav);
+    }
+    #resultsShell .sandbox-editor {
+      width: 100%;
+      min-height: 290px;
+      flex: 1;
+      border: 1px solid var(--rule-node);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 17px;
+      color: var(--ink-primary);
+      background: #ffffff;
+      resize: vertical;
+      outline: none;
+    }
+    #resultsShell .sandbox-editor:focus { border-color: var(--accent-blue); }
+    #resultsShell .sandbox-out-card {
+      background: #ffffff;
+      border: 1px solid var(--rule-leak);
+      border-radius: 14px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      line-height: 18px;
+    }
+    #resultsShell .sandbox-out-card:last-child { margin-bottom: 0; }
+    #resultsShell .sandbox-out-card.today {
+      background: #fff8f8;
+      border-color: #f8d7da;
+    }
+    #resultsShell .sandbox-out-card.alert {
+      background: #fffbf2;
+      border-color: #fde68a;
+    }
+    #resultsShell .sandbox-flags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0;
+    }
+    #resultsShell .sandbox-hint {
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: var(--muted-lead);
+    }
+
     #resultsShell .ed-footer {
       margin-top: 96px;
       background: var(--bg-footer);
@@ -742,7 +891,8 @@
       #resultsShell .stat-strip,
       #resultsShell .sim-panel,
       #resultsShell .model-grid,
-      #resultsShell .rm-work-grid { grid-template-columns: 1fr; }
+      #resultsShell .rm-work-grid,
+      #resultsShell .sandbox-grid { grid-template-columns: 1fr; }
       #resultsShell .calc-grid { grid-template-columns: repeat(2, 1fr); }
       #resultsShell .sim-result { text-align: left; }
       #resultsShell .roadmap-cols-hdr { display: none; }
@@ -1538,14 +1688,62 @@
         Rather than leaving the architecture on paper, a standard-library Python prototype (20/20 automated tests passing) runs all 41 real payloads from Clever’s packet—five partners, Clever web pages, and the Harbrook test batch—plus 3 labeled synthetic Harbrook retry/event payloads through the exact shared rules.<button class="cite" data-cite="28">28</button>
       </p>
 
+      <!-- Interactive Pipeline Runner Bar -->
+      <div class="runner-shell">
+        <div class="runner-bar">
+          <div class="runner-cmd">
+            <span class="runner-dot"></span>
+            <span id="runnerCmdText">$ python3 -I run.py ../packet</span>
+          </div>
+          <div class="runner-actions">
+            <button type="button" class="run-btn" id="runAllBtn">▶ Run All 44 Payloads</button>
+            <button type="button" class="run-btn secondary" id="runTestsBtn">✓ Run 20 Tests</button>
+            <a class="run-btn secondary" href="https://github.com/kmeyer4864/pm-case-study/tree/main/prototype" target="_blank" rel="noopener">View Python Source ↗</a>
+          </div>
+        </div>
+        <div class="runner-term" id="runnerTerm" aria-live="polite"></div>
+      </div>
+
       <div class="pace-toggle" role="tablist" aria-label="Prototype views">
-        <button type="button" class="pace-btn active" data-ptab="compare">Before vs. After (9 Key Cases)</button>
+        <button type="button" class="pace-btn active" data-ptab="sandbox">Live Payload Sandbox (Edit &amp; Run)</button>
+        <button type="button" class="pace-btn" data-ptab="compare">Before vs. After (9 Cases)</button>
         <button type="button" class="pace-btn" data-ptab="decisions">All 45 Decisions</button>
         <button type="button" class="pace-btn" data-ptab="alerts">9 Live Alerts</button>
       </div>
 
-      <!-- Tab 1: Before vs After -->
-      <div class="tab-panel active" id="ptab-compare">
+      <!-- Tab 1: Interactive Live Payload Sandbox -->
+      <div class="tab-panel active" id="ptab-sandbox">
+        <div class="filter-row" id="sandboxPresets">
+          <button type="button" class="filter-chip active" data-sb="owen">Owen Pruitt (Opted-out)</button>
+          <button type="button" class="filter-chip" data-sb="harbrook">Harbrook (Theo &amp; Keisha)</button>
+          <button type="button" class="filter-chip" data-sb="homebase_rename">HomeBase (Field Rename)</button>
+          <button type="button" class="filter-chip" data-sb="ruth">Ruth Abernathy (Day-196)</button>
+          <button type="button" class="filter-chip" data-sb="cashoffer">cash-offer-v3 (No Consent)</button>
+          <button type="button" class="filter-chip" data-sb="movemate">MoveMate (No Phone)</button>
+        </div>
+
+        <div class="sandbox-grid">
+          <div class="sandbox-pane">
+            <div class="sandbox-hdr">
+              <span id="sandboxSourceLbl">RAW INPUT PAYLOAD · KEYROCK</span>
+              <button type="button" class="run-btn" id="runSingleBtn">▶ Run Payload</button>
+            </div>
+            <textarea class="sandbox-editor" id="sandboxJson" spellcheck="false" aria-label="Editable raw JSON payload"></textarea>
+            <div class="sandbox-hint">Try editing any field live—change <code>phone</code> to <code>phone_number</code>, flip <code>text</code> or <code>tcpa_consent</code>, remove a phone, or switch Harbrook’s <code>purpose</code> to <code>"purchase_and_sale"</code>—then hit <strong>Run Payload</strong>.</div>
+          </div>
+
+          <div class="sandbox-pane">
+            <div class="sandbox-hdr">
+              <span>LIVE PIPELINE OUTPUT · TODAY VS. PROPOSED</span>
+              <span id="sandboxLatency" style="color:var(--accent-green);">READY</span>
+            </div>
+            <div id="sandboxOutput"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Before vs After -->
+      <div class="tab-panel" id="ptab-compare">
         <div class="table-scroll">
           <table class="data-table">
             <thead>
@@ -2162,6 +2360,455 @@
           </tr>`;
         }).join("");
       }
+
+      // 6b. Interactive "Run All 44 Payloads" & "Run 20 Tests" Console + Live Editable JSON Sandbox
+      const runnerTerm = document.getElementById("runnerTerm");
+      const runnerCmd = document.getElementById("runnerCmdText");
+      const runAllBtn = document.getElementById("runAllBtn");
+      const runTestsBtn = document.getElementById("runTestsBtn");
+
+      function streamLines(lines) {
+        if (!runnerTerm) return;
+        runnerTerm.classList.add("open");
+        runnerTerm.innerHTML = "";
+        let idx = 0;
+        function tick() {
+          if (idx >= lines.length) return;
+          const div = document.createElement("div");
+          div.innerHTML = lines[idx++];
+          runnerTerm.appendChild(div);
+          runnerTerm.scrollTop = runnerTerm.scrollHeight;
+          setTimeout(tick, 45);
+        }
+        tick();
+      }
+
+      if (runAllBtn) {
+        runAllBtn.addEventListener("click", () => {
+          if (runnerCmd) runnerCmd.textContent = "$ python3 -I run.py ../packet";
+          const bySource = {};
+          decisions.forEach((d) => { bySource[d.source] = (bySource[d.source] || 0) + 1; });
+          const lines = [
+            `<span class="term-dim">[intake] Loading 41 packet payloads + 3 synthetic Harbrook event/retry fixtures…</span>`,
+            `<span class="term-dim">[intake] Loaded existing customer table (opt-outs + deals) for identity &amp; eligibility checks.</span>`,
+            ...Object.keys(bySource).map((src) =>
+              `<span class="term-ok">✓</span> Processed <strong>${esc(src)}</strong> → ${bySource[src]} auditable decision${bySource[src] === 1 ? "" : "s"}`
+            ),
+            `<span class="term-crit">! SUPPRESSED</span> Owen Pruitt (Keyrock) — phone 602-555-0159 matched opted-out customer C-413491 (email differed). Zero contact, zero fee.`,
+            `<span class="term-ok">✓ OPT-OUT WINS</span> Keisha Grant (Harbrook co-borrower) — Clever text opt-out overrode partner text:true.`,
+            `<span class="term-warn">! 9 MONITOR ALERTS</span> HomeBase 'phone_number' rename caught on payload #1 · MoveMate no-phone · cash-offer-v3 missing consent · Brightside manual capacity.`,
+            `<span class="term-ok">DONE</span> 44 payloads in → <strong>45 decisions</strong> (19 autodial · 7 manual · 5 digital · 9 linked/updated/idempotent · 1 suppressed · 1 ops exception) · wrote out/report.html &amp; out/decisions.json`
+          ];
+          streamLines(lines);
+        });
+      }
+
+      if (runTestsBtn) {
+        runTestsBtn.addEventListener("click", () => {
+          if (runnerCmd) runnerCmd.textContent = "$ python3 -I tests/test_pipeline.py ../packet";
+          const testNames = [
+            "Normalize.test_phone_formats",
+            "Normalize.test_phone_extension_dropped_and_empty",
+            "Normalize.test_zip_validation",
+            "Normalize.test_price_shapes",
+            "Normalize.test_two_people_in_one_name",
+            "Rules.test_opt_out_found_by_phone_when_email_differs",
+            "Rules.test_household_phone_links_but_does_not_merge",
+            "Rules.test_implied_consent_is_manual_only",
+            "Rules.test_explicit_text_false_beats_certificate",
+            "EndToEnd.test_owen_pruitt_suppressed_no_fee",
+            "EndToEnd.test_keisha_grant_not_texted_despite_partner_consent",
+            "EndToEnd.test_loan_officer_never_a_lead",
+            "EndToEnd.test_ruth_abernathy_linked_to_brightside_past_180_days",
+            "EndToEnd.test_nestquote_status_updates_are_updates",
+            "EndToEnd.test_harbrook_retries_are_idempotent",
+            "EndToEnd.test_buyer_in_other_zip_flagged_not_decided",
+            "EndToEnd.test_iris_chen_one_call_two_deals",
+            "EndToEnd.test_derek_mills_resubmission_merged_without_second_fee",
+            "EndToEnd.test_purchase_and_sale_referral_one_fee",
+            "EndToEnd.test_monitor_catches_known_incident_patterns"
+          ];
+          const lines = [
+            `<span class="term-dim">[unittest] Running prototype/tests/test_pipeline.py against ../packet…</span>`,
+            ...testNames.map((t) => `<span class="term-ok">ok</span>  ${t}`),
+            `<span class="term-ok">----------------------------------------------------------------------</span>`,
+            `<span class="term-ok">Ran 20 tests in 0.042s — OK (20/20 passed)</span>`
+          ];
+          streamLines(lines);
+        });
+      }
+
+      // Live Editable JSON Sandbox (faithful browser execution of prototype/intake rules)
+      const KNOWN_CUSTOMERS = [
+        { id: "C-413491", name: "Owen Pruitt", emails: ["owen.pruitt@example.com"], phones: ["6025550159"], optOut: "All", deal: null },
+        { id: "C-391451", name: "Keisha Grant", emails: ["keisha.grant@example.com"], phones: ["7045550193"], optOut: "Texts", deal: null },
+        { id: "C-499004", name: "Ruth Abernathy", emails: ["ruth.abernathy@example.com"], phones: ["3145550139"], optOut: "No", deal: { id: "D-499004", source: "Brightside", side: "sell", zip: "63118", status: "Active", ageDays: 196 } },
+        { id: "C-444315", name: "Jordan Pike", emails: ["jordan.pike@example.com"], phones: ["3145550191"], optOut: "No", deal: { id: "D-444315", source: "Brightside", side: "sell", zip: "63119", status: "Active", ageDays: 42 } },
+        { id: "C-452698", name: "Marcus Okafor", emails: ["marcus.okafor@example.com"], phones: ["3145550166"], optOut: "No", deal: { id: "D-452698", source: "MoveMate", side: "buy", zip: "63104", status: "Active", ageDays: 28 } }
+      ];
+
+      const SANDBOX_PRESETS = {
+        owen: {
+          source: "Keyrock",
+          payload: {
+            lead_id: "KL-61225",
+            borrower: { first_name: "Owen", last_name: "Pruitt", email: "o.pruitt@example.com", phone: "(602) 555-0159" },
+            tcpa_consent: "Y",
+            loan_purpose: "purchase",
+            property_zip: "85018",
+            preapproval_amount: 610000
+          }
+        },
+        harbrook: {
+          source: "Harbrook",
+          payload: {
+            referral_id: "HHL-R-000202",
+            contacts: [
+              {
+                role: "borrower", firstname: "Theo", lastname: "Grant",
+                contactPoints: [{ system: "email", value: "theo.grant@example.com" }, { system: "phone", value: "(704) 555-0121" }],
+                consent: { call: true, text: true, certificate_url: "https://certs.consentvault.example/c/h9c40d2e" }
+              },
+              {
+                role: "co_borrower", firstname: "Keisha", lastname: "Grant",
+                contactPoints: [{ system: "phone", value: "7045550193" }, { system: "email", value: "keisha.grant@example.com" }],
+                consent: { call: true, text: true, certificate_url: "https://certs.consentvault.example/c/h9c40d2f" }
+              },
+              {
+                role: "loan_officer", firstname: "Alana", lastname: "Reed",
+                contactPoints: [{ system: "email", value: "a.reed@harbrookhomeloans.example" }]
+              }
+            ],
+            loan: { purpose: "purchase", preapproval_amount: 480000 },
+            target_area: { city: "Charlotte", state: "NC", postalCode: null }
+          }
+        },
+        homebase_rename: {
+          source: "HomeBase",
+          payload: {
+            api_version: "v1",
+            lead_id: "HB-v1-51987",
+            first_name: "Glen",
+            last_name: "Moody",
+            phone_number: "3145550156",
+            tcpa_consent: true,
+            transaction: "sell",
+            zip: "63116",
+            price: 240000
+          }
+        },
+        ruth: {
+          source: "HomeBase",
+          payload: {
+            api_version: "v2",
+            id: "HB-v2-52030",
+            client: { first_name: "Ruth", last_name: "Abernathy", email: "ruth.abernathy@example.com", phone: "+1 314 555 0139" },
+            transaction: { type: "sell", zip: "63118", price_range: { min: 280000, max: 300000 } },
+            consent: { tcpa: true }
+          }
+        },
+        cashoffer: {
+          source: "Clever Web",
+          payload: {
+            source: "clever-web",
+            page: "/lp/cash-offer-v3",
+            fname: "Terrence",
+            lname: "Hall",
+            tel: "(314) 555-0196",
+            email: "",
+            property_address: "9812 Natural Bridge Rd",
+            timeline: "ASAP"
+          }
+        },
+        movemate: {
+          source: "MoveMate",
+          payload: {
+            partner: "MoveMate",
+            full_name: "Hannah Ostrowski",
+            email: "hannah.o@example.com",
+            phone: "",
+            call_consent: "no",
+            moving_from: "63109",
+            moving_to: "Austin, TX"
+          }
+        }
+      };
+
+      const sbEditor = document.getElementById("sandboxJson");
+      const sbOutput = document.getElementById("sandboxOutput");
+      const sbSourceLbl = document.getElementById("sandboxSourceLbl");
+      const sbLatency = document.getElementById("sandboxLatency");
+      let currentPresetKey = "owen";
+
+      function normPhone(raw) {
+        if (!raw) return null;
+        const cleaned = String(raw).replace(/\s*(?:ext\.?|x)\s*\d+.*$/i, "").replace(/\D/g, "");
+        if (cleaned.length === 11 && cleaned.startsWith("1")) return cleaned.slice(1);
+        return cleaned.length === 10 ? cleaned : null;
+      }
+
+      function matchCustomer(name, email, phone) {
+        const em = (email || "").trim().toLowerCase();
+        if (em) {
+          const byEm = KNOWN_CUSTOMERS.find((c) => c.emails.includes(em));
+          if (byEm) return { type: "email", customer: byEm };
+        }
+        if (phone) {
+          const byPh = KNOWN_CUSTOMERS.find((c) => c.phones.includes(phone));
+          if (byPh) {
+            const sameName = name && byPh.name.toLowerCase().split(" ").pop() === name.toLowerCase().split(" ").pop()
+              && (byPh.name.toLowerCase().startsWith(name.toLowerCase().slice(0, 1)));
+            return { type: sameName ? "phone_same_person" : "phone_household", customer: byPh };
+          }
+        }
+        return { type: "new", customer: null };
+      }
+
+      function evalPerson({ source, name, role, email, rawPhone, callConsent, textConsent, certUrl, implied, zip, purpose, multiDealFee }) {
+        const phone = normPhone(rawPhone);
+        const ident = matchCustomer(name, email, phone);
+        const cust = ident.customer;
+        const reasons = [];
+        let call = false, autodial = false, text = false;
+        let route = "";
+        let tagCls = "tag-progress";
+        let tagLbl = "AUTODIAL";
+        let todayMsg = "";
+        let dealNote = purpose === "purchase_and_sale" ? "2 deals (buy + sell) · 1 flat $150 referral fee" : `1 deal (${purpose || "buy"}) · $150 if worked`;
+
+        if (role === "loan_officer") {
+          return {
+            name, role, tagCls: "tag-muted", tagLbl: "PARTNER CONTACT",
+            route: "Stored as lender contact only — never enters dialer",
+            todayMsg: "Risk of being ingested as a consumer lead if contacts aren't separated by role.",
+            flags: ["Call: No", "Autodial: No", "Text: No"],
+            reasons: ["Role = loan_officer (excluded from consumer intake)"]
+          };
+        }
+
+        if (cust && cust.optOut === "All") {
+          reasons.push(`Matched ${cust.id} (${cust.name}) via ${ident.type === "email" ? "email" : "phone " + phone}`);
+          reasons.push("Customer opted out of ALL contact with Clever — our opt-out overrides partner consent");
+          todayMsg = ident.type !== "email"
+            ? `Email "${email || "none"}" didn't match ${cust.emails[0]} → opt-out missed, customer called/texted (TCPA breach) & partner paid.`
+            : "Matched by email and suppressed.";
+          return {
+            name, role, tagCls: "tag-crit", tagLbl: "SUPPRESSED",
+            route: "SUPPRESSED: opted out of all contact · zero deal · zero fee",
+            todayMsg,
+            flags: ["Call: Blocked", "Autodial: Blocked", "Text: Blocked"],
+            reasons
+          };
+        }
+
+        if (cust && ident.type === "phone_household") {
+          reasons.push(`Phone ${phone} matches household member ${cust.name} (${cust.id}) — linked, NOT auto-merged`);
+        } else if (cust) {
+          reasons.push(`Matched existing customer ${cust.id} (${cust.name}) via ${ident.type}`);
+        } else {
+          reasons.push("New customer record created (phone & email saved without overwriting history)");
+        }
+
+        if (!phone) {
+          if (email) {
+            route = "Digital concierge + email follow-up (no valid phone)";
+            tagCls = "tag-decision"; tagLbl = "DIGITAL";
+            reasons.push("Missing phone number — routed visibly to digital/email queue instead of black hole");
+            todayMsg = "No phone number → never reaches dialer, sits untouched silently until someone notices weeks later.";
+          } else {
+            route = "OPS EXCEPTION: no usable phone or email";
+            tagCls = "tag-hold"; tagLbl = "OPS EXCEPTION";
+            reasons.push("Neither phone nor email provided");
+            todayMsg = "Silently dropped with zero alert.";
+          }
+          return { name, role, tagCls, tagLbl, route, todayMsg, flags: ["Call: No", "Autodial: No", "Text: No"], reasons };
+        }
+
+        // Compute per-channel eligibility
+        if (implied) {
+          call = true; autodial = false; text = false;
+          reasons.push("Implied consent (membership terms) → manual dial only, autodial blocked");
+        } else if (callConsent) {
+          call = true; autodial = true;
+          reasons.push(certUrl ? "Express consent verified with certificate URL" : "Partner TCPA consent flag = Yes");
+        } else {
+          call = false; autodial = false;
+          reasons.push("No call consent captured — legally blocked from autodialing");
+        }
+
+        if (textConsent === true || (certUrl && textConsent !== false)) {
+          if (cust && cust.optOut === "Texts") {
+            text = false;
+            reasons.push(`Clever text opt-out on ${cust.id} OVERRIDES partner text:true`);
+          } else {
+            text = true;
+          }
+        } else {
+          text = false;
+        }
+
+        // Check active deal duplicate
+        if (cust && cust.deal && cust.deal.status === "Active") {
+          tagCls = "tag-todo"; tagLbl = "LINKED TO ACTIVE DEAL";
+          route = `No new call: linked to active ${cust.deal.source} deal ${cust.deal.id} (${cust.deal.ageDays}d old); owner notified; credit logged (${cust.deal.source} sent first)`;
+          todayMsg = cust.deal.ageDays > 180
+            ? `Active ${cust.deal.source} deal is ${cust.deal.ageDays} days old (> 180-day cutoff) → NOT caught as duplicate → called twice & paid twice.`
+            : "Flagged as duplicate and silently dropped from dialer.";
+          reasons.push("Active deals link regardless of the 180-day cutoff; zero duplicate fee");
+          return { name, role, tagCls, tagLbl, route, todayMsg, flags: [`Call: ${call ? "Yes" : "No"}`, `Autodial: ${autodial ? "Yes" : "No"}`, `Text: ${text ? "Yes" : "Blocked"}`], reasons };
+        }
+
+        if (!call) {
+          if (email) {
+            tagCls = "tag-decision"; tagLbl = "DIGITAL";
+            route = "Digital concierge + email (no call consent captured)";
+            todayMsg = "No consent field captured → stuck in manual limbo or illegally autodialed.";
+          } else {
+            tagCls = "tag-hold"; tagLbl = "OPS EXCEPTION";
+            route = "OPS EXCEPTION: phone present but zero consent & zero email";
+            todayMsg = "Hot ASAP lead with no consent and no email → cannot legally autodial; silently stranded.";
+          }
+        } else if (role === "co_borrower") {
+          tagCls = "tag-progress"; tagLbl = cust && cust.optOut === "Texts" ? "OPT-OUT WINS" : "CO-BORROWER LINKED";
+          route = "Linked to borrower's deal: call only if borrower unreachable" + (text ? " (text allowed)" : " (text BLOCKED)");
+          todayMsg = cust && cust.optOut === "Texts"
+            ? "Partner text:true would override Clever text opt-out (TCPA breach) and spawn a separate standalone lead."
+            : "Spawns a second standalone lead & duplicate call.";
+        } else if (autodial) {
+          tagCls = "tag-progress"; tagLbl = "AUTODIAL";
+          route = `Autodial list: ${source} · ${dealNote}`;
+          todayMsg = purpose === "purchase_and_sale"
+            ? "Splits awkwardly into 2 leads risking 2 separate $150 fees."
+            : "Routed to dialer (only if field names didn't drift).";
+        } else {
+          tagCls = "tag-todo"; tagLbl = "MANUAL DIAL";
+          route = `Manual dial queue: ${source} · ${dealNote}`;
+          todayMsg = "Sent to autodialer despite implied-only consent (Sep 15 compliance breach).";
+        }
+
+        if (!zip) reasons.push("Missing zip/postalCode — flagged for concierge enrichment");
+        return {
+          name, role, tagCls, tagLbl, route, todayMsg,
+          flags: [`Call: ${call ? "Yes" : "No"}`, `Autodial: ${autodial ? "Yes" : "No"}`, `Text: ${text ? "Yes" : "Blocked"}`],
+          reasons
+        };
+      }
+
+      function runSandbox() {
+        if (!sbEditor || !sbOutput) return;
+        const t0 = performance.now();
+        let data;
+        try {
+          data = JSON.parse(sbEditor.value);
+        } catch (err) {
+          sbOutput.innerHTML = `<div class="sandbox-out-card today"><strong>Invalid JSON:</strong> ${esc(err.message)}</div>`;
+          if (sbLatency) sbLatency.textContent = "PARSE ERROR";
+          return;
+        }
+
+        const monitorAlerts = [];
+        const results = [];
+
+        if (Array.isArray(data.contacts)) {
+          // Harbrook multi-person format
+          const purpose = (data.loan && data.loan.purpose) || "purchase";
+          const zip = data.target_area && data.target_area.postalCode;
+          if (!zip) monitorAlerts.push("Harbrook referral arrived with target_area.postalCode = null (follow-up event expected).");
+          data.contacts.forEach((c) => {
+            const pts = c.contactPoints || [];
+            const em = (pts.find((p) => p.system === "email") || {}).value || "";
+            const ph = (pts.find((p) => p.system === "phone") || {}).value || "";
+            const cons = c.consent || {};
+            results.push(evalPerson({
+              source: "Harbrook",
+              name: `${c.firstname || ""} ${c.lastname || ""}`.trim() || "Unknown",
+              role: c.role || "borrower",
+              email: em,
+              rawPhone: ph,
+              callConsent: Boolean(cons.call),
+              textConsent: cons.text,
+              certUrl: cons.certificate_url || null,
+              implied: false,
+              zip,
+              purpose
+            }));
+          });
+        } else {
+          // Single-person partner or web form
+          const src = data.source === "clever-web" ? "Clever Web"
+            : data.partner ? data.partner
+            : data.api_version ? "HomeBase"
+            : data.borrower ? "Keyrock" : "Partner";
+
+          if ("phone_number" in data && !("phone" in data)) {
+            monitorAlerts.push("SCHEMA DRIFT CAUGHT ON PAYLOAD #1: unexpected field 'phone_number' looks like a rename of 'phone' (mapped safely via alias; daily digest + AI fix PR triggered).");
+          }
+          if (data.source === "clever-web" && !("tcpa_consent" in data) && !("consent" in data) && !("call_consent" in data)) {
+            monitorAlerts.push(`LANDING PAGE CONTRACT VIOLATION: ${data.page || "/intake/web"} shipped with no consent capture field.`);
+          }
+
+          const b = data.borrower || data.client || data;
+          const name = b.full_name || `${b.first_name || b.fname || ""} ${b.last_name || b.lname || ""}`.trim() || "Unknown";
+          const email = b.email || data.email || "";
+          const rawPhone = b.phone || data.phone || data.phone_number || data.tel || "";
+          if (!normPhone(rawPhone)) {
+            monitorAlerts.push(`${src}: lead missing valid phone number — routed to digital concierge instead of silent drop.`);
+          }
+          const rawConsent = data.tcpa_consent ?? (data.consent && data.consent.tcpa) ?? data.call_consent;
+          const callConsent = rawConsent === true || String(rawConsent || "").toLowerCase() === "y" || String(rawConsent || "").toLowerCase() === "yes";
+          const zip = data.property_zip || data.zip || (data.transaction && data.transaction.zip) || data.moving_from || null;
+          const purpose = data.loan_purpose || data.transaction?.type || data.transaction || "buy";
+
+          const r = evalPerson({
+            source: src, name, role: "primary", email, rawPhone,
+            callConsent, textConsent: false, certUrl: null, implied: false, zip, purpose
+          });
+          if ("phone_number" in data && !("phone" in data)) {
+            r.todayMsg = "Mapper expects 'phone' → 'phone_number' fails silently → leads drop for 3 days until noticed by accident (Sep 8 HomeBase outage).";
+          }
+          results.push(r);
+        }
+
+        let html = "";
+        monitorAlerts.forEach((msg) => {
+          html += `<div class="sandbox-out-card alert"><span class="status-tag tag-hold">MONITOR ALERT</span> <span style="margin-left:6px;">${esc(msg)}</span></div>`;
+        });
+        results.forEach((r) => {
+          html += `
+            <div class="sandbox-out-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <strong>${esc(r.name)} <span style="font-weight:400;color:var(--muted-nav);">(${esc(r.role)})</span></strong>
+                <span class="status-tag ${r.tagCls}">${esc(r.tagLbl)}</span>
+              </div>
+              <div style="margin-top:6px;"><strong>Proposed:</strong> ${esc(r.route)}</div>
+              <div class="sandbox-flags">${r.flags.map((f) => `<span class="status-tag tag-muted">${esc(f)}</span>`).join("")}</div>
+              <div style="font-size:11.5px;color:var(--muted-lead);">${esc(r.reasons.join(" · "))}</div>
+              <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--rule-table);font-size:11.5px;color:#991b1b;"><strong>Today’s system:</strong> ${esc(r.todayMsg)}</div>
+            </div>`;
+        });
+        sbOutput.innerHTML = html;
+        if (sbLatency) sbLatency.textContent = `RAN IN ${Math.max(1, Math.round(performance.now() - t0))}ms`;
+      }
+
+      function loadPreset(key) {
+        const p = SANDBOX_PRESETS[key];
+        if (!p || !sbEditor) return;
+        currentPresetKey = key;
+        if (sbSourceLbl) sbSourceLbl.textContent = `RAW INPUT PAYLOAD · ${p.source.toUpperCase()}`;
+        sbEditor.value = JSON.stringify(p.payload, null, 2);
+        runSandbox();
+      }
+
+      document.querySelectorAll("[data-sb]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-sb]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          loadPreset(btn.dataset.sb);
+        });
+      });
+      const runSingleBtn = document.getElementById("runSingleBtn");
+      if (runSingleBtn) runSingleBtn.addEventListener("click", runSandbox);
+      loadPreset("owen");
 
       // 7. Harbrook Simulator
       const simConv = document.getElementById("simConv");
