@@ -984,27 +984,18 @@ details.ac .ac-body p:last-child{margin-bottom:0}
 
 /* ============================================================
    INLINE CITATIONS, HOVER POPOVER & SLIDE-OVER EVIDENCE DRAWER
+   Whisper-quiet editorial superscripts (matches systems.html)
    ============================================================ */
-.cite{display:inline-flex;align-items:center;gap:4px;font-family:inherit;font-size:11.5px;font-weight:700;
-  line-height:1.2;padding:2px 8px;border-radius:999px;border:1px solid transparent;cursor:pointer;
-  vertical-align:1px;margin:0 1px 0 4px;transition:transform .14s ease,box-shadow .16s ease,background .16s ease,border-color .16s ease;
+.cite{display:inline;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;font-weight:600;
+  line-height:0;padding:0 2px;border:0;background:transparent;color:#858585;cursor:pointer;
+  vertical-align:super;margin-left:1px;border-radius:3px;transition:color .14s ease,background .14s ease;
   text-decoration:none;white-space:nowrap}
-.cite::before{content:"";width:5px;height:5px;border-radius:50%;flex:0 0 auto}
-.cite:hover,.cite:focus-visible{transform:translateY(-1px);outline:none;box-shadow:0 4px 12px rgba(22,30,38,.1)}
-.cite.c-fact{background:#EFF6FF;color:#1D4ED8;border-color:#BFDBFE}
-.cite.c-fact::before{background:#0075EB}
-.cite.c-math,.cite.c-proof{background:#ECFDF5;color:#047857;border-color:#A7F3D0}
-.cite.c-math::before,.cite.c-proof::before{background:#00B373}
-.cite.c-assump{background:#FFFBEB;color:#B45309;border-color:#FDE68A}
-.cite.c-assump::before{background:#F59E0B}
-.cite.c-assump.c-high{background:#FEF2F2;color:#B91C1C;border-color:#FECACA}
-.cite.c-assump.c-high::before{background:#DC2626}
-.cite.c-dec{background:#F3F4F6;color:#374151;border-color:#E5E7EB}
-.cite.c-dec::before{background:#6B7280}
+.cite:hover,.cite:focus-visible{color:var(--blue);background:rgba(0,117,235,.08);outline:none}
+.cite.c-assump.c-high:hover{color:#B91C1C;background:rgba(220,38,38,.08)}
 
 /* Hover popover card */
-.cpop{position:fixed;z-index:260;background:#fff;border:1px solid var(--border);border-radius:15px;
-  padding:14px 16px;box-shadow:0 18px 46px rgba(22,30,38,.18),0 2px 6px rgba(22,30,38,.06);
+.cpop{position:fixed;z-index:260;background:#fff;border:1px solid #DEDDE0;border-radius:12px;
+  padding:14px 16px;box-shadow:0 12px 32px rgba(22,30,38,.12),0 2px 6px rgba(22,30,38,.04);
   opacity:0;pointer-events:none;transform:translateY(4px);transition:opacity .14s ease,transform .14s ease;
   cursor:pointer;text-align:left}
 .cpop.open{opacity:1;pointer-events:auto;transform:none}

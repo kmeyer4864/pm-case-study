@@ -1,811 +1,2215 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Systems Proposal: Lead Intake Systems · keen.</title>
-<meta name="robots" content="noindex,nofollow">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Libre+Baskerville:ital,wght@0,400;1,400&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Lead Intake Systems: 2× Volume, Same Team — keen.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Roboto+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #ffffff;
+      --bg-footer: #f8f7f9;
+      --bg-panel: #f8f6f8;
+      --bg-matrix: #fbfafb;
+      --bg-quadrant: #faf8fa;
+
+      --ink-primary: #161e26;
+      --ink-byline: #16272c;
+      --ink-node: #181b1d;
+      --ink-chart: #111111;
+
+      --muted-nav: #777777;
+      --muted-placeholder: #999999;
+      --muted-footer-head: #888888;
+      --muted-lead: #6d6c6e;
+      --muted-cite: #858585;
+      --muted-cite-list: #8a8a8a;
+      --muted-cite-calc: #818181;
+      --muted-calc-note: #aaaaaa;
+
+      --rule-section: #eeeeee;
+      --rule-header: #f0f0f0;
+      --rule-search: #f4f4f4;
+      --rule-node: #dedde0;
+      --rule-calc: #efefef;
+      --rule-table: #f1f1f1;
+      --rule-leak: #f1eff2;
+      --rule-evidence: #f3f3f3;
+
+      --accent-blue: #0075eb;
+      --accent-green: #00b373;
+      --accent-orange: #ff8a00;
+      --accent-purple: #9457df;
+      --accent-pink: #eb9fc4;
+
+      --dot-blue: #2563eb;
+      --dot-purple: #9333ea;
+      --dot-green: #059666;
+      --dot-grey: #9ca3af;
+
+      --font-serif: 'Libre Baskerville', Georgia, serif;
+      --font-sans: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Roboto Mono', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 20px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-paper);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+      color: inherit;
+    }
+
+    /* Header */
+    .site-header {
+      height: 56px;
+      padding: 0 40px;
+      border-bottom: 1px solid var(--rule-header);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-paper);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+    }
+
+    .brand-mark {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      letter-spacing: -0.2px;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      margin-left: 30px;
+      gap: 25px;
+    }
+
+    .nav-link {
+      position: relative;
+      font-size: 13px;
+      color: var(--muted-nav);
+      padding: 4px 0;
+      transition: color 150ms ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 2px;
+      width: 100%;
+      height: 1px;
+      background: var(--ink-primary);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 180ms ease;
+    }
+
+    .nav-link:hover {
+      color: var(--ink-primary);
+    }
+
+    .nav-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-link.active {
+      color: var(--accent-blue);
+    }
+
+    .nav-link.active::after {
+      display: none;
+    }
+
+    .header-center {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--rule-search);
+      border-radius: 25px;
+      padding: 0 14px;
+      height: 30px;
+      width: 170px;
+      background: var(--bg-paper);
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--ink-primary);
+      background: transparent;
+    }
+
+    .search-box input::placeholder {
+      color: var(--muted-placeholder);
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 26px;
+      padding: 6px 15px;
+      border-radius: 25px;
+      font-size: 12px;
+      font-weight: 400;
+      transition: background-color 150ms ease, transform 120ms ease;
+      white-space: nowrap;
+    }
+
+    .pill-btn:active {
+      transform: scale(0.98);
+    }
+
+    .pill-dark {
+      background: var(--ink-primary);
+      color: #ffffff;
+    }
+
+    .pill-dark:hover {
+      background: #0d1217;
+    }
+
+    .pill-light {
+      background: var(--bg-footer);
+      color: var(--ink-primary);
+    }
+
+    .pill-light:hover {
+      background: #efedf2;
+    }
+
+    /* Main Reading Column */
+    .column {
+      width: 1050px;
+      max-width: calc(100% - 48px);
+      margin: 0 auto;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 300px;
+      padding-top: 28px;
+      padding-bottom: 24px;
+    }
+
+    .title-mask {
+      overflow: hidden;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 34px;
+      font-weight: 400;
+      line-height: 1.25;
+      letter-spacing: -0.65px;
+      color: var(--ink-primary);
+      margin: 0;
+      transform: translateY(100%);
+      animation: uncoverTitle 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hero-meta-block {
+      opacity: 0;
+      transform: translateY(8px);
+      animation: fadeUpBlock 500ms cubic-bezier(0.22, 1, 0.36, 1) 250ms forwards;
+    }
+
+    .hero-byline {
+      margin: 12px 0 0 0;
+      font-size: 14px;
+      line-height: 21px;
+      color: var(--ink-byline);
+    }
+
+    .hero-summary {
+      margin: 26px 0 0 0;
+      font-size: 13px;
+      line-height: 19.5px;
+      color: var(--ink-primary);
+      text-indent: 34px;
+      max-width: 860px;
+    }
+
+    .hero-actions {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @keyframes uncoverTitle {
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeUpBlock {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Sections */
+    .editorial-section {
+      border-top: 1px solid var(--rule-section);
+      padding-top: 13px;
+      margin-top: 48px;
+    }
+
+    .editorial-section.no-rule {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted-nav);
+      margin: 0;
+    }
+
+    .section-heading {
+      font-family: var(--font-serif);
+      font-size: 27px;
+      font-weight: 400;
+      line-height: 35px;
+      letter-spacing: -0.35px;
+      color: var(--ink-primary);
+      margin: 13px 0 0 0;
+    }
+
+    .lead-para {
+      font-size: 14px;
+      line-height: 22px;
+      color: var(--muted-lead);
+      text-indent: 35px;
+      margin: 24px 0 0 0;
+      max-width: 900px;
+    }
+
+    .body-para {
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--ink-primary);
+      margin: 28px 0 0 0;
+      max-width: 880px;
+    }
+
+    .editorial-list {
+      margin: 26px 0 0 0;
+      padding-left: 28px;
+      list-style-type: disc;
+      max-width: 880px;
+    }
+
+    .editorial-list li {
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--ink-primary);
+      margin-bottom: 26px;
+    }
+
+    .editorial-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .editorial-ol {
+      margin: 26px 0 0 0;
+      padding-left: 28px;
+      max-width: 880px;
+    }
+
+    .editorial-ol li {
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--ink-primary);
+      margin-bottom: 26px;
+    }
+
+    /* Citations */
+    .cite {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      line-height: 1;
+      color: var(--muted-cite);
+      vertical-align: super;
+      margin-left: 2px;
+      padding: 1px 3px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: color 150ms ease, box-shadow 150ms ease;
+      user-select: none;
+    }
+
+    .editorial-list .cite,
+    .editorial-ol .cite {
+      color: var(--muted-cite-list);
+    }
+
+    .cite:hover {
+      color: var(--ink-primary);
+    }
+
+    .cite.active-ring {
+      color: var(--ink-primary);
+      box-shadow: 0 0 0 1px var(--ink-primary);
+    }
+
+    /* Rounded Frames */
+    .diagram-frame {
+      margin-top: 80px;
+      margin-bottom: 74px;
+      background: var(--bg-panel);
+      border-radius: 32px;
+      height: 570px;
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .diagram-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .route-path {
+      fill: none;
+      stroke: var(--muted-nav);
+      stroke-width: 1.25;
+      stroke-dasharray: 400;
+      stroke-dashoffset: 400;
+      transition: stroke-dashoffset 900ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .diagram-frame.in-view .route-path {
+      stroke-dashoffset: 0;
+    }
+
+    .result-block {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 450ms ease 950ms, transform 450ms ease 950ms;
+    }
+
+    .diagram-frame.in-view .result-block {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Calculator */
+    .calculator-frame {
+      margin-top: 74px;
+      background: var(--bg-paper);
+      border: 1px solid var(--rule-section);
+      border-radius: 28px;
+      padding: 24px 32px;
+    }
+
+    .calc-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 400;
+      letter-spacing: -0.2px;
+      color: var(--ink-primary);
+      margin: 0;
+    }
+
+    .calc-grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      border-top: 1px solid var(--rule-calc);
+      border-bottom: 1px solid var(--rule-calc);
+      padding: 14px 0;
+    }
+
+    .calc-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .calc-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted-nav);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .calc-input-row {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .calc-input {
+      font-family: var(--font-sans);
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--ink-primary);
+      border: none;
+      border-bottom: 1px solid transparent;
+      outline: none;
+      width: 100px;
+      background: transparent;
+      padding: 2px 0;
+      transition: border-color 150ms ease;
+    }
+
+    .calc-input:focus {
+      border-bottom-color: var(--accent-blue);
+    }
+
+    .calc-note {
+      font-size: 11px;
+      color: var(--muted-calc-note);
+    }
+
+    .calc-output-row {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      transition: opacity 200ms ease;
+    }
+
+    .calc-output-row.fading {
+      opacity: 0.25;
+    }
+
+    .calc-metrics {
+      font-size: 11px;
+      color: var(--ink-primary);
+      font-family: var(--font-mono);
+    }
+
+    .verdict-tag {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      background: var(--ink-primary);
+      color: #ffffff;
+    }
+
+    .verdict-tag.tier2 {
+      background: var(--accent-blue);
+    }
+
+    .verdict-tag.pass {
+      background: var(--muted-nav);
+    }
+
+    .calc-presets {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .preset-btn {
+      font-size: 10px;
+      font-family: var(--font-mono);
+      color: var(--ink-primary);
+      transition: opacity 150ms ease;
+    }
+
+    .preset-btn:hover {
+      opacity: 0.7;
+    }
+
+    .preset-btn.clear {
+      color: var(--muted-placeholder);
+    }
+
+    .preset-btn.harbrook {
+      color: var(--accent-orange);
+    }
+
+    /* Leak Matrix */
+    .leak-matrix-frame {
+      margin-top: 130px;
+      margin-bottom: 80px;
+      background: var(--bg-matrix);
+      border-radius: 32px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .quadrant {
+      background: var(--bg-quadrant);
+      border-radius: 22px;
+      padding: 26px;
+      opacity: 0;
+      transition: opacity 500ms ease;
+    }
+
+    .leak-matrix-frame.in-view .quadrant {
+      opacity: 1;
+    }
+
+    .leak-matrix-frame.in-view .quadrant:nth-child(2) { transition-delay: 120ms; }
+    .leak-matrix-frame.in-view .quadrant:nth-child(3) { transition-delay: 240ms; }
+    .leak-matrix-frame.in-view .quadrant:nth-child(4) { transition-delay: 360ms; }
+
+    .quadrant-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      font-size: 11px;
+      color: var(--muted-nav);
+    }
+
+    .leak-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .leak-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--rule-leak);
+      border-radius: 18px;
+      padding: 18px 20px;
+      font-size: 13px;
+      line-height: 19px;
+      color: var(--ink-primary);
+    }
+
+    /* Implementation Plan & Tables */
+    .pace-toggle {
+      margin-top: 28px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-footer);
+      padding: 4px;
+      border-radius: 25px;
+    }
+
+    .pace-btn {
+      font-size: 12px;
+      padding: 5px 14px;
+      border-radius: 20px;
+      color: var(--muted-nav);
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .pace-btn.active {
+      background: var(--ink-primary);
+      color: #ffffff;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 22px;
+      font-size: 12px;
+    }
+
+    .data-table tr {
+      border-bottom: 1px solid var(--rule-table);
+    }
+
+    .data-table td {
+      padding: 14px 8px;
+      vertical-align: middle;
+    }
+
+    .data-table td:first-child {
+      padding-left: 0;
+    }
+
+    .data-table td:last-child {
+      padding-right: 0;
+      text-align: right;
+    }
+
+    .deliverable-row {
+      opacity: 0;
+      transition: opacity 300ms ease;
+    }
+
+    .deliverables-table.in-view .deliverable-row {
+      opacity: 1;
+    }
+
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      padding: 3px 7px;
+      border-radius: 5px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .tag-progress {
+      background: rgba(0, 179, 115, 0.1);
+      color: var(--accent-green);
+    }
+
+    .tag-todo {
+      background: rgba(0, 117, 235, 0.1);
+      color: var(--accent-blue);
+    }
+
+    .tag-hold {
+      background: rgba(255, 138, 0, 0.1);
+      color: var(--accent-orange);
+    }
+
+    .tag-decision {
+      background: rgba(148, 87, 223, 0.12);
+      color: var(--accent-purple);
+    }
+
+    .dot-orange {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-orange);
+      display: inline-block;
+    }
+
+    /* Timeline Chart */
+    .timeline-frame {
+      margin-top: 75px;
+      background: var(--bg-panel);
+      border-radius: 32px;
+      height: 325px;
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .timeline-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Scenarios */
+    .scenarios-grid {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .scenario-title {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--ink-primary);
+      margin: 0 0 12px 0;
+    }
+
+    .scenario-body {
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--ink-primary);
+      margin: 0;
+    }
+
+    /* Resource Table */
+    .resource-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 26px;
+      font-size: 13px;
+    }
+
+    .resource-table tr {
+      border-bottom: 1px solid var(--rule-table);
+    }
+
+    .resource-table td {
+      padding: 13px 0;
+    }
+
+    .resource-table td:first-child {
+      font-weight: 500;
+      width: 34%;
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 260px;
+      background: var(--bg-footer);
+      padding: 60px 0 48px 0;
+    }
+
+    .footer-title-wrap {
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .footer-title {
+      font-family: var(--font-serif);
+      font-size: 34px;
+      font-weight: 400;
+      letter-spacing: -0.5px;
+      color: var(--ink-primary);
+      margin: 0;
+      transform: translateY(100%);
+      transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .site-footer.in-view .footer-title {
+      transform: translateY(0);
+    }
+
+    .footer-index {
+      margin-top: 70px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+    }
+
+    .footer-col h4 {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--muted-footer-head);
+      margin: 0 0 22px 0;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-links a,
+    .footer-links button {
+      font-size: 13px;
+      color: var(--ink-primary);
+      text-align: left;
+      transition: color 150ms ease;
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: var(--accent-blue);
+    }
+
+    .colophon {
+      margin-top: 64px;
+      font-size: 11px;
+      color: var(--muted-nav);
+    }
+
+    /* Evidence Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(22, 30, 38, 0.14);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 260ms ease;
+      z-index: 90;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .evidence-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 392px;
+      height: 100vh;
+      background: var(--bg-paper);
+      border-top-left-radius: 18px;
+      border-bottom-left-radius: 18px;
+      border-left: 1px solid var(--rule-section);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 100;
+      overflow-y: auto;
+    }
+
+    .evidence-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--rule-evidence);
+    }
+
+    .drawer-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted-nav);
+      text-transform: uppercase;
+    }
+
+    .drawer-close {
+      font-size: 12px;
+      color: var(--muted-nav);
+      padding: 4px 8px;
+    }
+
+    .drawer-close:hover {
+      color: var(--ink-primary);
+    }
+
+    .drawer-title {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 400;
+      line-height: 26px;
+      color: var(--ink-primary);
+      margin: 20px 0 12px 0;
+    }
+
+    .drawer-body {
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--ink-primary);
+      margin: 0 0 20px 0;
+    }
+
+    .drawer-meta {
+      padding: 14px 0;
+      border-top: 1px solid var(--rule-evidence);
+      border-bottom: 1px solid var(--rule-evidence);
+      font-size: 12px;
+      color: var(--muted-lead);
+      line-height: 18px;
+    }
+
+    .drawer-nav {
+      margin-top: auto;
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted-nav);
+    }
+
+    .drawer-nav button:hover {
+      color: var(--ink-primary);
+    }
+
+    .drawer-link {
+      display: inline-block;
+      margin-top: 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent-blue);
+      text-decoration: none;
+    }
+
+    .drawer-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Whisper-quiet citation hover preview */
+    .cite-popover {
+      position: fixed;
+      z-index: 95;
+      max-width: 300px;
+      background: var(--bg-paper);
+      border: 1px solid var(--rule-node);
+      border-radius: 10px;
+      padding: 12px 14px;
+      box-shadow: 0 10px 28px rgba(22, 30, 38, 0.08);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 140ms ease, transform 140ms ease;
+    }
+
+    .cite-popover.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .cite-popover-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.06em;
+      color: var(--muted-nav);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .cite-popover-title {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      line-height: 18px;
+      color: var(--ink-primary);
+      margin: 0 0 5px 0;
+    }
+
+    .cite-popover-body {
+      font-size: 11.5px;
+      line-height: 16px;
+      color: var(--muted-lead);
+      margin: 0 0 6px 0;
+    }
+
+    .cite-popover-hint {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--accent-blue);
+    }
+
+    /* Search highlight */
+    .search-hit {
+      background: rgba(0, 117, 235, 0.12);
+      border-radius: 3px;
+      padding: 0 2px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .column {
+        width: auto;
+        max-width: calc(100% - 48px);
+      }
+
+      .header-center {
+        display: none;
+      }
+
+      .calc-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .scenarios-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-index {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .site-header {
+        padding: 0 16px;
+      }
+
+      .header-nav {
+        margin-left: 16px;
+        gap: 14px;
+      }
+
+      .nav-link {
+        font-size: 11px;
+      }
+
+      .search-box {
+        display: none;
+      }
+
+      .column {
+        max-width: calc(100% - 24px);
+      }
+
+      .hero-title {
+        font-size: 28px;
+      }
+
+      .section-heading {
+        font-size: 25px;
+        line-height: 32px;
+      }
+
+      .diagram-frame,
+      .timeline-frame {
+        height: 320px;
+        border-radius: 20px;
+        padding: 16px;
+      }
+
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .leak-matrix-frame {
+        grid-template-columns: 1fr;
+        border-radius: 20px;
+        padding: 16px;
+      }
+
+      .footer-index {
+        grid-template-columns: 1fr;
+      }
+
+      .evidence-drawer {
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: 75vh;
+        border-radius: 24px 24px 0 0;
+        padding: 18px;
+        transform: translateY(100%);
+      }
+
+      .evidence-drawer.open {
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .hero-title,
+      .footer-title {
+        transform: none !important;
+      }
+      .hero-meta-block,
+      .quadrant,
+      .deliverable-row,
+      .result-block {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .route-path {
+        stroke-dashoffset: 0 !important;
+      }
+    }
+  </style>
 </head>
 <body>
-
-<header class="nav">
-  <a class="logo" href="index.html" data-carry aria-label="keen. home">
-    <svg class="mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-      <rect width="36" height="36" rx="11" fill="#0075EB"/>
-      <path d="M12 10.5v15M12 18.2l7.6-7.2M15.8 15l6.8 10.5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="25.5" cy="11.5" r="3" fill="#00B373"/>
-    </svg>
-    <span class="wordmark">keen<span class="dot">.</span></span>
-  </a>
-  <nav class="nav-center" aria-label="Primary">
-    <a href="index.html#welcome" data-carry>Overview</a>
-    <a href="index.html#process" data-carry>The Strategy</a>
-    <a href="pipeline.html" data-carry>Pipeline</a>
-    <a href="thinking.html" data-carry>Thinking</a>
-  </nav>
-  <div class="nav-right">
-    <a class="nav-page active" href="systems.html" data-carry>Systems</a>
-    <a class="nav-page" href="experiences.html" data-carry>Experiences</a>
-  </div>
-  <a class="nav-back" href="index.html" data-carry>
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
-    Back to overview
-  </a>
-</header>
-
-<!-- ══════════════════════════ ANIMATED HERO BRIDGE ══════════════════════════ -->
-<section class="thero sys">
-  <div class="thero-bg"></div>
-  <div class="thero-in">
-    <div class="thero-txt">
-      <p class="kick"><span class="bar"></span>Systems track · Proposal</p>
-      <h1>Lead Intake Systems:<br>2× Volume, Same&nbsp;Team</h1>
-      <p class="role">Keenan Meyer · Senior PM Candidate · October 1, 2026</p>
-    </div>
-    <div class="thero-art" aria-hidden="true">
-      <div class="tpanel">
-        <span class="tp-aura a1"></span><span class="tp-aura a2"></span>
-        <span class="tp-sparks">
-          <span class="spark" style="left:38.9%;width:3px;height:3px;animation-duration:21.8s;animation-delay:-4.6s"></span>
-          <span class="spark" style="left:52.1%;width:2px;height:2px;animation-duration:19.2s;animation-delay:-14.8s"></span>
-          <span class="spark" style="left:64.7%;width:2px;height:2px;animation-duration:24.4s;animation-delay:-8.1s"></span>
-          <span class="spark" style="left:77.3%;width:3px;height:3px;animation-duration:18.6s;animation-delay:-2.4s"></span>
-          <span class="spark" style="left:88.2%;width:2px;height:2px;animation-duration:22.7s;animation-delay:-16.3s"></span>
-        </span>
-      </div>
-      <svg class="tdiag" viewBox="0 0 560 320" preserveAspectRatio="xMidYMid meet">
-        <defs>
-          <radialGradient id="sysCore" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#0075EB" stop-opacity=".32"/>
-            <stop offset="42%" stop-color="#3B93F5" stop-opacity=".14"/>
-            <stop offset="100%" stop-color="#0075EB" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="sysTail" gradientUnits="userSpaceOnUse" x1="10" y1="0" x2="176" y2="0">
-            <stop offset="0" stop-color="#2B7BD4" stop-opacity="0"/>
-            <stop offset="1" stop-color="#2B7BD4" stop-opacity="1"/>
-          </linearGradient>
-          <linearGradient id="sysPktG" gradientUnits="userSpaceOnUse" x1="24" y1="0" x2="168" y2="0">
-            <stop offset="0" stop-color="#0075EB" stop-opacity="0"/>
-            <stop offset="1" stop-color="#0075EB" stop-opacity="1"/>
-          </linearGradient>
-          <linearGradient id="sysPktOk" gradientUnits="userSpaceOnUse" x1="24" y1="0" x2="168" y2="0">
-            <stop offset="0" stop-color="#00B373" stop-opacity="0"/>
-            <stop offset="1" stop-color="#00B373" stop-opacity="1"/>
-          </linearGradient>
-          <linearGradient id="sysDv" gradientUnits="userSpaceOnUse" x1="170" y1="0" x2="286" y2="0">
-            <stop offset="0" stop-color="#0E3A69" stop-opacity="0"/>
-            <stop offset="1" stop-color="#0E3A69" stop-opacity="1"/>
-          </linearGradient>
-          <linearGradient id="sysScan" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#00B373" stop-opacity="0"/>
-            <stop offset="50%" stop-color="#00B373" stop-opacity=".75"/>
-            <stop offset="100%" stop-color="#00B373" stop-opacity="0"/>
-          </linearGradient>
-          <path id="sT1" d="M0,84 H172"/>
-          <path id="sT2" d="M0,124 H172"/>
-          <path id="sT3" d="M0,164 H172"/>
-          <path id="sT4" d="M0,204 H172"/>
-        </defs>
-        <circle class="breathe" cx="186" cy="30" r="3.4" fill="#00B373"/>
-        <circle class="halo" cx="186" cy="30" r="8.6" fill="none" stroke="#00B373" stroke-opacity=".35"/>
-        <text class="lb" x="202" y="34">SHARED DATA MODEL</text>
-        <text class="lb q" x="544" y="34" text-anchor="end">0 SILENT DROPS</text>
-        <line x1="170" y1="50" x2="544" y2="50" stroke="url(#sysDv)" stroke-opacity=".15" stroke-width="1"/>
-        <use href="#sT1" fill="none" stroke="url(#sysTail)" stroke-opacity=".3" stroke-width="1.4"/>
-        <use href="#sT2" fill="none" stroke="url(#sysTail)" stroke-opacity=".3" stroke-width="1.4"/>
-        <use href="#sT3" fill="none" stroke="url(#sysTail)" stroke-opacity=".3" stroke-width="1.4"/>
-        <use href="#sT4" fill="none" stroke="url(#sysTail)" stroke-opacity=".3" stroke-width="1.4"/>
-        <use href="#sT1" class="pkt" stroke="url(#sysPktG)" style="animation-duration:14s;animation-delay:-1.2s"/>
-        <use href="#sT2" class="pkt" stroke="url(#sysPktG)" style="animation-duration:14s;animation-delay:-5.1s"/>
-        <use href="#sT3" class="pkt" stroke="url(#sysPktOk)" style="animation-duration:14s;animation-delay:-9.4s"/>
-        <use href="#sT4" class="pkt" stroke="url(#sysPktOk)" style="animation-duration:14s;animation-delay:-12.3s"/>
-        <circle class="src" cx="180" cy="84" r="3.1"/>
-        <text class="lb s" x="194" y="87.5">CUSTOM API</text>
-        <path class="rail" d="M294,84 C328,84 342,110 364,128"/>
-        <circle class="src" cx="180" cy="124" r="3.1"/>
-        <text class="lb s" x="194" y="127.5">STANDARD V2</text>
-        <path class="rail" d="M294,124 C324,124 340,132 362,138"/>
-        <circle cx="180" cy="164" r="3.1" fill="#00B373" fill-opacity=".8"/>
-        <text class="lb s" x="194" y="167.5">CLEVER PAGES</text>
-        <path class="rail" d="M294,164 C324,164 340,156 362,150" stroke="#00B373" stroke-opacity=".4"/>
-        <circle cx="180" cy="204" r="3.1" fill="#00B373" fill-opacity=".8"/>
-        <text class="lb s" x="194" y="207.5">HARBROOK</text>
-        <path class="rail" d="M294,204 C328,204 342,178 364,162" stroke="#00B373" stroke-opacity=".4"/>
-        <circle class="nring" cx="398" cy="144" r="44"/>
-        <circle class="ndash ring" cx="398" cy="144" r="36.5"/>
-        <circle class="nmid" cx="398" cy="144" r="29"/>
-        <circle class="halo" cx="398" cy="144" r="23" fill="url(#sysCore)"/>
-        <circle class="src" cx="398" cy="144" r="5.4" fill-opacity="1"/>
-        <path class="rail q" d="M442,126 C454,118 458,98 466,90"/>
-        <path class="rail q" d="M442,144 H466"/>
-        <path class="rail q" d="M442,162 C454,170 458,190 466,198"/>
-        <rect class="chip" x="466" y="77" width="78" height="26" rx="13"/>
-        <text class="lb s br" x="505" y="93.5" text-anchor="middle">AUTODIAL</text>
-        <rect class="chip" x="466" y="131" width="78" height="26" rx="13"/>
-        <text class="lb s br" x="505" y="147.5" text-anchor="middle">MANUAL</text>
-        <rect class="chip" x="466" y="185" width="78" height="26" rx="13"/>
-        <text class="lb s br" x="505" y="201.5" text-anchor="middle">DIGITAL</text>
-        <line x1="170" y1="238" x2="544" y2="238" stroke="url(#sysDv)" stroke-opacity=".13" stroke-width="1"/>
-        <text class="lb" x="194" y="258">AI AUTO-FIX MONITOR</text>
-        <circle cx="432" cy="255" r="2.8" fill="#00B373"/>
-        <text class="lb s q" x="544" y="258" text-anchor="end">SAME-DAY PR</text>
-        <g class="bars">
-          <rect class="bar" x="194" y="296" width="3.4" height="10" rx="1.7"/>
-          <rect class="bar" x="208" y="293" width="3.4" height="13" rx="1.7"/>
-          <rect class="bar" x="222" y="297" width="3.4" height="9" rx="1.7"/>
-          <rect class="bar" x="236" y="291" width="3.4" height="15" rx="1.7"/>
-          <rect class="bar" x="250" y="294" width="3.4" height="12" rx="1.7"/>
-          <rect class="bar" x="264" y="288" width="3.4" height="18" rx="1.7"/>
-          <rect class="bar" x="278" y="293" width="3.4" height="13" rx="1.7"/>
-          <rect class="bar" x="292" y="296" width="3.4" height="10" rx="1.7"/>
-          <rect class="bar" x="306" y="292" width="3.4" height="14" rx="1.7"/>
-          <rect class="bar" x="320" y="286" width="3.4" height="20" rx="1.7"/>
-          <rect class="bar" x="334" y="289" width="3.4" height="17" rx="1.7"/>
-          <rect class="bar" x="348" y="292" width="3.4" height="14" rx="1.7"/>
-          <rect class="bar" x="362" y="288" width="3.4" height="18" rx="1.7"/>
-          <rect class="bar" x="376" y="290" width="3.4" height="16" rx="1.7"/>
-          <rect class="bar" x="390" y="285" width="3.4" height="21" rx="1.7"/>
-          <rect class="bar" x="404" y="289" width="3.4" height="17" rx="1.7"/>
-          <rect class="bar" x="418" y="282" width="3.4" height="24" rx="1.7"/>
-          <rect class="bar" x="432" y="286" width="3.4" height="20" rx="1.7"/>
-          <rect class="bar" x="446" y="283" width="3.4" height="23" rx="1.7"/>
-          <rect class="bar" x="460" y="280" width="3.4" height="26" rx="1.7"/>
-          <rect class="bar" x="474" y="278" width="3.4" height="28" rx="1.7"/>
-          <rect class="bar" x="488" y="279" width="3.4" height="27" rx="1.7"/>
-          <rect class="bar" x="502" y="275" width="3.4" height="31" rx="1.7" style="fill:#00B373;fill-opacity:.5"/>
-          <rect class="bar" x="516" y="272" width="3.4" height="34" rx="1.7" style="fill:#00B373;fill-opacity:.65"/>
-          <rect class="bar" x="530" y="276" width="3.4" height="30" rx="1.7" style="fill:#00B373;fill-opacity:.55"/>
-        </g>
-        <rect class="scan" x="190" y="268" width="1.6" height="40" fill="url(#sysScan)"/>
-      </svg>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════════════════ EXECUTIVE PROPOSAL WORKSPACE ══════════════════════════ -->
-<div class="exec-wrap">
-
-  <!-- LEFT STICKY OUTLINE RAIL -->
-  <aside class="exec-rail" aria-label="Proposal sections">
-    <div class="rail-box">
-      <div class="rail-lbl">Proposal Outline</div>
-      <nav class="rail-nav" id="railNav">
-        <a href="#answer" class="active"><span class="rn">01</span>Executive Answer</a>
-        <a href="#diagnosis"><span class="rn">02</span>Diagnosis &amp; Leaks</a>
-        <a href="#value-gate"><span class="rn">03</span>Partner Value Gate</a>
-        <a href="#architecture"><span class="rn">04</span>Architecture &amp; AI Loops</a>
-        <a href="#plan"><span class="rn">05</span>Fix List &amp; Timeline</a>
-        <a href="#resources"><span class="rn">06</span>Resources &amp; Metrics</a>
-        <a href="#tradeoffs"><span class="rn">07</span>Trade-offs &amp; Risks</a>
-        <a href="#proof"><span class="rn">08</span>Proof &amp; 3-Min Loom</a>
+  <header class="site-header">
+    <div class="header-left">
+      <a href="index.html" class="brand-mark">keen.</a>
+      <nav class="header-nav" aria-label="Primary">
+        <a href="index.html" class="nav-link">Overview</a>
+        <a href="#core-thesis" class="nav-link active">The Strategy</a>
+        <a href="thinking.html" class="nav-link">Thinking</a>
       </nav>
     </div>
+    <div class="header-center">Lead Intake Systems: 2× Volume, Same Team</div>
+    <div class="header-right">
+      <div class="search-box">
+        <input type="text" id="pageSearch" placeholder="Search..." aria-label="Search proposal" />
+      </div>
+      <a href="pipeline.html" class="pill-btn pill-dark">View Results</a>
+    </div>
+  </header>
 
-    <div class="rail-card">
-      <div class="rc-h">Citations &amp; Assumptions</div>
-      <p>Every claim is tagged inline. Hover to preview, or click to inspect pushback &amp; sources.</p>
-      <button type="button" class="rail-btn" data-open-citations="__index__">Inspect All 29 Citations →</button>
+  <main class="column">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="title-mask">
+        <h1 class="hero-title">Lead Intake Systems: 2× Volume, Same Team</h1>
+      </div>
+      <div class="hero-meta-block">
+        <p class="hero-byline">Keenan Meyer · Senior Product Manager · October 1, 2026</p>
+        <p class="hero-summary">
+          Clever’s partner lead volume will roughly double next year while the team won’t grow. The constraint isn’t how leads arrive — it’s what happens after. This proposal puts “every partner conforms” to bed: fix the overlapping shared data-model gaps first, prioritize Harbrook and high-value custom integrations with a clear valuation bar, automate incident resolution (Incident → AI Research → PR → Human Review), and compress partner coordination loops — shipping Harbrook by October 29 with one AI-native engineer.
+        </p>
+        <div class="hero-actions">
+          <a href="#core-thesis" class="pill-btn pill-light">View The Strategy</a>
+          <a href="pipeline.html" class="pill-btn pill-dark">View Results</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Thesis -->
+    <section id="core-thesis" class="editorial-section">
+      <p class="eyebrow">CORE THESIS</p>
+      <h2 class="section-heading">Put “every partner conforms” to bed</h2>
+      <p class="lead-para">
+        Every incident in the last 90 days came from the shared handling behind intake — identity, consent, duplicates, and silent failures — not from the endpoints themselves. Standardize everything we control; translate only what we can’t control and is worth it, built by one AI-native engineer without adding headcount.
+      </p>
+      <p class="body-para">
+        Hover any citation number for an instant preview, or click to inspect the underlying evidence, math, and assumptions:<button class="cite" data-cite="01">01</button><button class="cite" data-cite="02">02</button><button class="cite" data-cite="03">03</button><button class="cite" data-cite="04">04</button>
+      </p>
+      <ul class="editorial-list">
+        <li>The traffic case — why 90-day incident patterns break down as partner count and volume double.<button class="cite" data-cite="05">05</button></li>
+        <li>The revenue case — ~$45k/mo in recoverable intake fixes, ~$84k–$168k/mo in Brightside overflow, and ~$246k/mo in Harbrook base upside.<button class="cite" data-cite="06">06</button></li>
+        <li>The build plan — 10 ranked deliverables (F1–F10) sequenced so Harbrook ships October 29 on top of the shared fixes it depends on.<button class="cite" data-cite="07">07</button></li>
+        <li>The governance case — a valuation bar for custom builds plus four explicit cross-team policy decisions so Ops stays within ~2 hrs/wk.<button class="cite" data-cite="08">08</button></li>
+      </ul>
+      <p class="body-para">
+        Trade-offs and rejected alternatives are addressed below in <a href="#considered-rejected" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Considered &amp; Rejected</a>, <a href="#deliberately-not-doing" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Deliberately Not Doing</a>, and <a href="#key-risks" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Key Risks</a>.
+      </p>
+    </section>
+
+    <!-- Architecture Diagram -->
+    <div class="diagram-frame" id="archDiagram" role="img" aria-label="Intake architecture diagram showing four sources flowing into a Shared Data Model and routing to Autodial, Manual Calling, and Digital">
+      <svg class="diagram-svg" viewBox="0 0 994 514" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#777777" />
+          </marker>
+        </defs>
+
+        <!-- 4 Source Nodes -->
+        <g transform="translate(20, 20)">
+          <rect width="145" height="68" rx="10" fill="#ffffff" stroke="#dedde0" stroke-width="1" />
+          <circle cx="16" cy="18" r="3" fill="#9ca3af" />
+          <text x="26" y="21" font-family="Roboto Mono, monospace" font-size="9" fill="#181b1d">CUSTOM API</text>
+          <text x="16" y="42" font-family="Roboto Mono, monospace" font-size="8.5" fill="#777777">Keyrock, NestQuote</text>
+        </g>
+
+        <g transform="translate(185, 20)">
+          <rect width="145" height="68" rx="10" fill="#ffffff" stroke="#dedde0" stroke-width="1" />
+          <circle cx="16" cy="18" r="3" fill="#9ca3af" />
+          <text x="26" y="21" font-family="Roboto Mono, monospace" font-size="9" fill="#181b1d">STANDARD v2</text>
+          <text x="16" y="42" font-family="Roboto Mono, monospace" font-size="8.5" fill="#777777">Tier 2 partners</text>
+        </g>
+
+        <g transform="translate(350, 20)">
+          <rect width="145" height="68" rx="10" fill="#ffffff" stroke="#dedde0" stroke-width="1" />
+          <circle cx="16" cy="18" r="3" fill="#9ca3af" />
+          <text x="26" y="21" font-family="Roboto Mono, monospace" font-size="9" fill="#181b1d">CLEVER PAGES</text>
+          <text x="16" y="42" font-family="Roboto Mono, monospace" font-size="8.5" fill="#777777">Owned forms</text>
+        </g>
+
+        <g transform="translate(515, 20)">
+          <rect width="145" height="68" rx="10" fill="#ffffff" stroke="#dedde0" stroke-width="1" />
+          <circle cx="16" cy="18" r="3" fill="#ff8a00" />
+          <text x="26" y="21" font-family="Roboto Mono, monospace" font-size="9" fill="#181b1d">HARBROOK</text>
+          <text x="16" y="42" font-family="Roboto Mono, monospace" font-size="8.5" fill="#777777">30+ referral partners</text>
+        </g>
+
+        <!-- Routes to Shared Data Model -->
+        <path class="route-path" d="M 92 88 C 92 140, 180 140, 180 185" marker-end="url(#arrow)" />
+        <path class="route-path" d="M 257 88 C 257 135, 280 140, 280 185" marker-end="url(#arrow)" />
+        <path class="route-path" d="M 422 88 C 422 135, 400 140, 400 185" marker-end="url(#arrow)" />
+        <path class="route-path" d="M 587 88 C 587 140, 500 140, 500 185" marker-end="url(#arrow)" />
+
+        <!-- Shared Data Model -->
+        <g transform="translate(60, 190)">
+          <rect width="560" height="110" rx="10" fill="#ffffff" stroke="#dedde0" stroke-width="1" />
+          <text x="20" y="26" font-family="Roboto Mono, monospace" font-size="10" font-weight="500" fill="#181b1d">SHARED DATA MODEL</text>
+          <text x="20" y="54" font-family="Roboto Mono, monospace" font-size="9" fill="#777777">Field normalization</text>
+          <text x="155" y="54" font-family="Roboto Mono, monospace" font-size="9" fill="#777777">Contact + deal mapping</text>
+          <text x="315" y="54" font-family="Roboto Mono, monospace" font-size="9" fill="#777777">Duplicate detection</text>
+          <text x="20" y="80" font-family="Roboto Mono, monospace" font-size="9" fill="#777777">Consent validation</text>
+          <text x="155" y="80" font-family="Roboto Mono, monospace" font-size="9" fill="#777777">Audit logging</text>
+        </g>
+
+        <!-- Routes out to Destinations -->
+        <path class="route-path" d="M 180 300 C 180 345, 110 350, 110 392" marker-end="url(#arrow)" />
+        <path class="route-path" d="M 340 300 C 340 345, 315 350, 315 392" marker-end="url(#arrow)" />
+        <path class="route-path" d="M 500 300 C 500 345, 520 350, 520 392" marker-end="url(#arrow)" />
+
+        <!-- Destination Nodes -->
+        <g transform="translate(20, 398)">
+          <rect width="180" height="68" rx="10" fill="#ffffff" stroke="#dedde0" stroke-width="1" />
+          <text x="18" y="26" font-family="Roboto Mono, monospace" font-size="9.5" fill="#181b1d">AUTODIAL</text>
+          <text x="18" y="46" font-family="Roboto Mono, monospace" font-size="8.5" fill="#777777">Verified consent only</text>
+        </g>
+
+        <g transform="translate(225, 398)">
+          <rect width="180" height="68" rx="10" fill="#ffffff" stroke="#dedde0" stroke-width="1" />
+          <text x="18" y="26" font-family="Roboto Mono, monospace" font-size="9.5" fill="#181b1d">MANUAL CALLING</text>
+          <text x="18" y="46" font-family="Roboto Mono, monospace" font-size="8.5" fill="#777777">Implied / review queue</text>
+        </g>
+
+        <g transform="translate(430, 398)">
+          <rect width="180" height="68" rx="10" fill="#ffffff" stroke="#dedde0" stroke-width="1" />
+          <text x="18" y="26" font-family="Roboto Mono, monospace" font-size="9.5" fill="#181b1d">DIGITAL</text>
+          <text x="18" y="46" font-family="Roboto Mono, monospace" font-size="8.5" fill="#777777">Email / SMS opt-in</text>
+        </g>
+
+        <!-- Result Block (Lower Right) -->
+        <g class="result-block" transform="translate(675, 228)">
+          <rect width="295" height="248" rx="16" fill="#181b1d" />
+          <g transform="translate(18, 18)">
+            <rect width="259" height="52" rx="10" fill="#ffffff" />
+            <text x="14" y="22" font-family="Roboto, monospace" font-size="11" font-weight="700" fill="#161e26">44 payloads audited</text>
+            <text x="14" y="39" font-family="Roboto Mono, monospace" font-size="9.5" fill="#777777">45 auditable decisions</text>
+          </g>
+          <g transform="translate(18, 80)">
+            <rect width="259" height="52" rx="10" fill="#ffffff" />
+            <text x="14" y="22" font-family="Roboto, monospace" font-size="11" font-weight="700" fill="#161e26">9 monitor alerts</text>
+            <text x="14" y="39" font-family="Roboto Mono, monospace" font-size="9.5" fill="#777777">5 crit · 2 warn · 2 info</text>
+          </g>
+          <g transform="translate(18, 142)">
+            <rect width="259" height="52" rx="10" fill="#ffffff" />
+            <text x="14" y="22" font-family="Roboto, monospace" font-size="11" font-weight="700" fill="#161e26">20/20</text>
+            <text x="14" y="39" font-family="Roboto Mono, monospace" font-size="9.5" fill="#777777">pipeline tests passing</text>
+          </g>
+          <a href="pipeline.html">
+            <text x="18" y="226" font-family="Roboto Mono, monospace" font-size="10" fill="#ffffff">VIEW WORKING PIECE →</text>
+          </a>
+        </g>
+      </svg>
     </div>
 
-    <div class="rail-card">
-      <div class="rc-h">Interactive Companions</div>
-      <div class="rail-links">
-        <a href="pipeline.html" data-carry><span>Working Pipeline</span><span>45 →</span></a>
-        <a href="thinking.html" data-carry><span>Charts &amp; Thinking</span><span>43 →</span></a>
+    <!-- Guiding Principles -->
+    <section id="guiding-principles" class="editorial-section">
+      <p class="eyebrow">GUIDING PRINCIPLES</p>
+      <h2 class="section-heading">Four principles shape the architecture</h2>
+      <p class="lead-para">
+        Each principle below is a design constraint, not a preference. Together they determine the shape of the system and the order in which it gets built.
+      </p>
+      <p class="body-para">
+        <strong>1. Shared foundation &amp; data model first (before Harbrook).</strong> Fix the overlapping problems that affect everyone and are also required to onboard Harbrook cleanly: phone-level opt-outs + stop overwriting phone numbers, per-channel consent where our opt-out always beats partner consent, multi-contact updates, and duplicate linking with recorded partner credit. Every recent incident traces to this shared layer, not to partner-specific endpoints.<button class="cite" data-cite="09">09</button>
+      </p>
+      <p class="body-para">
+        <strong>2. Prioritize Harbrook &amp; high-value custom integrations above almost everything else.</strong> Put “every partner conforms to a standard endpoint” to bed. Harbrook sends one format to 30+ referral partners for a flat $150 per referral fee — they have almost no incentive to do engineering work for us, and we never want our timeline trapped in another company’s roadmap. Dedicating ~90% of our engineer’s build time to high-converting custom partners is a great use of time — gated by a clear valuation framework so smaller partners stay on the standard endpoint.<button class="cite" data-cite="10">10</button>
+      </p>
+      <p class="body-para">
+        <strong>3. Automate incident resolution, and fix what we fully control.</strong> Wire same-day drift monitoring into an automated Incident → AI Research → Implement Fix → Open PR → Human Eng Review pipeline (never auto-merged on compliance or consent) to recover lost revenue and protect engineering time for custom builds. Then upgrade what sits 100% in our control: add consent and no-phone routing to the standard endpoint, and enforce an extensible standard capture schema across all Clever-owned landing pages.
+      </p>
+      <p class="body-para">
+        <strong>4. Compress partner coordination and feedback loops.</strong> Much of custom integration calendar time isn’t writing mapping code — it’s waiting on partner specs, sandbox credentials, test payloads, and debugging back-and-forth. Pair cosmetic mapping configs with AI-drafted spec reviews/proposals and a self-serve payload validator to shrink those feedback loops.
+      </p>
+    </section>
+
+    <!-- Partner Valuation Calculator -->
+    <div class="calculator-frame" id="valuationCalc">
+      <h3 class="calc-title">Partner Valuation &amp; Priority Calculator</h3>
+      <div class="calc-grid">
+        <div class="calc-col">
+          <label class="calc-label" for="calcLeads">01 Monthly leads</label>
+          <div class="calc-input-row">
+            <input type="number" id="calcLeads" class="calc-input" value="250" min="0" />
+            <button class="cite" data-cite="11">11</button>
+          </div>
+          <span class="calc-note" id="noteLeads">Harbrook launch volume</span>
+        </div>
+        <div class="calc-col">
+          <label class="calc-label" for="calcConv">02 Conversion %</label>
+          <div class="calc-input-row">
+            <input type="number" id="calcConv" class="calc-input" value="22" min="0" max="100" step="0.5" />
+            <button class="cite" data-cite="11">11</button>
+          </div>
+          <span class="calc-note" id="noteConv">Keyrock pre-approved floor</span>
+        </div>
+        <div class="calc-col">
+          <label class="calc-label" for="calcRev">03 Net rev / conversion</label>
+          <div class="calc-input-row">
+            <input type="number" id="calcRev" class="calc-input" value="4480" min="0" step="50" />
+            <button class="cite" data-cite="12">12</button>
+          </div>
+          <span class="calc-note" id="noteRev">Incl. 33% buy+sell, -$150 fee</span>
+        </div>
+        <div class="calc-col">
+          <label class="calc-label" for="calcDays">04 Est. eng-days</label>
+          <div class="calc-input-row">
+            <input type="number" id="calcDays" class="calc-input" value="10" min="1" />
+            <button class="cite" data-cite="13">13</button>
+          </div>
+          <span class="calc-note" id="noteDays">5d AI-native – 14d typical</span>
+        </div>
       </div>
+
+      <div class="calc-output-row" id="calcOutputRow">
+        <div class="calc-metrics" id="calcMetrics">Monthly net rev $246,400 · $24,640 / eng-day</div>
+        <div class="verdict-tag" id="calcVerdict">TIER 1 — CUSTOM INTEGRATION</div>
+      </div>
+
+      <div class="calc-presets">
+        <button class="preset-btn clear" data-preset="clear">Clear</button>
+        <button class="preset-btn harbrook" data-preset="harbrook">Harbrook</button>
+        <button class="preset-btn" data-preset="keyrock">Keyrock</button>
+        <button class="preset-btn" data-preset="movemate">MoveMate</button>
+        <button class="preset-btn" data-preset="small">Small Partner</button>
+      </div>
+    </div>
+
+    <!-- Diagnosis & Leaks -->
+    <section id="diagnosis-leaks" class="editorial-section">
+      <p class="eyebrow">DIAGNOSIS &amp; LEAKS</p>
+      <h2 class="section-heading">What the current architecture gets wrong</h2>
+      <p class="lead-para">
+        The leak matrix below maps the four failure modes in the shared layer to documented cases from the July–September 2026 incident log and sample payloads. Every one was caught late, by accident.
+      </p>
+    </section>
+
+    <!-- Leak Matrix -->
+    <div class="leak-matrix-frame" id="leakMatrix">
+      <div class="quadrant">
+        <div class="quadrant-header">
+          <span>Not called when expected</span>
+          <span>5 cases <button class="cite" data-cite="14">14</button></span>
+        </div>
+        <div class="leak-cards">
+          <div class="leak-card">NestQuote (Jul 22) — ~340 status re-sends (“touring”, “pre-approved”) flagged as duplicates and silently dropped from the dialer.</div>
+          <div class="leak-card">MoveMate (Sep 2) — 112 leads with email but no phone never reached the dialer and sat untouched for ~3 weeks.</div>
+          <div class="leak-card">HomeBase (Sep 8) — partner renamed phone to phone_number; ~130 leads silently dropped over 3 days until noticed by accident.</div>
+          <div class="leak-card">Monica Reyes — lost deal 171 days ago; returning lead flagged as duplicate and dropped despite ~2× repeat conversion.</div>
+          <div class="leak-card">cash-offer-v3 (Sep 22) — Clever landing page shipped without consent capture or email; hot ASAP lead that cannot legally be autodialed.</div>
+        </div>
+      </div>
+
+      <div class="quadrant">
+        <div class="quadrant-header">
+          <span>Called more than expected</span>
+          <span>4 cases <button class="cite" data-cite="15">15</button></span>
+        </div>
+        <div class="leak-cards">
+          <div class="leak-card">Aug 12 / Owen Pruitt (Keyrock) — opted-out customer returned under a new email; email-only matching missed the phone opt-out and contacted him.</div>
+          <div class="leak-card">Sep 15 / Brightside — membership terms are implied consent (manual dial only), but leads were autodialed because the standard endpoint carries no consent field.</div>
+          <div class="leak-card">Harbrook / Keisha Grant — partner payload sends text: true, which would override her existing Clever text opt-out.</div>
+          <div class="leak-card">Ruth Abernathy &amp; Derek Mills — 196-day active Brightside deal cleared the 180-day window (called twice, paid twice); Derek submitted twice 11 min apart.</div>
+        </div>
+      </div>
+
+      <div class="quadrant">
+        <div class="quadrant-header">
+          <span>Schema drift &amp; silent breaks</span>
+          <span>3 cases <button class="cite" data-cite="16">16</button></span>
+        </div>
+        <div class="leak-cards">
+          <div class="leak-card">Field renames drop leads silently — HomeBase’s phone → phone_number change went undetected for 3.3 days.</div>
+          <div class="leak-card">Owned pages ship without a contract — cash-offer-v3 and agent-match arrived at /intake/web with no consent capture.</div>
+          <div class="leak-card">Raw payloads aren’t retained — only 2 of 7 sources keep raw payloads (30 days); the rest vanish on arrival, blocking triage.</div>
+        </div>
+      </div>
+
+      <div class="quadrant">
+        <div class="quadrant-header">
+          <span>Duplicate &amp; credit disputes</span>
+          <span>2 cases <button class="cite" data-cite="17">17</button></span>
+        </div>
+        <div class="leak-cards">
+          <div class="leak-card">Cross-partner overlap (~390/mo) — ~1 in 20 Keyrock leads is marked duplicate with no written rule or audit trail, driving payout disputes.</div>
+          <div class="leak-card">Phone-only matches (~3% of leads) — 1 in 5 is a household member, so blind auto-merging corrupts records; link with rules instead.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Revenue at Risk -->
+    <section id="revenue-at-risk" class="editorial-section no-rule">
+      <p class="eyebrow">REVENUE AT RISK</p>
+      <h2 class="section-heading">Leakage, quantified</h2>
+      <p class="lead-para">
+        Top-down failure rates across the five partner sources put up to ~$330k/mo at risk — a ceiling that treats every failure as a lost net-new customer. Sizing each incident bottom-up isolates where recoverable money actually sits.
+      </p>
+      <p class="body-para">
+        <strong>Recoverable intake fixes: ~$45k/mo (~$35k–$67k), doubling to ~$90k/mo at 2× volume.</strong> NestQuote status re-sends (~$32k/mo from lost “pre-approved” signals), MoveMate no-phone leads routed to digital (~$7k/mo), and same-day detection of HomeBase-class schema outages (~$6k/mo). Most of Keyrock’s ~$118k ceiling is cross-partner duplicates already being worked.<button class="cite" data-cite="18">18</button>
+      </p>
+      <p class="body-para">
+        <strong>Brightside overflow (since Sep 15): ~$84k–$168k/mo.</strong> After Compliance halted autodialing on Brightside’s implied-consent leads, concierge can hand-dial ~60/day within 5 minutes against ~90/day arriving. Roughly 670 leads/mo miss the 5-minute window at ~$420/lead — invisible in Brightside’s pre-incident 2% failure rate.<button class="cite" data-cite="19">19</button>
+      </p>
+      <p class="body-para">
+        <strong>Unpriced compliance &amp; ops drag.</strong> Two TCPA breaches in 90 days carry per-call/text statutory exposure that scales with volume. Ops has ~2 hrs/wk (~8.7 hrs/mo) for intake; a single silent backlog like MoveMate’s 112 leads consumes the entire month.<button class="cite" data-cite="20">20</button>
+      </p>
+      <p class="body-para">
+        <strong>Harbrook upside: ~$246k/mo base (~$87k low – ~$399k high).</strong> At ~250 referrals/mo, ≥22% conversion, and ~33% purchase-and-sale mix minus the $150 referral fee, Harbrook’s value rivals all current intake leakage combined — and depends directly on the shared layer working on day one.<button class="cite" data-cite="21">21</button>
+      </p>
+    </section>
+
+    <!-- Implementation Plan & Timeline -->
+    <section id="implementation-plan" class="editorial-section">
+      <p class="eyebrow">IMPLEMENTATION PLAN &amp; TIMELINE</p>
+      <h2 class="section-heading">What gets built, in what order</h2>
+      <p class="lead-para">
+        Ten ranked deliverables across three phases — ordered by systemic compliance risk first, then Harbrook dependencies, then revenue recovered per engineer-day. Phase 1 fits inside the 15–18 available engineer-days before Harbrook launches Thursday, October 29; Phases 2 and 3 run through January 2027 with one engineer and no new hires.
+      </p>
+
+      <div class="pace-toggle" role="group" aria-label="Build pace">
+        <button class="pace-btn active" data-pace="ai">AI-Native Pace</button>
+        <button class="pace-btn" data-pace="typical">Typical Pace</button>
+      </div>
+
+      <table class="data-table deliverables-table" id="deliverablesTable">
+        <tbody>
+          <tr class="deliverable-row">
+            <td>F1 + F8a</td>
+            <td>Phone + email opt-out check &amp; stop overwriting phone history</td>
+            <td><span class="status-tag tag-progress">PHASE 1</span></td>
+            <td class="pace-date" data-ai="Oct 2–5" data-typical="Oct 2–7">Oct 2–5</td>
+            <td class="pace-days" data-ai="1.5d" data-typical="4d">1.5d</td>
+          </tr>
+          <tr class="deliverable-row">
+            <td>F2</td>
+            <td>Per-channel eligibility (call / autodial / text); our opt-out always wins</td>
+            <td><span class="status-tag tag-progress">PHASE 1</span></td>
+            <td class="pace-date" data-ai="Oct 5–7" data-typical="Oct 8–14">Oct 5–7</td>
+            <td class="pace-days" data-ai="1.5d" data-typical="5d">1.5d</td>
+          </tr>
+          <tr class="deliverable-row">
+            <td>F7a</td>
+            <td>Append-only raw payload &amp; decision audit log (next to current model)</td>
+            <td><span class="status-tag tag-progress">PHASE 1</span></td>
+            <td class="pace-date" data-ai="Oct 8–9" data-typical="Oct 15–20">Oct 8–9</td>
+            <td class="pace-days" data-ai="1.5d" data-typical="4d">1.5d</td>
+          </tr>
+          <tr class="deliverable-row">
+            <td>F4</td>
+            <td>Updates aren’t new leads (NestQuote re-sends + Harbrook follow-up events)</td>
+            <td><span class="status-tag tag-progress">PHASE 1</span></td>
+            <td class="pace-date" data-ai="Oct 12–13" data-typical="Oct 21–27">Oct 12–13</td>
+            <td class="pace-days" data-ai="2d" data-typical="5d">2d</td>
+          </tr>
+          <tr class="deliverable-row">
+            <td>F10</td>
+            <td>Harbrook custom integration (2 endpoints, &lt;10s 2xx, idempotent, multi-person, 1 fee)</td>
+            <td><span class="status-tag tag-progress">PHASE 1</span></td>
+            <td class="pace-date" data-ai="Oct 14–22" data-typical="Oct 28–Nov 16">Oct 14–22</td>
+            <td class="pace-days" data-ai="5d" data-typical="14d">5d</td>
+          </tr>
+          <tr class="deliverable-row">
+            <td>F6</td>
+            <td>Duplicate linking + partner credit rule (route, don’t drop; re-open lost deals)</td>
+            <td><span class="status-tag tag-progress">PHASE 1</span></td>
+            <td class="pace-date" data-ai="Oct 23–28" data-typical="Nov 17–24">Oct 23–28</td>
+            <td class="pace-days" data-ai="2.5d" data-typical="6d">2.5d</td>
+          </tr>
+          <tr class="deliverable-row">
+            <td>F3</td>
+            <td>Same-day drift monitor + automated Incident → AI Research → Fix PR pipeline</td>
+            <td><span class="status-tag tag-todo">PHASE 2</span></td>
+            <td class="pace-date" data-ai="Nov 2–5" data-typical="Nov 25–Dec 2">Nov 2–5</td>
+            <td class="pace-days" data-ai="2d" data-typical="5d">2d</td>
+          </tr>
+          <tr class="deliverable-row">
+            <td>F5</td>
+            <td>No-phone leads routed to digital concierge + Brightside overflow AI/digital pilot</td>
+            <td><span class="status-tag tag-todo">PHASE 2</span></td>
+            <td class="pace-date" data-ai="Nov 6–11" data-typical="Dec 3–10">Nov 6–11</td>
+            <td class="pace-days" data-ai="2.5d" data-typical="6d">2.5d</td>
+          </tr>
+          <tr class="deliverable-row">
+            <td>F7b + F8b</td>
+            <td>Full lead record before customer/deal + phone identity matching with rules</td>
+            <td><span class="status-tag tag-todo">PHASE 2</span></td>
+            <td class="pace-date" data-ai="Nov 12–24" data-typical="Dec 11–24">Nov 12–24</td>
+            <td class="pace-days" data-ai="4.5d" data-typical="9d">4.5d</td>
+          </tr>
+          <tr class="deliverable-row">
+            <td>F9</td>
+            <td>Standard endpoint v2 + Clever LP schema + cosmetic configs &amp; partner validator kit</td>
+            <td><span class="status-tag tag-todo">PHASE 3</span></td>
+            <td class="pace-date" data-ai="Dec–Jan" data-typical="Jan–Feb">Dec–Jan</td>
+            <td class="pace-days" data-ai="5d" data-typical="15d">5d</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="body-para">
+        At double volume, “flag it for a human” (~840 decisions/mo vs ~8.7 ops hours) collapses. Four cross-team policy decisions let the system decide by default and send only exceptions to people; each comes with a suggested default.
+      </p>
+
+      <table class="data-table">
+        <tbody>
+          <tr>
+            <td><span class="status-tag tag-decision">DECISION</span></td>
+            <td>Partner credit on cross-partner duplicates (first active sender keeps credit; going forward)</td>
+            <td>Rachel (Partnerships)</td>
+            <td>Oct 16</td>
+          </tr>
+          <tr>
+            <td><span class="status-tag tag-decision">DECISION</span></td>
+            <td>Number-level opt-out scope when a different name arrives on an opted-out phone</td>
+            <td>Marcy (Compliance)</td>
+            <td>Oct 16</td>
+          </tr>
+          <tr>
+            <td><span class="status-tag tag-decision">DECISION</span></td>
+            <td>Written policy confirmation: Clever opt-outs always override partner consent flags</td>
+            <td>Marcy (Compliance)</td>
+            <td>Oct 16</td>
+          </tr>
+          <tr>
+            <td><span class="status-tag tag-decision">DECISION</span></td>
+            <td>Brightside overflow (~90/day vs 60 manual): confirm which express-consent partners cover AI voice/text</td>
+            <td>Marcy &amp; Kris</td>
+            <td>November</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Timeline Chart -->
+      <div class="timeline-frame" id="timelineChart">
+        <svg class="timeline-svg" viewBox="0 0 986 269" preserveAspectRatio="xMidYMid meet">
+          <!-- Vertical gridlines 0 to 75 eng-days (8px per day: x=20..620) -->
+          <g stroke="#f0f0f0" stroke-width="1">
+            <line x1="20" y1="10" x2="20" y2="232" />
+            <line x1="100" y1="10" x2="100" y2="232" />
+            <line x1="180" y1="10" x2="180" y2="232" />
+            <line x1="260" y1="10" x2="260" y2="232" />
+            <line x1="340" y1="10" x2="340" y2="232" />
+            <line x1="420" y1="10" x2="420" y2="232" />
+            <line x1="500" y1="10" x2="500" y2="232" />
+            <line x1="580" y1="10" x2="580" y2="232" />
+            <line x1="620" y1="10" x2="620" y2="232" />
+          </g>
+
+          <!-- Axis labels (eng-days) -->
+          <g font-family="Roboto Mono, monospace" font-size="8" fill="#777777" text-anchor="middle">
+            <text x="20" y="248">0d</text>
+            <text x="100" y="248">10d</text>
+            <text x="180" y="248">20d</text>
+            <text x="260" y="248">30d</text>
+            <text x="340" y="248">40d</text>
+            <text x="420" y="248">50d</text>
+            <text x="500" y="248">60d</text>
+            <text x="580" y="248">70d</text>
+          </g>
+
+          <!-- Row 1: Phase 1a Shared Foundation (9d AI-native vs 24d typical) -->
+          <g transform="translate(0, 22)">
+            <rect x="20" y="0" width="72" height="28" rx="8" fill="#9333ea" />
+            <text x="56" y="18" font-family="Roboto, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle">9d</text>
+            <rect x="98" y="0" width="192" height="28" rx="8" fill="#9333ea" opacity="0.28" />
+            <text x="194" y="18" font-family="Roboto, sans-serif" font-size="11" fill="#161e26" text-anchor="middle">24d typical</text>
+            <text x="646" y="18" font-family="Roboto, sans-serif" font-size="11" fill="#111111">Phase 1a · Shared foundation</text>
+          </g>
+
+          <!-- Row 2: Phase 1b Harbrook Custom Integration (5d AI-native vs 14d typical) -->
+          <g transform="translate(0, 74)">
+            <rect x="92" y="0" width="40" height="28" rx="8" fill="#2563eb" />
+            <text x="112" y="18" font-family="Roboto, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle">5d</text>
+            <rect x="290" y="0" width="112" height="28" rx="8" fill="#2563eb" opacity="0.28" />
+            <text x="346" y="18" font-family="Roboto, sans-serif" font-size="11" fill="#161e26" text-anchor="middle">14d typical</text>
+            <text x="646" y="18" font-family="Roboto, sans-serif" font-size="11" fill="#111111">Phase 1b · Harbrook (Oct 29)</text>
+          </g>
+
+          <!-- Row 3: Phase 2 Drift Monitor + AI PR + Leaks (9d AI-native vs 20d typical) -->
+          <g transform="translate(0, 126)">
+            <rect x="132" y="0" width="72" height="28" rx="8" fill="#059666" />
+            <text x="168" y="18" font-family="Roboto, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle">9d</text>
+            <rect x="402" y="0" width="160" height="28" rx="8" fill="#059666" opacity="0.28" />
+            <text x="482" y="18" font-family="Roboto, sans-serif" font-size="11" fill="#161e26" text-anchor="middle">20d typical</text>
+            <text x="646" y="18" font-family="Roboto, sans-serif" font-size="11" fill="#111111">Phase 2 · Monitor, AI-PR &amp; leaks</text>
+          </g>
+
+          <!-- Row 4: Phase 3 Configs, Standard v2 & Coordination Kit (5d AI-native vs 15d typical) -->
+          <g transform="translate(0, 178)">
+            <rect x="204" y="0" width="40" height="28" rx="8" fill="#9ca3af" />
+            <text x="224" y="18" font-family="Roboto, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle">5d</text>
+            <rect x="498" y="0" width="120" height="28" rx="8" fill="#9ca3af" opacity="0.32" />
+            <text x="558" y="18" font-family="Roboto, sans-serif" font-size="11" fill="#161e26" text-anchor="middle">15d typical</text>
+            <text x="646" y="18" font-family="Roboto, sans-serif" font-size="11" fill="#111111">Phase 3 · Configs, Std v2 &amp; kit</text>
+          </g>
+          <text x="646" y="248" font-family="Roboto Mono, monospace" font-size="8" fill="#777777">Solid = AI-native (~28d) · Tinted = typical (~73d)</text>
+        </svg>
+      </div>
+
+      <!-- 3 Scenarios -->
+      <div class="scenarios-grid">
+        <div>
+          <h3 class="scenario-title">Primary — AI-native pace</h3>
+          <p class="scenario-body">Phase 1 (shared foundation + Harbrook, ~14–18 eng-days) ships Thursday, October 29. Phase 2 closes remaining leaks, Brightside overflow, and the AI Incident→PR loop in November; Phase 3 finishes December–January.</p>
+        </div>
+        <div>
+          <h3 class="scenario-title">Fallback — Friday, October 16 checkpoint</h3>
+          <p class="scenario-body">If behind at the Oct 16 gate, ship Harbrook on Oct 29 with only compliance-critical shared pieces (F1+F8a, opt-out-beats-consent, Harbrook idempotency/events) and defer full duplicate linking to November. Harbrook’s date doesn’t slip, and zero opted-out people get contacted.</p>
+        </div>
+        <div>
+          <h3 class="scenario-title">Contingency — Typical pace</h3>
+          <p class="scenario-body">At non-AI-native velocity the Harbrook bundle runs ~32+ eng-days and misses Oct 29. Trigger the fallback scope from day one and add a 2–3 week contractor (decided Oct 16) or negotiate a short Harbrook slip.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resources & Success Metrics -->
+    <section id="resources-metrics" class="editorial-section">
+      <p class="eyebrow">RESOURCES &amp; SUCCESS METRICS</p>
+      <h2 class="section-heading">One engineer, a few hours from four teams</h2>
+      <p class="lead-para">
+        No new headcount — the premise is handling 2× volume with the same team. Every cross-functional ask is sized in hours so it is easy to grant or push back on.
+      </p>
+
+      <table class="resource-table">
+        <tbody>
+          <tr>
+            <td>Integrations / Product engineer</td>
+            <td>1 FTE focused Oct 2–29 (incident duty covered), then ~50% through Jan; AI-native tooling &amp; test generation</td>
+          </tr>
+          <tr>
+            <td>Partnerships (Rachel)</td>
+            <td>~2–3 hrs by Oct 16 — credit rule, “worth it” valuation bar, Harbrook sandbox &amp; technical contact</td>
+          </tr>
+          <tr>
+            <td>Compliance (Marcy)</td>
+            <td>~2 hrs by Oct 16 (opt-out rules), plus November review of which partner consents cover AI voice/text</td>
+          </tr>
+          <tr>
+            <td>Operations (Tasha)</td>
+            <td>~2 hrs setup for daily digest &amp; exception queue, then stays within today’s ~2 hrs/wk budget</td>
+          </tr>
+          <tr>
+            <td>Concierge (Kris)</td>
+            <td>~1 hr to align on linked-lead display and value-ranked manual-dial queue</td>
+          </tr>
+          <tr>
+            <td>Marketing</td>
+            <td>Phase 3 adoption of required-field landing page template (consent, email, zip) — ~1 hr/page</td>
+          </tr>
+          <tr>
+            <td>Contingency</td>
+            <td>2–3 week contractor only if engineering velocity proves typical (decided at Oct 16 gate)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="body-para">
+        <strong>North star: Revenue from partner leads.</strong> Raw lead count isn’t the goal — leads double regardless. Two team-level metrics track whether the architecture is actually scaling:
+      </p>
+      <ul class="editorial-list">
+        <li>Time to get a new partner live — cosmetic-only partner in days; partner with semantic differences (multi-person, events, per-channel consent) in ≤2–3 weeks.<button class="cite" data-cite="22">22</button></li>
+        <li>Time until a partner’s format change is detected and a fix PR opens — today 3 days (HomeBase) to ~3 weeks (MoveMate), found by accident; target same day (first affected payload).<button class="cite" data-cite="23">23</button></li>
+      </ul>
+    </section>
+
+    <!-- Considered & Rejected -->
+    <section id="considered-rejected" class="editorial-section">
+      <p class="eyebrow">CONSIDERED &amp; REJECTED</p>
+      <h2 class="section-heading">Eight alternatives, and why they lost</h2>
+      <p class="lead-para">
+        Each alternative below was a real option during analysis. Listing them makes the chosen architecture an explicit trade-off rather than a default.
+      </p>
+      <ul class="editorial-list">
+        <li><strong>Require every partner to use our standard endpoint (Dev’s proposal).</strong><button class="cite" data-cite="24">24</button> Rejected for Tier 1: Harbrook sends one format to 30+ partners and won’t change; our timeline would sit in partner queues; and Brightside is already on the standard endpoint yet had the worst compliance breach. Kept for Clever pages and small partners.</li>
+        <li><strong>Build Harbrook standalone first, fix downstream later.</strong><button class="cite" data-cite="25">25</button> Rejected: Harbrook inherits every failure on day one — Keisha Grant texted after opting out, follow-up events dropped as duplicates, loan officer dialed, Dana Whitfield double-called.</li>
+        <li><strong>Fix everything downstream before touching Harbrook.</strong><button class="cite" data-cite="26">26</button> Rejected: F1–F8 + Harbrook (~20.5d fast / 55d typical) misses the 4-week window. Resolved by shipping only the shared holes Harbrook pours into first.</li>
+        <li><strong>Hire additional engineers.</strong><button class="cite" data-cite="27">27</button> Rejected: leadership’s premise is that the team won’t grow. Kept strictly as a 2–3 week contractor contingency if pace is typical.</li>
+        <li><strong>Match on phone and auto-merge customer records.</strong><button class="cite" data-cite="28">28</button> Rejected: 1 in 5 phone-only matches is a household member (C4); merges are hard to undo. Link records with explicit rules instead.</li>
+        <li><strong>Flag every uncertain case for human ops review.</strong><button class="cite" data-cite="29">29</button> Rejected: ~840 decisions/mo (~450 phone-only + ~390 cross-partner) swamps Ops’s ~8.7 hrs/mo. Owner-decided defaults handle the rule; humans handle exceptions only.</li>
+        <li><strong>Build translation-as-config first.</strong><button class="cite" data-cite="30">30</button> Rejected: cosmetic mapping is the cheap part; semantic and downstream failures cost the money. Building config before modeling semantic cases is premature — moved to Phase 3.</li>
+        <li><strong>Use AI voice directly on Brightside overflow leads.</strong><button class="cite" data-cite="31">31</button> Rejected: FCC 2024 rules treat AI voice as artificial voice requiring express consent; Brightside is implied consent only. Instead, run AI voice/text on lower-value express-consent leads (NestQuote, MoveMate) to free human dialers for ~$420 Brightside leads.</li>
+      </ul>
+    </section>
+
+    <!-- Deliberately Not Doing -->
+    <section id="deliberately-not-doing" class="editorial-section">
+      <p class="eyebrow">DELIBERATELY NOT DOING</p>
+      <h2 class="section-heading">Eleven things this plan leaves out</h2>
+      <p class="lead-para">
+        Scope discipline is half the architecture. Every item below was a plausible addition and is explicitly excluded.
+      </p>
+      <ul class="editorial-list">
+        <li>Asking Harbrook or any major partner to change their payload — that dependency is what the strategy eliminates.<button class="cite" data-cite="32">32</button></li>
+        <li>Migrating the three existing custom partners onto the standard endpoint — we move them onto our shared translation layer with zero partner ask.<button class="cite" data-cite="33">33</button></li>
+        <li>Inventing the credit rule, number-level opt-out rule, or Brightside AI consent policy unilaterally — we bring suggested defaults to Partnerships and Compliance.<button class="cite" data-cite="34">34</button></li>
+        <li>Changing partner payouts retroactively — the new credit rule applies going forward only.<button class="cite" data-cite="35">35</button></li>
+        <li>Renegotiating the 180-day duplicate window or Harbrook’s $150 referral fee — commercial terms are out of scope; we change what happens to duplicates (routed, not dropped).<button class="cite" data-cite="36">36</button></li>
+        <li>Replacing the customer + deal model before Harbrook go-live — too risky in 4 weeks; append-only log (F7a) first, full lead record (F7b) in November.<button class="cite" data-cite="37">37</button></li>
+        <li>Cryptographically verifying partner consent certificates in Phase 1 — we store the certificate URL now and defer verification to Phase 2+.<button class="cite" data-cite="38">38</button></li>
+        <li>Keeping raw payloads forever — retain decision trails permanently, bound raw payload retention (e.g., 90–180 days) with Compliance.<button class="cite" data-cite="39">39</button></li>
+        <li>Real-time paging or 24/7 on-call — with one engineer and 2 hrs/wk of ops, a daily digest naming an owner and action beats pages nobody answers.<button class="cite" data-cite="40">40</button></li>
+        <li>Running geocoder and price-format hygiene as a standalone project — handled by validation during translation.<button class="cite" data-cite="41">41</button></li>
+        <li>Evaluating a third-party lead-distribution / iPaaS platform — out of scope for now; revisit only if partner count outgrows one engineer’s translation layer.<button class="cite" data-cite="42">42</button></li>
+      </ul>
+    </section>
+
+    <!-- Key Risks -->
+    <section id="key-risks" class="editorial-section">
+      <p class="eyebrow">KEY RISKS</p>
+      <h2 class="section-heading">What could go wrong, and the fallback for each</h2>
+      <p class="lead-para">
+        Five risks are material enough to name up front. Each has a concrete trigger and a fallback that changes sequence, not destination.
+      </p>
+      <ul class="editorial-list">
+        <li>Data-model work (F7/F8) takes longer than estimated — staged via append-only log (F7a) first; Friday Oct 16 checkpoint switches to the compliance-only fallback so Oct 29 holds.<button class="cite" data-cite="43">43</button></li>
+        <li>Credit or opt-out policy lands after Oct 16 — launch with the suggested defaults marked as interim rules (going forward only) so duplicates don’t pile up for ops.<button class="cite" data-cite="44">44</button></li>
+        <li>Overwritten phone history weakens F1 — F8a ships alongside F1 on day one, plus a backfill from the raw payloads we still hold.<button class="cite" data-cite="45">45</button></li>
+        <li>Automated incident PRs or alerts create noise or risk — daily digest covers three signals with named owners, and every AI-drafted PR requires human engineering review (zero auto-merge on compliance or consent).<button class="cite" data-cite="46">46</button></li>
+        <li>Harbrook sandbox access arrives late or incident load spikes — request sandbox on day 1, validate against the spec’s test batch immediately (the prototype already does), and hold contractor contingency at Oct 16.<button class="cite" data-cite="47">47</button></li>
+      </ul>
+    </section>
+
+    <!-- Working Piece -->
+    <section id="working-piece" class="editorial-section">
+      <p class="eyebrow">WORKING PIECE</p>
+      <h2 class="section-heading">The shared pipeline, running today</h2>
+      <p class="lead-para">
+        The architecture above isn’t a slide deck. A standard-library Python prototype (<code>prototype/</code>, 20/20 automated tests passing) runs all 41 real packet payloads — five partners, Clever web pages, and the Harbrook test batch — plus 3 labeled synthetic retry/event payloads through the exact shared rules.
+      </p>
+      <p class="body-para">
+        Forty-four payloads produce 45 auditable decisions with plain-English reasons: 19 autodial, 7 manual-dial, 5 digital concierge + email, 9 linked/merged/updated/idempotent, 1 suppressed (Owen Pruitt), and 1 ops exception (<code>cash-offer-v3</code>). The monitor raises 9 alerts catching every documented incident pattern — including HomeBase’s field rename on the very first payload.
+      </p>
+      <p class="body-para">
+        Inspect every decision side-by-side against today’s broken rules in the <a href="pipeline.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Live Pipeline Explorer</a>, or explore the 6 economics charts and full 43-entry decision log in <a href="thinking.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Thinking &amp; Artifacts</a>.
+      </p>
+    </section>
+
+    <!-- 3-Minute Loom -->
+    <section id="loom-walkthrough" class="editorial-section">
+      <p class="eyebrow">3-MINUTE LOOM</p>
+      <h2 class="section-heading">The decision I’m least sure of</h2>
+      <p class="lead-para">
+        The walkthrough video focuses on the single biggest bet in this proposal — investing in the shared layer to free up our one engineer, which rests on assumption CA3 (maintenance and downstream triage cost more engineering time than new builds, and the gap widens at 2×).
+      </p>
+      <ol class="editorial-ol">
+        <li><strong>The decision (0:00–0:30):</strong> don’t push major partners to a standard endpoint; fix the shared layer first and build Harbrook on top of it.</li>
+        <li><strong>Why I made it (0:30–1:30):</strong> all five incidents were downstream, caught late by accident; incident cost scales with partners × volume while build cost scales with partners only; Brightside proved the standard endpoint doesn’t prevent compliance failures.</li>
+        <li><strong>Why I’m unsure (1:30–2:15):</strong> the packet contains zero engineering-hour logs — five escalated incidents could be the tip of the iceberg or just two-hour patches.</li>
+        <li><strong>What would change my mind (2:15–3:00):</strong> Dev’s real numbers for build hours vs. maintenance hours. If builds take months and incidents take hours, shift investment faster toward build acceleration while still shipping Harbrook’s compliance dependencies.</li>
+      </ol>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="siteFooter">
+    <div class="column">
+      <div class="footer-title-wrap">
+        <h2 class="footer-title">Systems Proposal</h2>
+      </div>
+      <div class="footer-index">
+        <div class="footer-col">
+          <h4>Sections</h4>
+          <div class="footer-links">
+            <a href="#core-thesis">Core Thesis</a>
+            <a href="#guiding-principles">Guiding Principles</a>
+            <a href="#diagnosis-leaks">Diagnosis &amp; Leaks</a>
+            <a href="#revenue-at-risk">Revenue at Risk</a>
+            <a href="#implementation-plan">Implementation Plan</a>
+            <a href="#resources-metrics">Resources &amp; Metrics</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Analysis</h4>
+          <div class="footer-links">
+            <a href="#considered-rejected">Considered &amp; Rejected</a>
+            <a href="#deliberately-not-doing">Deliberately Not Doing</a>
+            <a href="#key-risks">Key Risks</a>
+            <a href="#working-piece">Working Piece</a>
+            <a href="#loom-walkthrough">3-Minute Loom</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Related</h4>
+          <div class="footer-links">
+            <a href="index.html">Overview</a>
+            <a href="pipeline.html">Working Pipeline</a>
+            <a href="thinking.html">Thinking &amp; Log</a>
+            <a href="experiences.html">Experiences (Track 2)</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Evidence</h4>
+          <div class="footer-links">
+            <button id="openFirstCite">Citations 01–47 <sup>↗</sup></button>
+          </div>
+        </div>
+      </div>
+      <p class="colophon">© 2026 Keenan Meyer — Senior Product Manager case study · Built on the Oct 1, 2026 packet (Jul–Sep incident log + 44 payloads)</p>
+    </div>
+  </footer>
+
+  <!-- Whisper-quiet Citation Hover Preview -->
+  <div class="cite-popover" id="citePopover" role="tooltip" aria-hidden="true">
+    <div class="cite-popover-eyebrow" id="popoverNum">CITATION 01</div>
+    <p class="cite-popover-title" id="popoverTitle"></p>
+    <p class="cite-popover-body" id="popoverBody"></p>
+    <span class="cite-popover-hint">Click to open full evidence →</span>
+  </div>
+
+  <!-- Evidence Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="evidence-drawer" id="evidenceDrawer" aria-hidden="true" aria-label="Evidence Drawer">
+    <div class="drawer-top">
+      <span class="drawer-eyebrow" id="drawerCiteNum">CITATION 01</span>
+      <button class="drawer-close" id="drawerClose">Close ✕</button>
+    </div>
+    <h3 class="drawer-title" id="drawerTitle">Production Traffic Baseline</h3>
+    <p class="drawer-body" id="drawerBody">
+      Evidence details load here.
+    </p>
+    <div class="drawer-meta" id="drawerMeta">
+      Source: Case Study Evidence Base
+    </div>
+    <a class="drawer-link" id="drawerLink" href="pipeline.html" style="display:none;">Inspect in Pipeline Explorer →</a>
+    <div class="drawer-nav">
+      <button id="drawerPrev">← Previous</button>
+      <button id="drawerNext">Next →</button>
     </div>
   </aside>
 
-  <!-- WIDE EXECUTIVE CANVAS -->
-  <main class="exec-main">
+  <script>
+    (function () {
+      // Preserve ?name= personalization param across internal links
+      const urlParams = new URLSearchParams(window.location.search);
+      const guestName = urlParams.get("name");
+      if (guestName) {
+        document.querySelectorAll('a[href$=".html"], a[href*=".html#"]').forEach((a) => {
+          const href = a.getAttribute("href");
+          if (!href || href.startsWith("http")) return;
+          const [base, hash] = href.split("#");
+          const sep = base.includes("?") ? "&" : "?";
+          a.setAttribute("href", `${base}${sep}name=${encodeURIComponent(guestName)}${hash ? "#" + hash : ""}`);
+        });
+      }
 
-    <div class="cite-legend">
-      <strong>Inline citations:</strong>
-      <span class="cite c-fact" style="cursor:default">Packet Fact</span>
-      <span class="cite c-math" style="cursor:default">Derived Math / Proof</span>
-      <span class="cite c-assump" style="cursor:default">Assumption (Modeled)</span>
-      <span class="cite c-assump c-high" style="cursor:default">Assumption (Untested)</span>
-      <span style="margin-left:auto">Hover any pill to preview · Click to open Evidence Drawer</span>
-    </div>
+      // 1. Evidence Drawer Data (01-47 — grounded in proposal.md, findings.md, scrutiny.md, decision-log.md)
+      const citations = {
+        "01": { title: "2× Volume, Same Team Constraint", body: "Leadership brief (Oct 1, 2026): leads will roughly double next year (~7 sources growing to ~11, plus monthly Marketing landing pages) while engineering and ops headcount stay fixed.", meta: "Source: Leadership Brief · Oct 1, 2026 · Decision #001", link: "thinking.html#decision-log", linkLabel: "View Decision Log →" },
+        "02": { title: "Shared Layer Reframing (#014)", body: "Every documented incident in the last 90 days (B1–B5) originated in shared downstream handling — identity, consent, duplicates, and silent breaks — rather than partner-specific intake routes.", meta: "Source: findings.md (B1–B5) · Decision #014", link: "pipeline.html", linkLabel: "Inspect 45 Pipeline Decisions →" },
+        "03": { title: "Same-Day Drift + Automated Incident→PR Loop", body: "Every 90-day incident was caught by accident days to weeks late. Pairing same-day shape/rate monitoring with AI research + fix PR drafts (mandatory human review) protects the lone engineer’s calendar.", meta: "Source: proposal.md §4.1 · Working Prototype", link: "pipeline.html#monitor", linkLabel: "View 9 Live Monitor Alerts →" },
+        "04": { title: "Partner Valuation & Priority Framework (#038)", body: "Standardize everything we control (Clever pages + small partners). Translate only partners who won’t conform and clear a revenue-per-engineer-day bar set with Partnerships.", meta: "Source: proposal.md §3.2 · Decision #038", link: "thinking.html#harbrook-sim", linkLabel: "Open Harbrook Simulator →" },
+        "05": { title: "Why 2× Volume Triples the Incident Surface", body: "Incident cost scales with partners × volume while build cost scales with partners only. Going from 7 to ~11 sources at 2× volume roughly triples incident exposure against ~8.7 ops hrs/mo.", meta: "Source: scenarios.md · proposal.md §2.4", link: "thinking.html#charts", linkLabel: "Explore Economics Charts →" },
+        "06": { title: "Revenue at Risk & Harbrook Upside", body: "Bottom-up recoverable intake fixes: ~$45k/mo (~$35k–$67k). Brightside manual-dial overflow: ~$84k–$168k/mo. Top-down 5-partner ceiling: up to ~$330k/mo. Harbrook base upside: ~$246k/mo.", meta: "Source: proposal.md §2.3 · incident-math.md (#044)", link: "thinking.html#charts", linkLabel: "View Leakage Breakdown →" },
+        "07": { title: "10 Ranked Deliverables & Oct 29 Window", body: "19 business days from Fri Oct 2 to Thu Oct 29 minus ~2–5d ongoing incident load leaves ~15–18 eng-days. Phase 1 (shared fixes Harbrook depends on + F10) fits at AI-native pace (~14–18d) with an explicit Oct 16 fallback.", meta: "Source: fix-list.md · proposal.md §6 (#028, #031)", link: "thinking.html#decision-log", linkLabel: "Read Sizing Assumptions →" },
+        "08": { title: "Why Human Review Queues Collapse at 2×", body: "Phone-only matches (~450/mo) plus cross-partner duplicates (~390/mo) create ~840 human decisions/mo (~1,680 at 2×) against ~8.7 hrs/mo of Ops capacity. Owner-decided defaults are mandatory.", meta: "Source: proposal.md §5 · Decision #035, #042", link: "thinking.html#scrutiny", linkLabel: "Inspect Scrutiny Matrix →" },
+        "09": { title: "Shared Layer vs. Partner Code (B1–B5, D1–D5)", body: "Harbrook’s spec exercises every existing shared-layer gap at once: multi-person referrals (D1), per-channel consent (D2), purchase+sale 1-fee deals (D3), follow-up events (D4), and 5× retries (D5).", meta: "Source: findings.md (B1–B5, D1–D5)", link: "pipeline.html", linkLabel: "See Harbrook Test Batch Results →" },
+        "10": { title: "Harbrook Flat $150/Referral Economics (D8)", body: "Harbrook sends one webhook format to 30+ referral partners for a flat $150 per referral fee and will not build to Clever’s schema. Asking them to conform puts Clever’s launch in their backlog.", meta: "Source: Harbrook Spec (D8) · proposal.md §3.3", link: "thinking.html#harbrook-sim", linkLabel: "Run Harbrook Scenarios →" },
+        "11": { title: "Harbrook Volume & Conversion Assumptions (CA2)", body: "Base model: ~250 referrals/mo at launch (spec), ≥22% conversion (Keyrock pre-approved mortgage benchmark). Sensitivity tested from 12% low ($87k/mo) to 30% high ($399k/mo).", meta: "Source: scenarios.md · Assumption CA2 (#021)", link: "thinking.html#harbrook-sim", linkLabel: "Adjust Conversion Assumptions →" },
+        "12": { title: "Harbrook Net Revenue per Converted Referral", body: "Appendix B math: gross/side ($3,882) × (1 + 33% purchase-and-sale mix) − $150 referral fee → $986/referral, or ~$4,480 per converted referral (~$246k/mo at 250 referrals).", meta: "Source: proposal.md Appendix B · analysis/analyze.py", link: "thinking.html#charts", linkLabel: "Inspect Source Economics →" },
+        "13": { title: "Harbrook Integration Effort (F10)", body: "Estimated 5 eng-days (AI-native) to 14 eng-days (typical) for Harbrook’s two endpoints, <10s 2xx async intake, idempotency on referral_id/event_id, multi-person parsing, and 2-deal/1-fee logic.", meta: "Source: fix-list.md (F10) · Assumption CA4 (Dev to validate)", link: "thinking.html#scrutiny", linkLabel: "Review Estimate Scrutiny →" },
+        "14": { title: "Not Called When Expected (5 Documented Cases)", body: "B1 NestQuote Jul 22 (~340 status re-sends dropped as dups); B3 MoveMate Sep 2 (112 no-phone leads untouched ~3 wks); B4 HomeBase Sep 8 (~130 leads lost over 3.3d rename); C8 Monica Reyes (171d lost deal dropped); C13 cash-offer-v3 (no consent/email).", meta: "Source: findings.md (B1, B3, B4, C8, C13)", link: "pipeline.html", linkLabel: "Inspect All 5 Cases in Pipeline →" },
+        "15": { title: "Called More Than Expected (Compliance & Dupes)", body: "B2 Aug 12 / Owen Pruitt (keyrock_05, email-only opt-out miss); B5 Sep 15 Brightside (implied consent autodialed); C7 Keisha Grant (Harbrook text:true vs Clever opt-out); C2 Ruth Abernathy (196d active deal double-called/paid) & C11 Derek Mills (11-min dup).", meta: "Source: findings.md (B2, B5, C2, C7, C11)", link: "pipeline.html", linkLabel: "Compare Old vs. New Outcomes →" },
+        "16": { title: "Schema Drift & Silent Failure Evidence", body: "HomeBase renamed phone → phone_number on Sep 8 with zero alert; cash-offer-v3 and agent-match shipped to /intake/web with no consent field; only 2 of 7 sources retain raw payloads (30 days).", meta: "Source: findings.md (B4, C13, P2, P4)", link: "pipeline.html#monitor", linkLabel: "See First-Payload Drift Alert →" },
+        "17": { title: "Duplicate Credit & Household Identity Evidence", body: "~390 cross-partner duplicates/mo (1 in 20 Keyrock leads) with ad-hoc credit decisions causing payout disputes. Phone-only matching catches +~3% existing customers, but 1 in 5 is a household member (C4).", meta: "Source: findings.md (C3, C4, A1–A4) · proposal.md §2.3", link: "thinking.html#charts", linkLabel: "View Matching Analysis →" },
+        "18": { title: "Bottom-Up Recoverable Intake Fixes (~$45k/mo)", body: "NestQuote re-sends: ~740/mo × $162 × 30% recoverable × 90% ≈ $32k/mo ($22k–$54k). MoveMate no-phone: ~190/mo × $105 × 40% × 90% ≈ $7k/mo. HomeBase-class drift: ~$19k/incident × ~1/qtr ≈ $6k/mo. Total ~$45k/mo (~$35k–$67k).", meta: "Source: proposal.md §2.3 · Assumption CA1 (#044)", link: "thinking.html#charts", linkLabel: "See Leakage Math →" },
+        "19": { title: "Brightside Manual-Dial Overflow (~$84k–$168k/mo)", body: "Since Sep 15, Brightside’s ~90 implied-consent leads/day exceed concierge’s ~60/day manual-dial capacity within 5 min. ~670 leads/mo miss the window at ~$420/lead (30–60% value decay = ~$84k–$168k/mo).", meta: "Source: proposal.md §2.3 & §4.4 (#046)", link: "thinking.html#decision-log", linkLabel: "Read Brightside Overflow Plan →" },
+        "20": { title: "TCPA Statutory Exposure & Ops Capacity Ceiling", body: "Two TCPA breaches in 90 days (B2, B5); statutory damages accrue per call/text and scale with volume. Ops has ~2 hrs/wk (~8.7 hrs/mo) for intake — one MoveMate-size backlog consumes the whole month.", meta: "Source: proposal.md §2.3 · findings.md (B2, B5)", link: "thinking.html#scrutiny", linkLabel: "Review Compliance & Ops Risks →" },
+        "21": { title: "Harbrook Sensitivity & Break-Even Analysis", body: "At 250 referrals/mo: Low (12% conv, 20% buy+sell) = $87k/mo; Base (22%, 33%) = $246k/mo; High (30%, 50%) = $399k/mo. Harbrook’s value depends on F1, F2, F4, and F6 working on day one.", meta: "Source: scenarios.md · proposal.md Appendix B", link: "thinking.html#harbrook-sim", linkLabel: "Open Harbrook Simulator →" },
+        "22": { title: "Team Metric: Time to Partner Live", body: "Today: custom builds take weeks (Dev to confirm exact baseline). Target: cosmetic-only partners in days via config; semantic-difference partners (multi-person, events) in ≤2–3 weeks.", meta: "Source: proposal.md §10 · questions-for-stakeholders.md", link: "thinking.html#decision-log", linkLabel: "See Stakeholder Validation Plan →" },
+        "23": { title: "Team Metric: Time to Detect Drift & Open PR", body: "Today: 3 days (HomeBase) to ~3 weeks (MoveMate), discovered by accident. Target: same day on the first affected payload — verified by the prototype catching HomeBase’s rename on payload #1.", meta: "Source: proposal.md §10–11 · prototype/", link: "pipeline.html#monitor", linkLabel: "Verify HomeBase Alert →" },
+        "24": { title: "Rejected: Require Standard Endpoint for Everyone", body: "Dev’s fair pushback pressure-tested (#038): Harbrook (30+ partners) won’t conform; 3 existing partners don’t; and Brightside proved the standard endpoint didn’t prevent the worst compliance incident because it lacked consent.", meta: "Source: proposal.md §3.3 & §8 · Decision #038", link: "thinking.html#decision-log", linkLabel: "Read Decision #038 →" },
+        "25": { title: "Rejected: Ship Harbrook Standalone First", body: "Fastest visible demo, but Harbrook immediately hits every broken rule: Keisha Grant texted over opt-out, follow-up events dropped as dups, loan officer dialed, Dana Whitfield & J. Pike double-called.", meta: "Source: proposal.md §4.3 & §8 · findings.md (D1–D5)", link: "pipeline.html", linkLabel: "See Harbrook Test Cases →" },
+        "26": { title: "Rejected: Fix Everything Downstream Before Harbrook", body: "Pure ‘plug the holes’ instinct (#023) totals ~20.5 eng-days fast / ~55d typical for F1–F8 + F10, missing Oct 29. Resolved (#029) by fixing the specific shared holes Harbrook pours into first.", meta: "Source: proposal.md §8 · Decisions #023, #029", link: "thinking.html#decision-log", linkLabel: "Read Sequencing Decisions →" },
+        "27": { title: "Rejected: Add Permanent Engineering Headcount", body: "Leadership’s explicit constraint is 2× volume with the same team. External engineering is kept strictly as a 2–3 week contractor contingency triggered Oct 16 if pace proves typical.", meta: "Source: proposal.md §6–8 · Decision #031", link: "thinking.html#scrutiny", linkLabel: "Review Pace Assumptions →" },
+        "28": { title: "Rejected: Phone Match & Auto-Merge", body: "Phone matching recovers ~3% of returning customers (~2× conversion), but 1 in 5 phone-only matches is a spouse or household member (C4). Merging corrupts records irreversibly; link with rules instead.", meta: "Source: findings.md (C3, C4) · proposal.md §8", link: "pipeline.html", linkLabel: "Inspect J. Pike Match Case →" },
+        "29": { title: "Rejected: Human Review Queue for Uncertain Cases", body: "Used in the prototype to avoid inventing policy (#034), but scrutiny (#035) proved ~840 decisions/mo (~450 phone-only + ~390 cross-partner) overwhelms ~8.7 ops hrs/mo.", meta: "Source: scrutiny.md · Decisions #034, #035, #042", link: "thinking.html#scrutiny", linkLabel: "Read Scrutiny Audit →" },
+        "30": { title: "Rejected: Translation-as-Config First", body: "Field renaming is the cheap part (0.5–2d). The costly incidents are semantic and downstream (consent, updates, multi-person, dupes). Building generic config before modeling real semantic patterns is premature.", meta: "Source: proposal.md §8 · fix-list.md (F9)", link: "thinking.html#decision-log", linkLabel: "See Phase 3 Scope →" },
+        "31": { title: "Rejected: AI Voice on Brightside Overflow Itself", body: "FCC 2024 ruling classifies AI voice as ‘artificial voice’ under TCPA, requiring prior express written consent. Brightside has implied consent only. AI runs on express-consent lower-value leads instead, freeing humans for Brightside.", meta: "Source: proposal.md §4.4 & §8 · Assumption CA8 (#046, #047)", link: "thinking.html#decision-log", linkLabel: "Read Brightside AI Plan →" },
+        "32": { title: "Not Doing: Asking Major Partners to Change", body: "Eliminating external roadmap dependencies for Tier 1 partners is the core thesis. Clever absorbs translation on its side when the partner clears the revenue-per-day bar.", meta: "Source: proposal.md §9 · Decision #038" },
+        "33": { title: "Not Doing: Migrating Existing Custom Partners to Standard", body: "NestQuote, Keyrock, and HomeBase move onto our shared internal translation layer in Phase 3 with zero engineering work requested from them.", meta: "Source: proposal.md §6 & §9" },
+        "34": { title: "Not Doing: Unilateral Policy Invention", body: "Credit rules, number-level opt-out precedence, and AI consent coverage belong to Partnerships (Rachel) and Compliance (Marcy). Product brings clear defaults and dates.", meta: "Source: proposal.md §5 & §9 · Decision #042" },
+        "35": { title: "Not Doing: Retroactive Payout Adjustments", body: "The written partner credit rule applies going forward from go-live with an auditable trail on every lead, avoiding historical accounting churn while resolving future disputes.", meta: "Source: proposal.md §5 & §9" },
+        "36": { title: "Not Doing: Renegotiating 180-Day Window or $150 Fee", body: "Commercial terms stay untouched. The engineering fix changes what happens to a duplicate (linked and routed, not silently dropped) rather than rewriting contracts.", meta: "Source: proposal.md §9 · findings.md (C2, D3)" },
+        "37": { title: "Not Doing: Full Customer/Deal Schema Rewrite Before Oct 29", body: "Too high-risk inside a 4-week deadline. Stage A (F7a append-only log) ships pre-launch; Stage B (F7b full lead record before customer/deal) lands in November.", meta: "Source: proposal.md §4.2, §9 & §13" },
+        "38": { title: "Not Doing: Consent Certificate Verification in Phase 1", body: "Storing the certificate URL on the canonical lead record enables auditability immediately; cryptographic or third-party verification is deferred to Phase 2+.", meta: "Source: proposal.md §9" },
+        "39": { title: "Not Doing: Infinite Raw Payload Retention", body: "Decision trails are retained permanently for audit and payout disputes; raw payloads carry a bounded TTL (e.g., 90–180 days) finalized with Compliance.", meta: "Source: proposal.md §9" },
+        "40": { title: "Not Doing: Real-Time Paging / 24×7 On-Call", body: "With 1 engineer and 2 hrs/wk of Ops, noisy real-time pages get ignored. A concise daily digest naming three high-signal checks, an owner, and an action actually gets worked.", meta: "Source: proposal.md §9 & §13" },
+        "41": { title: "Not Doing: Standalone Geocoder / Price Hygiene Project", body: "Malformed addresses and price strings (C15, C16) are normalized and validated inside the shared translation step rather than spun into a separate workstream.", meta: "Source: findings.md (C15, C16) · proposal.md §9" },
+        "42": { title: "Not Doing: Third-Party iPaaS / Lead-Distribution Platform", body: "Not evaluated in this exercise; adds vendor lock-in and doesn’t solve Clever’s domain-specific consent/credit rules. Worth revisiting only if partner count far outgrows one engineer.", meta: "Source: proposal.md §9" },
+        "43": { title: "Risk: F7/F8 Data-Model Scope Overrun", body: "Likelihood: Medium-high. Impact: Harbrook bundle stretches to ~20d. Mitigation: stage F7a append-only log before Oct 29, hold the Fri Oct 16 checkpoint, switch to compliance-only fallback if behind.", meta: "Source: proposal.md §6 & §13 · Decision #031" },
+        "44": { title: "Risk: Policy Decisions Slip Past Oct 16", body: "Likelihood: Medium. Impact: duplicates and phone matches pile up for Ops. Mitigation: launch with suggested defaults flagged explicitly as interim rules, applied going forward only.", meta: "Source: proposal.md §5 & §13" },
+        "45": { title: "Risk: Overwritten Phone History Weakens F1", body: "Likelihood: High (phones were already overwritten historically). Mitigation: F8a (stop overwriting phones) ships alongside F1 on day one, plus backfill from retained 30-day raw payloads.", meta: "Source: proposal.md §4.2 & §13" },
+        "46": { title: "Risk: Alert Fatigue & Unreviewed AI Fixes", body: "Likelihood: Medium. Mitigation: cap daily digest at three actionable signals with named owners; every AI-drafted incident PR requires human engineering review with zero auto-merge on compliance/consent.", meta: "Source: proposal.md §13 · Principle 3" },
+        "47": { title: "Risk: Late Harbrook Sandbox or Incident Spike", body: "Likelihood: Medium. Mitigation: request sandbox credentials Day 1, test against the spec’s real test batch immediately (as prototype/ does), and keep a 2–3 week contractor contingency at Oct 16.", meta: "Source: proposal.md §7 & §13", link: "pipeline.html", linkLabel: "View Harbrook Test Batch Run →" }
+      };
 
-    <!-- ─── 01. EXECUTIVE ANSWER ─── -->
-    <section class="exec-sect" id="answer" data-sect>
-      <p class="es-k">01 · Executive Answer</p>
-      <h2>Put “every partner conforms” to bed — organize around partner velocity.</h2>
-      <p class="es-lede">Leadership asked how we roughly double lead volume next year on the same team <button type="button" data-cite="ops-cap">1 eng · 2 hrs/wk Ops</button>. The answer isn’t forcing partners onto a standard API — Harbrook serves 30+ partners for a flat $150 fee and will never build for us <button type="button" data-cite="harbrook-spec">Harbrook spec</button>. Instead, if our engineer spends <strong>90% of their time building custom integrations for high-converting partners</strong> <button type="button" data-cite="ca-90pct">Assumption · 90% target</button>, that’s the highest-leverage use of their time.</p>
+      const drawer = document.getElementById("evidenceDrawer");
+      const backdrop = document.getElementById("drawerBackdrop");
+      const drawerCiteNum = document.getElementById("drawerCiteNum");
+      const drawerTitle = document.getElementById("drawerTitle");
+      const drawerBody = document.getElementById("drawerBody");
+      const drawerMeta = document.getElementById("drawerMeta");
+      const drawerLink = document.getElementById("drawerLink");
+      const popover = document.getElementById("citePopover");
+      const popoverNum = document.getElementById("popoverNum");
+      const popoverTitle = document.getElementById("popoverTitle");
+      const popoverBody = document.getElementById("popoverBody");
+      let currentCite = "01";
+      let activeBtn = null;
+      let hidePopoverTimer = null;
 
-      <div class="stat-strip">
-        <div><span class="ss-val"><em>90%</em></span><span class="ss-lbl">Target eng time on high-value custom builds</span></div>
-        <div><span class="ss-val">$100–330k</span><span class="ss-lbl">Monthly silent leak <button type="button" data-cite="leak-range">Math</button></span></div>
-        <div><span class="ss-val">Oct 29</span><span class="ss-lbl">Harbrook live <button type="button" data-cite="ca-oct29">19 biz days</button></span></div>
-      </div>
+      function applyGuestParam(href) {
+        if (!guestName || !href) return href;
+        const [base, hash] = href.split("#");
+        const sep = base.includes("?") ? "&" : "?";
+        return `${base}${sep}name=${encodeURIComponent(guestName)}${hash ? "#" + hash : ""}`;
+      }
 
-      <div class="pgrid">
-        <div class="pcard">
-          <div class="pc-n">Principle 01 · Before Harbrook</div>
-          <h3>Fix the shared data model &amp; compliance gaps first</h3>
-          <p>Overlapping problems hit every source today and block Harbrook: phone-level opt-outs <button type="button" data-cite="inc-optout">Aug 12</button>, per-channel consent <button type="button" data-cite="inc-brightside">Sep 15</button>, multi-contact updates, and duplicate linking. Fixing this shared schema once protects compliance and keeps Harbrook from inheriting today’s bugs.</p>
-        </div>
-        <div class="pcard g">
-          <div class="pc-n">Principle 02 · Top Growth Priority</div>
-          <h3>Ship Harbrook above all else — gate custom work by value</h3>
-          <p>Never sit in another company’s roadmap. High-converting partners jump the queue via a clear <strong>Partner Valuation &amp; Priority Framework</strong> (revenue per eng-day, not raw volume <button type="button" data-cite="value-vs-vol">4× gap</button>), while small partners stay on the standard endpoint.</p>
-        </div>
-        <div class="pcard">
-          <div class="pc-n">Principle 03 · Automate Maintenance + Own Our Pages</div>
-          <h3>AI Incident-to-PR pipeline + standardize what we control</h3>
-          <p>Wire same-day drift alerts into an automated <strong>Incident → AI Research → Fix → Open PR → Eng Review</strong> loop <button type="button" data-cite="ca-ai-pr">Assumption</button> to recover lost revenue and free eng capacity. Upgrade our standard API with consent and enforce an extensible capture schema across all Clever landing pages <button type="button" data-cite="lp-cashoffer">cash-offer-v3</button>.</p>
-        </div>
-        <div class="pcard g">
-          <div class="pc-n">Principle 04 · Onboarding Multiplier</div>
-          <h3>Compress partner coordination &amp; feedback loops</h3>
-          <p>Most custom-build latency isn’t mapping code — it’s waiting on partner specs, sandbox access, and debugging back-and-forth <button type="button" data-cite="ca-coord">Assumption</button>. Pair cosmetic mapping configs with AI-drafted spec reviews and self-serve payload validators to collapse calendar time.</p>
-        </div>
-      </div>
-    </section>
+      function showPopover(num, btn) {
+        if (window.matchMedia("(max-width: 760px)").matches) return;
+        clearTimeout(hidePopoverTimer);
+        const key = String(num).padStart(2, "0");
+        const data = citations[key];
+        if (!data) return;
+        popoverNum.textContent = `CITATION ${key}`;
+        popoverTitle.textContent = data.title;
+        popoverBody.textContent = data.body.length > 145 ? data.body.slice(0, 142) + "…" : data.body;
 
-    <!-- ─── 02. DIAGNOSIS & LEAKS ─── -->
-    <section class="exec-sect" id="diagnosis" data-sect>
-      <p class="es-k">02 · Diagnosis &amp; Evidence</p>
-      <h2>Every recent failure lived behind the endpoints, not in them.</h2>
-      <p>Behind all four intake routes sit five structural gaps: no lead record, email-only matching, overwritten phone numbers, silently dropped duplicates, and missing raw payloads. Two of the five recent incidents happened on Clever’s own standard endpoints — proving that requiring a standard endpoint wouldn’t fix what’s broken.</p>
+        const rect = btn.getBoundingClientRect();
+        const popW = 300;
+        let left = rect.left + rect.width / 2 - popW / 2;
+        left = Math.max(12, Math.min(window.innerWidth - popW - 12, left));
+        let top = rect.bottom + 8;
+        if (top + 150 > window.innerHeight) {
+          top = Math.max(12, rect.top - 148);
+        }
+        popover.style.left = `${left}px`;
+        popover.style.top = `${top}px`;
+        popover.classList.add("visible");
+        popover.setAttribute("aria-hidden", "false");
+      }
 
-      <div data-tabs>
-        <div class="tabs" role="tablist">
-          <button type="button" class="tab active" data-tab="d-miss" role="tab" aria-selected="true">Not called when expected (5)</button>
-          <button type="button" class="tab" data-tab="d-over" role="tab" aria-selected="false">Called more than expected (5)</button>
-          <button type="button" class="tab" data-tab="d-econ" role="tab" aria-selected="false">Monthly Revenue at Risk</button>
-        </div>
+      function hidePopover() {
+        hidePopoverTimer = setTimeout(() => {
+          popover.classList.remove("visible");
+          popover.setAttribute("aria-hidden", "true");
+        }, 80);
+      }
 
-        <div class="tabpanel active" data-panel="d-miss">
-          <div class="tbl-wrap">
-            <table class="tbl">
-              <thead><tr><th>Case / Incident</th><th>What Happened</th><th>Root Cause &amp; Evidence</th></tr></thead>
-              <tbody>
-                <tr><td><strong>NestQuote status re-sends</strong></td><td>~340 “touring” and “pre-approved” updates arrived as new leads, flagged as dupes, and dropped.</td><td>Updates aren’t modeled <button type="button" data-cite="inc-nestquote">Jul 22 · Packet</button></td></tr>
-                <tr><td><strong>MoveMate missing phones</strong></td><td>112 email-only leads never reached the dialer and sat untouched for ~3 weeks.</td><td>No non-phone route; silent drop <button type="button" data-cite="inc-movemate">Sep 2 · Packet</button></td></tr>
-                <tr><td><strong>HomeBase schema drift</strong></td><td>Partner renamed <code>phone</code> → <code>phone_number</code>; leads stuck Sat–Tue until found by accident.</td><td>No schema drift alerting <button type="button" data-cite="inc-homebase">Sep 8 · Packet</button></td></tr>
-                <tr><td><strong>Monica Reyes (lost deal)</strong></td><td>Lost HomeBase deal 171 days prior → new NestQuote lead dropped as duplicate.</td><td>Dupes dropped; repeat leads convert ~2× <button type="button" data-cite="repeat-2x">Fact · 2×</button></td></tr>
-                <tr><td><strong>cash-offer-v3 landing page</strong></td><td>Shipped Sep 22 without consent capture or email; hot ASAP lead we can’t autodial.</td><td>No required LP capture schema <button type="button" data-cite="lp-cashoffer">Packet · Web</button></td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+      function openCite(num, btn) {
+        hidePopover();
+        currentCite = String(num).padStart(2, "0");
+        const data = citations[currentCite] || citations["01"];
+        drawerCiteNum.textContent = `CITATION ${currentCite}`;
+        drawerTitle.textContent = data.title;
+        drawerBody.textContent = data.body;
+        drawerMeta.textContent = data.meta;
 
-        <div class="tabpanel" data-panel="d-over">
-          <div class="tbl-wrap">
-            <table class="tbl">
-              <thead><tr><th>Case / Incident</th><th>What Happened</th><th>Root Cause &amp; Evidence</th></tr></thead>
-              <tbody>
-                <tr><td><strong>Owen Pruitt (opt-out replay)</strong></td><td>Opted out of All contact; returned via Keyrock with new email &amp; same phone → contacted.</td><td><span class="pill crit"><i></i>TCPA</span> Email-only opt-out match <button type="button" data-cite="inc-optout">Aug 12</button> <button type="button" data-cite="proof-owen">Proof</button></td></tr>
-                <tr><td><strong>Brightside implied consent</strong></td><td>90 leads/day on standard JSON endpoint (no consent field) hit autodialer unlawfully.</td><td><span class="pill crit"><i></i>TCPA</span> No channel eligibility <button type="button" data-cite="inc-brightside">Sep 15</button></td></tr>
-                <tr><td><strong>Keisha Grant (Harbrook)</strong></td><td>Harbrook sends <code>text: true</code>, but she opted out of texts with Clever.</td><td><span class="pill crit"><i></i>TCPA</span> Partner flag overrides ours <button type="button" data-cite="proof-keisha">Proof</button></td></tr>
-                <tr><td><strong>Ruth Abernathy (day 196)</strong></td><td>Active Brightside deal 196 days old missed 180-day cutoff → called twice, paid twice.</td><td>Hard window; no cross-partner link <button type="button" data-cite="proof-ruth">Proof</button></td></tr>
-                <tr><td><strong>Derek Mills &amp; Iris Chen</strong></td><td>Resubmitted 11 min apart / buy+sell 1 min apart → duplicate calls &amp; deals.</td><td>No short-window merge or call grouping <button type="button" data-cite="proof-pipeline">Pipeline</button></td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+        if (data.link) {
+          drawerLink.href = applyGuestParam(data.link);
+          drawerLink.textContent = data.linkLabel || "Explore deeper →";
+          drawerLink.style.display = "inline-block";
+        } else {
+          drawerLink.style.display = "none";
+        }
 
-        <div class="tabpanel" data-panel="d-econ">
-          <div class="tbl-wrap">
-            <table class="tbl">
-              <thead><tr><th>Source</th><th class="num">Leads/mo</th><th class="num">Fail Rate</th><th class="num">Rev/mo</th><th class="num">Upper Leak/mo</th></tr></thead>
-              <tbody>
-                <tr><td><strong>NestQuote</strong> <span class="mono">custom</span></td><td class="num">5,400</td><td class="num">18%</td><td class="num">$875k</td><td class="num"><strong>~$157k</strong></td></tr>
-                <tr><td><strong>Keyrock</strong> <span class="mono">custom</span></td><td class="num">2,400</td><td class="num">7%</td><td class="num">$1.69M</td><td class="num"><strong>~$118k</strong></td></tr>
-                <tr><td><strong>HomeBase</strong> <span class="mono">custom</span></td><td class="num">1,200</td><td class="num">9%</td><td class="num">$317k</td><td class="num">~$29k</td></tr>
-                <tr><td><strong>Brightside</strong> <span class="mono">std JSON</span></td><td class="num">2,000</td><td class="num">2%</td><td class="num">$840k</td><td class="num">~$17k</td></tr>
-                <tr><td><strong>MoveMate</strong> <span class="mono">std form</span></td><td class="num">1,800</td><td class="num">6%</td><td class="num">$189k</td><td class="num">~$11k</td></tr>
-                <tr class="hi"><td><strong>Restated Defensible Range</strong></td><td class="num">~14.8k total</td><td class="num">—</td><td class="num"><strong>~$4.9M</strong></td><td class="num"><strong>$100k–$330k</strong></td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p style="font-size:13.5px;color:var(--sec)">Lower bound discounts NestQuote’s status re-sends <button type="button" data-cite="leak-range">Why $100–330k?</button>. Unpriced on top: per-call TCPA liability, Keyrock’s ~5% payout dispute <button type="button" data-cite="keyrock-dispute">Fact</button>, and 3× incident surface at 2× volume <button type="button" data-cite="incident-scaling">Math</button>. <a href="thinking.html#charts" data-carry style="color:var(--blue);font-weight:700">Inspect all 6 charts →</a></p>
-        </div>
-      </div>
-    </section>
+        if (activeBtn) activeBtn.classList.remove("active-ring");
+        if (btn) {
+          btn.classList.add("active-ring");
+          activeBtn = btn;
+        }
 
-    <!-- ─── 03. PARTNER VALUE GATE ─── -->
-    <section class="exec-sect" id="value-gate" data-sect>
-      <p class="es-k">03 · Partner Valuation &amp; Priority Framework</p>
-      <h2>Decide objectively who earns custom eng — and when they jump the queue.</h2>
-      <p>Custom builds for high-converting partners are a feature, not a bug — provided we never waste engineering days on tiny unproven sources. Lead volume alone mis-ranks partners by 4× <button type="button" data-cite="value-vs-vol">Keyrock vs. NestQuote</button>, so Partnerships and Product gate every prospective partner on <strong>expected monthly revenue and return per eng-day</strong>:</p>
+        drawer.classList.add("open");
+        backdrop.classList.add("open");
+        drawer.setAttribute("aria-hidden", "false");
+      }
 
-      <div class="calc-card" id="valCalc">
-        <div class="calc-top">
-          <h3>Interactive Partner Valuation &amp; Queue Calculator</h3>
-          <div class="chips" style="margin:0" id="calcPresets">
-            <button type="button" class="chip-btn active" data-preset="harbrook">Harbrook (Base)</button>
-            <button type="button" class="chip-btn" data-preset="keyrock">Keyrock</button>
-            <button type="button" class="chip-btn" data-preset="movemate">MoveMate</button>
-            <button type="button" class="chip-btn" data-preset="small">Small Partner (50/mo)</button>
-          </div>
-        </div>
-        <div class="calc-grid">
-          <div class="calc-inputs">
-            <div class="calc-row">
-              <label>Monthly leads / referrals <span id="vVolOut">250 / mo</span></label>
-              <input type="range" id="vVol" min="25" max="3000" step="25" value="250">
-            </div>
-            <div class="calc-row">
-              <label>Expected conversion rate <span id="vConvOut">22%</span></label>
-              <input type="range" id="vConv" min="4" max="35" step="1" value="22">
-            </div>
-            <div class="calc-row">
-              <label>Net revenue per converted side <span id="vRevOut">$3,882</span></label>
-              <input type="range" id="vRev" min="1200" max="4500" step="100" value="3900">
-            </div>
-            <div class="calc-row">
-              <label>Estimated custom build effort <span id="vDaysOut">8 eng-days</span></label>
-              <input type="range" id="vDays" min="1" max="20" step="1" value="8">
-            </div>
-          </div>
-          <div class="calc-out">
-            <div>
-              <span class="calc-verdict t1" id="vVerdict">Tier 1 · Custom Build (Jumps Queue)</span>
-              <div class="calc-big" style="margin-top:12px">
-                <b id="vMonthly">$215k / mo</b>
-                <span id="vSub">Estimated monthly net revenue</span>
-              </div>
-            </div>
-            <div class="calc-mini">
-              <div><b id="vPerLead">$858</b><span>Value per lead/ref</span></div>
-              <div><b id="vRoi">$26.8k</b><span>Monthly rev / eng-day</span></div>
-            </div>
-            <p class="calc-why" id="vWhy">Clears Tier 1 threshold (≥ $150k/mo or ≥ $15k rev/eng-day). Build thin adapter onto shared data model; never wait on partner’s roadmap.</p>
-          </div>
-        </div>
-      </div>
+      function closeDrawer() {
+        drawer.classList.remove("open");
+        backdrop.classList.remove("open");
+        drawer.setAttribute("aria-hidden", "true");
+        if (activeBtn) {
+          activeBtn.classList.remove("active-ring");
+          activeBtn = null;
+        }
+      }
 
-      <div class="tbl-wrap">
-        <table class="tbl">
-          <thead><tr><th>Tier</th><th>Qualification Gate</th><th>Integration Path</th><th>Queue Priority</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Tier 1 · High-Value Custom</strong></td><td>Expected ≥ $150k/mo net rev (or ≥ $15k/mo per eng-day) &amp; partner won’t conform <button type="button" data-cite="harbrook-val">Harbrook math</button>.</td><td>We build a thin adapter onto the shared data model — zero roadmap dependency on partner.</td><td><span class="pill ok"><i></i>Jumps queue</span> (only systemic compliance goes first)</td></tr>
-            <tr><td><strong>Tier 2 · Standard Endpoint</strong></td><td>Small or unproven partners (&lt; $150k/mo expected) until they prove volume &amp; conversion.</td><td>Must post to upgraded Standard API v2 (with consent) or structured form endpoint.</td><td><span class="pill blue"><i></i>Self-serve</span> (0 custom eng days)</td></tr>
-            <tr><td><strong>Clever-Owned Properties</strong></td><td>Main site &amp; Marketing landing pages — 100% inside our control <button type="button" data-cite="lp-cashoffer">LP gap</button>.</td><td>Enforce extensible standard capture schema (consent, email, zip + modular fields).</td><td><span class="pill warn"><i></i>Phase 3</span> (after Harbrook + AI auto-fix)</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- ─── 04. ARCHITECTURE & AI FORCE MULTIPLIERS ─── -->
-    <section class="exec-sect" id="architecture" data-sect>
-      <p class="es-k">04 · Architecture &amp; AI Force Multipliers</p>
-      <h2>One shared data model, AI-automated maintenance, and faster partner loops.</h2>
-      <p>The shared data model sits behind every source (custom adapters, Standard API v2, and Clever landing pages) so identity, compliance, updates, and duplicate credit are built <strong>once</strong> and audited on every lead <button type="button" data-cite="proof-pipeline">Proven in prototype</button>.</p>
-
-      <div class="arch">
-        <div class="astep"><div class="an">01 · Edge</div><div class="at">Translate</div><p>Cosmetic aliases in config; semantic logic written once.</p></div>
-        <div class="astep hi"><div class="an">02 · Schema</div><div class="at">Lead Record</div><p><code>people[]</code>, channel consent, <code>intents[]</code>, raw payload kept.</p></div>
-        <div class="astep"><div class="an">03 · Identity</div><div class="at">Email → Phone</div><p>Keep all numbers; link &amp; flag households <button type="button" data-cite="phone-household">1 in 5</button>.</p></div>
-        <div class="astep hi"><div class="an">04 · Compliance</div><div class="at">Eligibility</div><p>Call / autodial / text per person. Opt-outs always win.</p></div>
-        <div class="astep"><div class="an">05 · State</div><div class="at">Updates</div><p>Status events update deals; retries are idempotent.</p></div>
-        <div class="astep"><div class="an">06 · Credit</div><div class="at">Link Dupes</div><p>Route instead of drop; record credit rule applied.</p></div>
-        <div class="astep"><div class="an">07 · Dispatch</div><div class="at">4 Routes</div><p>Autodial, manual queue, digital concierge, ops exception.</p></div>
-        <div class="astep hi"><div class="an">08 · Watch</div><div class="at">Drift Monitor</div><p>Same-day schema drift &amp; not-dialable spike triggers.</p></div>
-      </div>
-
-      <p class="sub-h" style="margin-top:26px">Force Multiplier A · Automated Incident → PR Maintenance Pipeline (Principle #3)</p>
-      <p>Today, every incident is found by accident days to weeks late, burning Ops’ entire monthly budget and pulling our engineer off partner builds. Wiring retained raw payloads into an automated AI triage pipeline protects our 90% build target <button type="button" data-cite="ca-ai-pr">Assumption · AI triage</button>:</p>
-
-      <div class="ai-flow">
-        <div class="af-node"><div class="af-n">Step 1 · Detect</div><strong>Drift / Drop Alert</strong><p>Same-day trigger on unknown field, not-dialable spike, or zero volume.</p></div>
-        <div class="af-node ai"><div class="af-n">Step 2 · AI Research</div><strong>Diff Raw Payload</strong><p>Agent compares failing payloads against source baseline &amp; recent commits.</p></div>
-        <div class="af-node ai"><div class="af-n">Step 3 · AI Build</div><strong>Fix + Regression Test</strong><p>Drafts alias/parser fix and adds the failing payload as a permanent test case.</p></div>
-        <div class="af-node ai"><div class="af-n">Step 4 · Open PR</div><strong>Review-Ready PR</strong><p>Posts root cause, affected lead count, backfill script, and passing CI.</p></div>
-        <div class="af-node human"><div class="af-n">Step 5 · Human Gate</div><strong>15-Min Eng Review</strong><p>Engineer verifies &amp; merges. Compliance/consent rules never auto-merge.</p></div>
-      </div>
-
-      <p class="sub-h" style="margin-top:26px">Force Multiplier B · Compressing Partner Coordination Loops (Principle #4)</p>
-      <p>With AI-native coding, field mapping takes hours — the real calendar bottleneck in custom integrations is <strong>waiting on partners</strong> (ambiguous specs, sandbox credentials, testing, debugging back-and-forth) <button type="button" data-cite="ca-coord">Assumption · Coordination wait</button>. We attack that loop directly:</p>
-
-      <div class="loop-box">
-        <div class="loop-row">
-          <div class="loop-hd">Today · Typical Custom Integration<span>~3–4 weeks calendar time (mostly waiting)</span></div>
-          <div class="loop-bar">
-            <div class="loop-seg ls-wait" style="width:36%">Spec chasing &amp; edge-case emails</div>
-            <div class="loop-seg ls-code" style="width:24%">Bespoke mapping code</div>
-            <div class="loop-seg ls-debug" style="width:40%">Sandbox waits &amp; live debug loops</div>
-          </div>
-        </div>
-        <div class="loop-row">
-          <div class="loop-hd">Proposed · Compressed Loop<span>~5–8 days calendar time (parallelized + AI-assisted)</span></div>
-          <div class="loop-bar">
-            <div class="loop-seg ls-fast" style="width:16%">AI spec review</div>
-            <div class="loop-seg ls-code" style="width:14%">Config / adapter</div>
-            <div class="loop-seg ls-fast" style="width:15%">Self-serve validator</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="asks packet" style="margin-bottom:0">
-        <div class="ask"><span class="n">1</span><div class="at">Day-1 AI Spec Audit &amp; Gap List</div><p>Feed partner API docs into an AI reviewer immediately on signing to surface missing consent, retry, and event edge cases in one upfront email instead of 3 weeks of back-and-forth.</p></div>
-        <div class="ask"><span class="n">2</span><div class="at">Self-Serve Payload Sandbox &amp; Config</div><p>Give partners a lightweight validation endpoint returning instant schema feedback, while cosmetic renames live in config files with auto-generated fixture tests.</p></div>
-      </div>
-    </section>
-
-    <!-- ─── 05. FIX LIST, DECISIONS & TIMELINE ─── -->
-    <section class="exec-sect" id="plan" data-sect>
-      <p class="es-k">05 · Implementation Plan &amp; Timeline</p>
-      <h2>Sequence the shared foundation into Harbrook, with an Oct 16 fallback.</h2>
-      <p>Between Fri Oct 2 and Harbrook’s launch on <strong>Thu Oct 29</strong> <button type="button" data-cite="ca-oct29">19 biz days</button>, one engineer has ~15–18 working days after incident load. Toggle pace below to see how AI-native vs. typical velocity changes feasibility <button type="button" data-cite="ca4-pace">Assumption · Pace</button>:</p>
-
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
-        <div class="chips" id="fixFilters">
-          <button type="button" class="chip-btn active" data-filter="all">All (10)</button>
-          <button type="button" class="chip-btn" data-filter="p1">Phase 1 · Shared + Harbrook (6)</button>
-          <button type="button" class="chip-btn" data-filter="p2">Phase 2 · AI Auto-Fix &amp; Leaks (3)</button>
-          <button type="button" class="chip-btn" data-filter="p3">Phase 3 · Partner Loops &amp; LPs (1)</button>
-        </div>
-        <div class="tabs" style="margin:0" id="paceToggle">
-          <button type="button" class="tab active" data-pace="fast">AI-Native Pace</button>
-          <button type="button" class="tab" data-pace="typ">Typical Pace</button>
-        </div>
-      </div>
-
-      <div class="cap-bar" id="capBar">
-        <div class="cap-head">
-          <strong id="capTitle">Selected scope vs. 4-week window (15–18 eng-days available)</strong>
-          <span id="capNum">25 eng-days</span>
-        </div>
-        <div class="cap-track"><div class="cap-fill" id="capFill" style="width:100%"></div></div>
-        <div class="cap-note" id="capNote">Phase 1 fits inside the 4-week window at AI-native pace (~15–20d post-scrutiny), backed by the Oct 16 fallback.</div>
-      </div>
-
-      <div class="tbl-wrap">
-        <table class="tbl" id="fixTable">
-          <thead><tr><th>#</th><th>Deliverable &amp; Problems Closed</th><th>Phase</th><th class="num">Est. Days</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
-
-      <p class="sub-h" style="margin-top:24px">4 Policy Decisions Required Outside Engineering</p>
-      <p>Flagging ambiguous matches for humans creates ~840 decisions/mo against 8.7 Ops hours <button type="button" data-cite="ops-overload">Math · Ops cap</button>. The system must decide automatically using owner-approved defaults:</p>
-      <div class="tbl-wrap">
-        <table class="tbl">
-          <thead><tr><th>Decision</th><th>Owner</th><th>Suggested Default</th><th>Needed By</th></tr></thead>
-          <tbody>
-            <tr><td><strong>1. Partner credit rule</strong></td><td>Partnerships (Rachel)</td><td>First sender keeps credit while deal is active; lost/closed → new sender. Going forward only.</td><td><span class="pill crit"><i></i>Oct 16</span></td></tr>
-            <tr><td><strong>2. Number-level opt-out</strong></td><td>Compliance (Marcy)</td><td>Block calls/texts to an opted-out phone under any name until cleared.</td><td><span class="pill crit"><i></i>Oct 16</span></td></tr>
-            <tr><td><strong>3. Opt-out beats partner consent</strong></td><td>Compliance (Marcy)</td><td>Confirm written policy: Clever’s opt-out always overrides partner consent.</td><td><span class="pill warn"><i></i>Pre-launch</span></td></tr>
-            <tr><td><strong>4. Brightside overflow (90 vs 60/day)</strong></td><td>Compliance + Concierge</td><td>Top 60/day by value dialed manually inside 5 min; rest to digital flow; request Brightside consent.</td><td><span class="pill blue"><i></i>November</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <p class="sub-h" style="margin-top:24px">Rollout Schedule (Oct 2 – Jan)</p>
-      <div data-tabs id="timeline">
-        <div class="tabs" role="tablist">
-          <button type="button" class="tab active" data-tab="t-primary" role="tab" aria-selected="true">Primary Plan (AI-Native)</button>
-          <button type="button" class="tab" data-tab="t-fallback" role="tab" aria-selected="false">Oct 16 Fallback Trigger</button>
-          <button type="button" class="tab" data-tab="t-typical" role="tab" aria-selected="false">Typical Pace Contingency</button>
-        </div>
-
-        <div class="tabpanel active" data-panel="t-primary">
-          <div class="tbl-wrap">
-            <table class="tbl">
-              <thead><tr><th>Window</th><th>Engineering</th><th>Cross-Team / Decisions</th></tr></thead>
-              <tbody>
-                <tr><td><strong>Wk 0–1</strong><br><span class="mono">Oct 2–9</span></td><td>Phone opt-out + stop overwriting phones; per-channel eligibility via dialer lists <button type="button" data-cite="ca7-dialer">Dialer</button>; append-only raw payload &amp; decision log.</td><td>Day 1: send Decisions 1–3 to Rachel &amp; Marcy; run AI spec audit &amp; request Harbrook sandbox.</td></tr>
-                <tr class="hi"><td><strong>Wk 2</strong><br><span class="mono">Oct 12–16</span></td><td>Update/event handling; Harbrook endpoints (2xx &lt;10s async, idempotent retries, multi-person, loan officer excluded).</td><td><strong>Fri Oct 16 Checkpoint:</strong> Credit &amp; opt-out rules locked. Confirm on track or switch to fallback.</td></tr>
-                <tr><td><strong>Wk 3–4</strong><br><span class="mono">Oct 19–29</span></td><td>Duplicate linking + credit rule; Harbrook E2E sandbox testing; buffer &amp; backfill. <strong>Thu Oct 29: Harbrook live.</strong></td><td>Concierge walkthrough (Kris); Wed Oct 28 go/no-go.</td></tr>
-                <tr><td><strong>Phase 2</strong><br><span class="mono">Nov 2–25</span></td><td>Full drift monitor wired into <strong>Incident → AI Research → Open PR → Eng Review</strong> loop; no-phone → digital flow; phone identity; full lead record; standard endpoint consent upgrade + Brightside overflow.</td><td>Tasha agrees daily digest actions; Marcy + Kris finalize Brightside overflow.</td></tr>
-                <tr><td><strong>Phase 3</strong><br><span class="mono">Dec – Jan</span></td><td>Cosmetic mapping configs + extensible standard capture schema for Clever landing pages; self-serve partner payload validator &amp; AI onboarding kit; migrate existing 3 custom partners internally.</td><td>Marketing adopts modular LP schema; Partnerships applies Value Gate to next 3–4 partners.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="tabpanel" data-panel="t-fallback">
-          <div class="callout">
-            <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.3 3.6L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.6a2 2 0 00-3.4 0z"/></svg></span>
-            <p><strong>Triggered Fri Oct 16 if Phase 1 runs behind:</strong> Harbrook still launches Oct 29 with <strong>zero opted-out contacts reached</strong> — keep phone opt-outs, opt-out-beats-consent, and Harbrook events/idempotency; ship duplicate linking as a 2-week ops flag and move NestQuote updates to Week 1 of November.</p>
-          </div>
-        </div>
-
-        <div class="tabpanel" data-panel="t-typical">
-          <div class="callout">
-            <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-            <p><strong>If pace is typical (~32+ eng-days):</strong> Adopt fallback scope Day 1 and add a <strong>2–3 week contractor</strong> for Weeks 2–4 (decided by Oct 16), or negotiate a short Harbrook slip — while investing in AI-native coding &amp; packet-driven test generation.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ─── 06. RESOURCES & METRICS ─── -->
-    <section class="exec-sect" id="resources" data-sect>
-      <p class="es-k">06 · Resources &amp; Success Metrics</p>
-      <h2>Zero new headcount — measure partner revenue and onboarding speed.</h2>
-
-      <div class="tbl-wrap">
-        <table class="tbl">
-          <thead><tr><th>Role / Resource</th><th>What’s Needed</th><th>Time Commitment</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Engineering (1)</strong></td><td>Dedicated to Phase 1 through Oct 29 (incident load minimized), then ~90% focused on Tier 1 partner builds once AI triage is live.</td><td>100% Oct · ~50% Nov–Jan</td></tr>
-            <tr><td><strong>AI Tooling</strong></td><td>Agentic coding + automated Incident → Research → PR workflow with packet fixture regression suite.</td><td>Included in Phase 2 build</td></tr>
-            <tr><td><strong>Partnerships (Rachel)</strong></td><td>Sign off on credit rule &amp; Partner Valuation bar; Harbrook sandbox &amp; technical contact.</td><td>~2–3 hrs by Oct 16</td></tr>
-            <tr><td><strong>Compliance (Marcy)</strong></td><td>Sign off on number-level opt-out, opt-out precedence, and Brightside overflow.</td><td>~2 hrs by Oct 16</td></tr>
-            <tr><td><strong>Ops (Tasha) &amp; Concierge (Kris)</strong></td><td>Agree daily digest owners/actions, exception queue, and linked-lead display.</td><td>~3 hrs setup · stays ≤2 hrs/wk</td></tr>
-            <tr><td><strong>Marketing &amp; Contingency</strong></td><td>Adopt extensible landing-page capture schema (Phase 3); 2–3 wk contractor only if pace is typical.</td><td>~1 hr/page · decide Oct 16</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="stat-strip">
-        <div><span class="ss-val"><em>Partner Rev</em></span><span class="ss-lbl">North Star — revenue from partner leads (not raw volume)</span></div>
-        <div><span class="ss-val">Days, not Wks</span><span class="ss-lbl">Team Metric 1 — calendar time to get a Tier 1 partner live</span></div>
-        <div><span class="ss-val">Same Day</span><span class="ss-lbl">Team Metric 2 — time to detect drift &amp; open AI fix PR</span></div>
-      </div>
-
-      <details class="ac">
-        <summary>Daily Digest Guardrails (7 operational health checks)</summary>
-        <div class="ac-body">
-          <p>Failure rate by source (today 2–18%) · Not-dialable share per source · Opted-out contacts reached: <strong>zero</strong> · Autodials on implied consent: <strong>zero</strong> · Duplicates dropped without routing: <strong>zero</strong> · Cross-partner credit decisions made manually: <strong>exceptions only</strong> · Harbrook dialable-within-5-min share &amp; loan officers dialed: <strong>zero</strong>.</p>
-        </div>
-      </details>
-    </section>
-
-    <!-- ─── 07. TRADE-OFFS, SCOPE CUTS & RISKS ─── -->
-    <section class="exec-sect" id="tradeoffs" data-sect>
-      <p class="es-k">07 · Considered &amp; Rejected · Deliberately Not Doing · Risks</p>
-      <h2>What we turned down, what we’re leaving out, and what could break.</h2>
-
-      <div class="split-2">
-        <div class="split-col">
-          <h3>Considered &amp; Rejected <span class="pill mute">8 options</span></h3>
-          <div class="split-list">
-            <div class="split-item"><strong>Require standard endpoint for all partners (Dev)</strong>Harbrook serves 30+ partners and won’t conform; ties us to partner roadmaps; didn’t prevent Brightside or MoveMate. <em>Kept for small partners &amp; Clever pages.</em></div>
-            <div class="split-item"><strong>Ship Harbrook standalone first</strong>Inherits every compliance &amp; dupe gap on Day 1: Keisha texted, loan officer dialed, events dropped.</div>
-            <div class="split-item"><strong>Fix all downstream issues before Harbrook</strong>Doesn’t fit 4 weeks (~25d fast / 68d typical). Resolved by fixing the overlapping shared-model prerequisites first.</div>
-            <div class="split-item"><strong>Hire additional engineers</strong>Violates leadership’s flat-headcount constraint; kept only as a 2–3 wk contractor contingency.</div>
-            <div class="split-item"><strong>Auto-merge on phone match</strong>1 in 5 phone matches is a household member <button type="button" data-cite="phone-household">Fact</button>. Link &amp; apply opt-out rule instead.</div>
-            <div class="split-item"><strong>Route uncertain cases to human review</strong>~840 decisions/mo swamps 8.7 Ops hrs/mo <button type="button" data-cite="ops-overload">Math</button>. Replaced with owner-approved defaults.</div>
-            <div class="split-item"><strong>Config mapping before shared data model</strong>Cosmetic mapping is cheap; premature before semantic cases settle. Sequenced in Phase 3.</div>
-            <div class="split-item"><strong>Pause all Brightside dialing immediately</strong>Risks $840k/mo partner. Lawful manual-dial capacity + digital flow covers volume while requesting consent.</div>
-          </div>
-        </div>
-
-        <div class="split-col">
-          <h3>Deliberately Not Doing <span class="pill mute">11 cuts</span></h3>
-          <div class="split-list">
-            <div class="split-item"><strong>Asking Harbrook or big partners to change formats</strong>Core dependency this entire strategy eliminates.</div>
-            <div class="split-item"><strong>Migrating existing 3 custom partners onto Standard API</strong>We move them internally onto our shared translation layer with zero partner ask.</div>
-            <div class="split-item"><strong>Inventing credit or opt-out policy ourselves</strong>Owned by Partnerships &amp; Compliance; we supply defaults.</div>
-            <div class="split-item"><strong>Retroactive partner payout recalculation</strong>New credit rules apply cleanly going forward only.</div>
-            <div class="split-item"><strong>Renegotiating 180-day commercial terms or $150 fee</strong>We fix what <em>happens</em> to a duplicate (routed, not dropped).</div>
-            <div class="split-item"><strong>Full customer/deal schema swap before Oct 29</strong>Too risky in 4 weeks; append-only log first, full lead record in Nov.</div>
-            <div class="split-item"><strong>Auto-merging AI PRs on compliance/consent code</strong>Human engineer always reviews &amp; merges; zero blind automation on TCPA paths.</div>
-            <div class="split-item"><strong>Live consent-certificate verification</strong>Phase 2+ gap; store certificate URL on lead record now.</div>
-            <div class="split-item"><strong>Retaining raw PII payloads forever</strong>Bound retention (e.g., 90–180d raw; decision audit retained) with Legal.</div>
-            <div class="split-item"><strong>24/7 on-call paging for 1 engineer</strong>Actionable daily digest + AI-drafted PRs beat ignored pages.</div>
-            <div class="split-item"><strong>3rd-party lead-distribution vendor eval</strong>Revisit only if partner count outgrows one AI-leveraged engineer.</div>
-          </div>
-        </div>
-      </div>
-
-      <p class="sub-h" style="margin-top:20px">Key Risks &amp; Mitigations</p>
-      <div class="tbl-wrap">
-        <table class="tbl">
-          <thead><tr><th>Risk</th><th>Likelihood</th><th>Mitigation</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Data-model changes bigger than estimated</strong></td><td><span class="pill crit"><i></i>Med-High</span></td><td>Stage append-only log before go-live; Fri Oct 16 checkpoint &amp; explicit fallback.</td></tr>
-            <tr><td><strong>Overwritten phone history weakens opt-outs</strong></td><td><span class="pill crit"><i></i>High</span></td><td>Ship stop-overwriting alongside phone opt-out; backfill from retained payloads.</td></tr>
-            <tr><td><strong>Partner credit / opt-out rules undecided by Oct 16</strong></td><td><span class="pill warn"><i></i>Medium</span></td><td>Launch with suggested defaults flagged as interim, applied going forward only.</td></tr>
-            <tr><td><strong>AI-generated triage PRs create review noise</strong></td><td><span class="pill warn"><i></i>Medium</span></td><td>Restrict triggers to 3 deterministic signals; require failing fixture test before opening PR.</td></tr>
-            <tr><td><strong>Harbrook sandbox arrives late</strong></td><td><span class="pill warn"><i></i>Medium</span></td><td>Request Day 1 + AI spec audit; validate continuously against spec test batch (already passing).</td></tr>
-            <tr><td><strong>Maintenance vs. build bet (CA3) is backwards</strong></td><td><span class="pill crit"><i></i>Untested</span></td><td>Validate eng hours with Dev on Day 1 <button type="button" data-cite="ca3-maint">CA3 · Loom</button>; shift priority to build speed if builds dominate.</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- ─── 08. WORKING PROOF & 3-MIN LOOM ─── -->
-    <section class="exec-sect" id="proof" data-sect>
-      <p class="es-k">08 · Working Piece &amp; 3-Minute Loom</p>
-      <h2>Proven on all 44 packet payloads — and honest about our biggest bet.</h2>
-      <p>A zero-dependency Python pipeline (<code>prototype/</code>) runs every payload in the packet through the proposed shared data model and rules, producing <strong>45 audited decisions, 9 drift/compliance alerts, and 20/20 passing tests</strong> <button type="button" data-cite="proof-pipeline">Inspect scope</button>.</p>
-
-      <div class="cmp-grid">
-        <div class="cmp-card">
-          <div class="cmp-who"><strong>Owen Pruitt</strong><span>Keyrock · TCPA</span></div>
-          <div class="cmp-col bad"><span class="cl">Today</span>New email bypasses opt-out → contacted.</div>
-          <div class="cmp-col good"><span class="cl">Shared Model</span>Phone matched → <strong>SUPPRESSED</strong> (0 contact, $0 fee). <button type="button" data-cite="proof-owen">Proof</button></div>
-        </div>
-        <div class="cmp-card">
-          <div class="cmp-who"><strong>Keisha Grant</strong><span>Harbrook · Co-borrower</span></div>
-          <div class="cmp-col bad"><span class="cl">Today</span><code>text: true</code> overrides opt-out → texted.</div>
-          <div class="cmp-col good"><span class="cl">Shared Model</span><strong>SMS blocked</strong>; call linked to borrower only. <button type="button" data-cite="proof-keisha">Proof</button></div>
-        </div>
-        <div class="cmp-card">
-          <div class="cmp-who"><strong>Ruth Abernathy</strong><span>HomeBase · Day 196</span></div>
-          <div class="cmp-col bad"><span class="cl">Today</span>Past 180-day cutoff → called &amp; paid twice.</div>
-          <div class="cmp-col good"><span class="cl">Shared Model</span>Linked to active Brightside deal; owner notified. <button type="button" data-cite="proof-ruth">Proof</button></div>
-        </div>
-        <div class="cmp-card">
-          <div class="cmp-who"><strong>J. Pike</strong><span>Harbrook · Buy+Sell</span></div>
-          <div class="cmp-col bad"><span class="cl">Today</span>New email → duplicate customer &amp; call.</div>
-          <div class="cmp-col good"><span class="cl">Shared Model</span>Phone-linked; 2 deals under single $150 fee. <button type="button" data-cite="proof-pike">Proof</button></div>
-        </div>
-      </div>
-
-      <div style="display:flex;gap:12px;flex-wrap:wrap;margin:14px 0 32px">
-        <a class="btn" href="pipeline.html" data-carry>Open Full 45-Decision Pipeline Explorer <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn ghost" href="thinking.html" data-carry>Open 6 Charts &amp; 43-Decision Log</a>
-      </div>
-
-      <p class="sub-h" id="loom">The Decision I’m Least Sure Of (≤ 3-Min Loom · Video at Top of Overview)</p>
-      <p><strong>Betting that automating maintenance frees our engineer to spend ~90% of time on high-value custom builds</strong> — which rests on two untested engineering-time assumptions: maintenance vs. build effort <button type="button" data-cite="ca3-maint">CA3 · Untested</button> and partner coordination share <button type="button" data-cite="ca-coord">Coordination wait</button>.</p>
-
-      <div class="asks packet">
-        <div class="ask"><span class="n">1</span><div class="at">0:00–0:30 · The Decision</div><p>Stop pushing big partners to conform. Fix the overlapping data model first, dedicate ~90% of eng time to gated high-value custom builds, and let an AI incident-to-PR pipeline absorb maintenance.</p></div>
-        <div class="ask"><span class="n">2</span><div class="at">0:30–1:30 · Why I Made It</div><p>Harbrook won’t change for 1 of 30 partners, Brightside broke on our standard API, and silent downstream failures scale with partners × volume — so automating triage + partner loops is the only way one engineer scales 2×.</p></div>
-        <div class="ask"><span class="n">3</span><div class="at">1:30–2:15 · Why I’m Unsure</div><p>Zero engineering-hour data in the packet. If those 5 incidents were quick 2-hour patches and custom builds are mostly slow internal CRM plumbing rather than partner waits, AI triage frees far less capacity than I’m betting.</p></div>
-        <div class="ask"><span class="n">4</span><div class="at">2:15–3:00 · What Changes My Mind</div><p>Dev’s split of build vs. maintenance hours and coding vs. coordination days. If internal build work dominates, pull schema/config tooling ahead of the AI incident pipeline — while keeping Phase 1 compliance &amp; Harbrook unchanged.</p></div>
-      </div>
-    </section>
-
-  </main>
-</div>
-
-<footer class="tfoot">
-  <div class="tfoot-in">
-    <div>
-      <div class="tf-t">Want to test the rules on every single packet payload?</div>
-      <p>Search all 45 decisions, inspect the 9 live drift alerts, or run scenarios in the Harbrook Simulator.</p>
-    </div>
-    <div style="display:flex;gap:12px;flex-wrap:wrap">
-      <a class="btn ghost" href="thinking.html" data-carry>Data &amp; Thinking Log</a>
-      <a class="btn" href="pipeline.html" data-carry>Working Pipeline <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-  </div>
-</footer>
-
-<script src="assets/site.js"></script>
-<script src="assets/citations.js"></script>
-<script>
-(function(){
-  /* ---------- Sticky Left Rail Scroll-Spy ---------- */
-  var rlinks = [].slice.call(document.querySelectorAll('#railNav a'));
-  var sects = [].slice.call(document.querySelectorAll('.exec-sect[data-sect]'));
-  if (rlinks.length && sects.length && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if (!e.isIntersecting) return;
-        var id = '#' + e.target.id;
-        rlinks.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === id); });
+      document.querySelectorAll(".cite").forEach((btn) => {
+        btn.addEventListener("mouseenter", () => showPopover(btn.dataset.cite, btn));
+        btn.addEventListener("focus", () => showPopover(btn.dataset.cite, btn));
+        btn.addEventListener("mouseleave", hidePopover);
+        btn.addEventListener("blur", hidePopover);
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openCite(btn.dataset.cite, btn);
+        });
       });
-    }, { rootMargin: '-25% 0px -65% 0px', threshold: 0 });
-    sects.forEach(function(s){ io.observe(s); });
-  }
 
-  /* ---------- Interactive Partner Valuation & Priority Calculator ---------- */
-  var PRESETS = {
-    harbrook: { vol: 250, conv: 22, rev: 3900, days: 8, mult: 1.33, note: 'Includes 33% purchase+sale (2 sides / 1 fee) per Harbrook referral model.' },
-    keyrock:  { vol: 2400, conv: 22, rev: 3200, days: 10, mult: 1, note: 'Benchmark Tier 1 lender ($1.69M/mo net revenue; $704/lead).' },
-    movemate: { vol: 1800, conv: 7, rev: 1500, days: 6, mult: 1, note: 'High volume but $105/lead — clears Tier 1 marginally; Standard form works today.' },
-    small:    { vol: 50, conv: 10, rev: 2000, days: 5, mult: 1, note: 'Below Tier 1 bar — route to self-serve Standard API v2 until proven.' }
-  };
-  var activeMult = 1.33;
-  var elVol = document.getElementById('vVol'), elConv = document.getElementById('vConv'),
-      elRev = document.getElementById('vRev'), elDays = document.getElementById('vDays');
+      document.getElementById("openFirstCite").addEventListener("click", () => openCite("01", null));
+      document.getElementById("drawerClose").addEventListener("click", closeDrawer);
+      backdrop.addEventListener("click", closeDrawer);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeDrawer();
+      });
 
-  function fmtM(v){ return v >= 1e6 ? '$' + (v/1e6).toFixed(2) + 'M' : '$' + Math.round(v/1000) + 'k'; }
-  function updateCalc(customNote){
-    var vol = +elVol.value, conv = +elConv.value / 100, rev = +elRev.value, days = +elDays.value;
-    var valPerLead = conv * rev * activeMult - (activeMult > 1 ? 150 : 0);
-    var monthly = Math.max(0, vol * valPerLead);
-    var roi = monthly / Math.max(1, days);
+      document.getElementById("drawerPrev").addEventListener("click", () => {
+        let n = parseInt(currentCite, 10) - 1;
+        if (n < 1) n = 47;
+        openCite(n, null);
+      });
 
-    document.getElementById('vVolOut').textContent = vol.toLocaleString() + ' / mo';
-    document.getElementById('vConvOut').textContent = Math.round(conv * 100) + '%';
-    document.getElementById('vRevOut').textContent = '$' + rev.toLocaleString();
-    document.getElementById('vDaysOut').textContent = days + ' eng-day' + (days === 1 ? '' : 's');
-    document.getElementById('vMonthly').textContent = fmtM(monthly) + ' / mo';
-    document.getElementById('vPerLead').textContent = '$' + Math.round(valPerLead).toLocaleString();
-    document.getElementById('vRoi').textContent = fmtM(roi);
+      document.getElementById("drawerNext").addEventListener("click", () => {
+        let n = parseInt(currentCite, 10) + 1;
+        if (n > 47) n = 1;
+        openCite(n, null);
+      });
 
-    var vd = document.getElementById('vVerdict'), why = document.getElementById('vWhy');
-    if (monthly >= 150000 || roi >= 15000) {
-      vd.className = 'calc-verdict t1';
-      vd.textContent = 'Tier 1 · Custom Build (Jumps Queue)';
-      why.textContent = (customNote || 'Clears Tier 1 bar (≥ $150k/mo or ≥ $15k rev/eng-day).') + ' Prioritize custom adapter immediately; never wait on partner roadmap.';
-    } else if (monthly >= 50000) {
-      vd.className = 'calc-verdict t2';
-      vd.textContent = 'Tier 2 · Standard API Trial First';
-      why.textContent = (customNote || 'Mid-size opportunity ($50k–$150k/mo).') + ' Start on Standard API v2; graduate to custom only once live conversion proves out.';
-    } else {
-      vd.className = 'calc-verdict pass';
-      vd.textContent = 'Self-Serve Standard API Only';
-      why.textContent = (customNote || 'Below custom eng threshold (< $50k/mo).') + ' Standard endpoint or pass — protect 90% eng focus for Tier 1 partners.';
-    }
-  }
-  [elVol, elConv, elRev, elDays].forEach(function(inp){
-    inp.addEventListener('input', function(){
-      activeMult = 1;
-      document.querySelectorAll('#calcPresets .chip-btn').forEach(function(b){ b.classList.remove('active'); });
-      updateCalc();
-    });
-  });
-  document.querySelectorAll('#calcPresets .chip-btn').forEach(function(b){
-    b.addEventListener('click', function(){
-      var p = PRESETS[b.dataset.preset];
-      if (!p) return;
-      activeMult = p.mult;
-      elVol.value = p.vol; elConv.value = p.conv; elRev.value = p.rev; elDays.value = p.days;
-      document.querySelectorAll('#calcPresets .chip-btn').forEach(function(x){ x.classList.toggle('active', x === b); });
-      updateCalc(p.note);
-    });
-  });
-  updateCalc(PRESETS.harbrook.note);
+      // 2. Partner Valuation Calculator (grounded in proposal.md §2.3 & Appendix B)
+      const leadsInput = document.getElementById("calcLeads");
+      const convInput = document.getElementById("calcConv");
+      const revInput = document.getElementById("calcRev");
+      const daysInput = document.getElementById("calcDays");
+      const noteLeads = document.getElementById("noteLeads");
+      const noteConv = document.getElementById("noteConv");
+      const noteRev = document.getElementById("noteRev");
+      const noteDays = document.getElementById("noteDays");
+      const metricsEl = document.getElementById("calcMetrics");
+      const verdictEl = document.getElementById("calcVerdict");
+      const outputRow = document.getElementById("calcOutputRow");
 
-  /* ---------- Interactive Fix List & Pace Explorer ---------- */
-  var FIXES = [
-    { id:'F1', title:'Opt-out check on phone + email (stop overwriting phones)', closes:'Aug 12 opt-out breach (Owen Pruitt)', phase:'p1', phaseLbl:'Phase 1 · Compliance', fast:1.5, typ:4, badge:'crit' },
-    { id:'F2', title:'Per-channel eligibility (call / autodial / text; opt-out wins)', closes:'Brightside autodial + Harbrook Keisha Grant', phase:'p1', phaseLbl:'Phase 1 · Compliance', fast:1.5, typ:5, badge:'crit' },
-    { id:'F4', title:'Updates aren’t new leads (NestQuote re-sends + Harbrook events)', closes:'Jul 22 NestQuote + Harbrook events', phase:'p1', phaseLbl:'Phase 1 · Shared Model', fast:2, typ:5, badge:'blue' },
-    { id:'F6', title:'Duplicates linked & routed, not dropped (+ credit rule)', closes:'Keyrock dispute, Ruth Abernathy, Monica Reyes', phase:'p1', phaseLbl:'Phase 1 · Shared Model', fast:2.5, typ:6, badge:'blue' },
-    { id:'F7a', title:'Append-only raw payload & decision audit log (Stage A)', closes:'Ops explainability & AI triage input', phase:'p1', phaseLbl:'Phase 1 · Shared Model', fast:1.5, typ:4, badge:'blue' },
-    { id:'F10', title:'Harbrook custom integration (2xx <10s, idempotent, multi-person, 1 fee)', closes:'$87k–$399k/mo Tier 1 launch', phase:'p1', phaseLbl:'Phase 1 · Top Priority', fast:5, typ:14, badge:'ok' },
-    { id:'F3', title:'Drift monitor + AI Incident → Research → Open PR → Eng Review loop', closes:'HomeBase drift, silent outages, 90% eng goal', phase:'p2', phaseLbl:'Phase 2 · Nov', fast:2, typ:6, badge:'warn' },
-    { id:'F5', title:'Standard API consent upgrade + no-phone digital concierge route', closes:'MoveMate 112 leads + Brightside consent gap', phase:'p2', phaseLbl:'Phase 2 · Nov', fast:1, typ:3, badge:'warn' },
-    { id:'F7b+8b', title:'Full lead record before customer/deal + automated phone identity', closes:'J. Pike & household link rules', phase:'p2', phaseLbl:'Phase 2 · Nov', fast:4.5, typ:8, badge:'warn' },
-    { id:'F9', title:'Cosmetic configs + Clever LP capture schema + Partner sandbox/AI spec kit', closes:'Partner coordination waits & cash-offer-v3', phase:'p3', phaseLbl:'Phase 3 · Dec–Jan', fast:5, typ:15, badge:'mute' }
-  ];
+      const presets = {
+        clear: { leads: 0, conv: 0, rev: 0, days: 1, notes: ["Monthly leads", "Close rate %", "Net rev / conversion", "Est. eng-days"] },
+        harbrook: { leads: 250, conv: 22, rev: 4480, days: 10, notes: ["Harbrook launch volume", "Keyrock pre-approved floor", "Incl. 33% buy+sell, -$150 fee", "5d AI-native – 14d typical"] },
+        keyrock: { leads: 2400, conv: 22, rev: 3200, days: 10, notes: ["Active Tier 1 lender", "Pre-approved conversion", "$704/lead net benchmark", "Custom API + shared layer"] },
+        movemate: { leads: 1800, conv: 7, rev: 1500, days: 4, notes: ["Active referral partner", "Moving-lead conversion", "$105/lead net benchmark", "Thin config / form adapter"] },
+        small: { leads: 50, conv: 10, rev: 2000, days: 8, notes: ["Small long-tail partner", "Est. conversion", "Net rev / conversion", "Custom build not justified"] }
+      };
 
-  var curFilter = 'all', curPace = 'fast';
-  var tbody = document.querySelector('#fixTable tbody');
-  function renderFixes(){
-    var list = curFilter === 'all' ? FIXES : FIXES.filter(function(f){ return f.phase === curFilter; });
-    tbody.innerHTML = list.map(function(f){
-      var d = curPace === 'fast' ? f.fast : f.typ;
-      return '<tr><td><strong>' + f.id + '</strong></td><td><strong>' + f.title + '</strong><div class="mono" style="margin-top:2px">Closes: ' + f.closes + '</div></td><td><span class="pill ' + f.badge + '"><i></i>' + f.phaseLbl + '</span></td><td class="num"><strong>' + d + 'd</strong></td></tr>';
-    }).join('');
-    var total = list.reduce(function(s, f){ return s + (curPace === 'fast' ? f.fast : f.typ); }, 0);
-    var pct = Math.min(100, Math.round((total / 18) * 100));
-    document.getElementById('capNum').textContent = total.toFixed(1).replace(/\.0$/,'') + ' eng-days (' + (curPace === 'fast' ? 'AI-native' : 'typical') + ')';
-    var fill = document.getElementById('capFill');
-    fill.style.width = pct + '%';
-    fill.className = 'cap-fill' + (total > 18 ? ' over' : total > 14 ? ' warn' : '');
-    var title = document.getElementById('capTitle'), note = document.getElementById('capNote');
-    if (curFilter === 'p1') {
-      title.textContent = 'Phase 1 Shared Foundation + Harbrook vs. 15–18 available days';
-      note.textContent = curPace === 'fast'
-        ? 'Fits inside the 4-week window (~14d nominal / ~15–20d post-scrutiny for data model), backed by the Fri Oct 16 fallback.'
-        : 'Runs ~38d at typical pace — misses Oct 29 unless we trigger fallback Day 1 + add a 2–3 week contractor.';
-    } else if (curFilter === 'all') {
-      title.textContent = 'Full 3-Phase Roadmap (Oct – Jan) vs. single 4-week sprint';
-      note.textContent = curPace === 'fast'
-        ? 'Full roadmap is ~26.5d AI-native — intentionally sequenced across Oct (Phase 1), Nov (Phase 2), and Dec–Jan (Phase 3).'
-        : 'Full roadmap is ~70d typical — reinforces why prioritizing Harbrook + compliance prerequisites first is critical.';
-    } else {
-      title.textContent = curFilter === 'p2' ? 'Phase 2 Effort (November)' : 'Phase 3 Effort (Dec – Jan)';
-      note.textContent = curFilter === 'p2'
-        ? 'Lands immediately after Harbrook launch to automate maintenance drag and upgrade the standard API.'
-        : 'Compresses partner coordination loops and locks down Clever-owned landing pages.';
-    }
-  }
-  document.querySelectorAll('#fixFilters .chip-btn').forEach(function(b){
-    b.addEventListener('click', function(){
-      curFilter = b.dataset.filter;
-      document.querySelectorAll('#fixFilters .chip-btn').forEach(function(x){ x.classList.toggle('active', x === b); });
-      renderFixes();
-    });
-  });
-  document.querySelectorAll('#paceToggle .tab').forEach(function(b){
-    b.addEventListener('click', function(){
-      curPace = b.dataset.pace;
-      document.querySelectorAll('#paceToggle .tab').forEach(function(x){ x.classList.toggle('active', x === b); });
-      renderFixes();
-    });
-  });
-  renderFixes();
-})();
-</script>
+      function updateCalc() {
+        const leads = Math.max(0, parseFloat(leadsInput.value) || 0);
+        const conv = Math.max(0, parseFloat(convInput.value) || 0) / 100;
+        const rev = Math.max(0, parseFloat(revInput.value) || 0);
+        const days = Math.max(1, parseFloat(daysInput.value) || 1);
+
+        const monthlyRev = Math.round(leads * conv * rev);
+        const perDay = Math.round(monthlyRev / days);
+
+        metricsEl.textContent = `Monthly net rev $${monthlyRev.toLocaleString()} · $${perDay.toLocaleString()} / eng-day`;
+
+        verdictEl.className = "verdict-tag";
+        if (perDay >= 10000) {
+          verdictEl.textContent = "TIER 1 — CUSTOM INTEGRATION";
+        } else if (perDay >= 1000) {
+          verdictEl.textContent = "TIER 2 — STANDARD ENDPOINT";
+          verdictEl.classList.add("tier2");
+        } else {
+          verdictEl.textContent = "PASS — STANDARD FORM OR DECLINE";
+          verdictEl.classList.add("pass");
+        }
+      }
+
+      [leadsInput, convInput, revInput, daysInput].forEach((el) => {
+        el.addEventListener("input", updateCalc);
+      });
+
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const p = presets[btn.dataset.preset];
+          if (!p) return;
+          outputRow.classList.add("fading");
+          setTimeout(() => {
+            leadsInput.value = p.leads;
+            convInput.value = p.conv;
+            revInput.value = p.rev;
+            daysInput.value = p.days;
+            if (p.notes) {
+              noteLeads.textContent = p.notes[0];
+              noteConv.textContent = p.notes[1];
+              noteRev.textContent = p.notes[2];
+              noteDays.textContent = p.notes[3];
+            }
+            updateCalc();
+            outputRow.classList.remove("fading");
+          }, 180);
+        });
+      });
+
+      // 3. AI-Native vs Typical Pace Toggle
+      document.querySelectorAll(".pace-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".pace-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const pace = btn.dataset.pace;
+          document.querySelectorAll(".pace-date").forEach((td) => {
+            td.textContent = td.dataset[pace];
+          });
+          document.querySelectorAll(".pace-days").forEach((td) => {
+            td.textContent = td.dataset[pace];
+          });
+        });
+      });
+
+      // 4. Scroll Observers for Diagram, Leak Matrix, Deliverables, Footer
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in-view");
+              if (entry.target.id === "deliverablesTable") {
+                const rows = entry.target.querySelectorAll(".deliverable-row");
+                rows.forEach((row, idx) => {
+                  row.style.transitionDelay = `${idx * 40}ms`;
+                });
+              }
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+
+      ["archDiagram", "leakMatrix", "deliverablesTable", "siteFooter"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) observer.observe(el);
+      });
+
+      // 5. Simple Search Jump
+      const searchInput = document.getElementById("pageSearch");
+      searchInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          const q = searchInput.value.trim().toLowerCase();
+          if (!q) return;
+          const sections = document.querySelectorAll("section, .calculator-frame, .leak-matrix-frame");
+          for (const sec of sections) {
+            if (sec.textContent.toLowerCase().includes(q)) {
+              sec.scrollIntoView({ behavior: "smooth", block: "start" });
+              break;
+            }
+          }
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

@@ -72,7 +72,7 @@
       source: 'Brief & Packet §6 Current State',
       summary: 'Lead ingestion is supported by one engineer and roughly two hours per week (~8.7 hours/month) of Ops support. Leadership wants ~2× lead volume next year without growing this team.',
       detail: 'This hard staffing ceiling rules out manual review queues at volume and is why maintenance must be automated so the engineer can spend ~90% of time on high-value partner builds.',
-      link: { label: 'View resource plan →', href: 'systems.html#resources' }
+      link: { label: 'View resource plan →', href: 'systems.html#resources-metrics' }
     },
     'repeat-2x': {
       type: 'fact',
@@ -167,7 +167,7 @@
       detail: 'AI compresses coding/mapping/test generation sharply, but compresses partner coordination, policy sign-off, and data-model migration far less.',
       flip: 'Dev confirms pace is typical or data-model migration is heavier than estimated → trigger the Oct 16 fallback immediately (ship Harbrook + phone opt-outs only) and bring in a 2–3 week contractor.',
       validate: 'Dev Patel (Engineering) on Day 1 + hard checkpoint Fri Oct 16.',
-      link: { label: 'Toggle AI-Native vs. Typical Pace →', href: 'systems.html#plan' }
+      link: { label: 'Toggle AI-Native vs. Typical Pace →', href: 'systems.html#implementation-plan' }
     },
     'ca-90pct': {
       type: 'assumption',
@@ -178,7 +178,7 @@
       detail: 'Under this operating model, custom integrations for high-converting partners aren’t debt to eliminate — they are the primary growth lever.',
       flip: 'If AI triage produces noisy PRs or partner maintenance stays >30% of capacity, raise the Partner Valuation bar or evaluate a 3rd-party lead router.',
       validate: 'Track eng time split (new builds vs. triage/review) monthly post-launch.',
-      link: { label: 'See AI Incident-to-PR pipeline →', href: 'systems.html#architecture' }
+      link: { label: 'See AI Incident-to-PR pipeline →', href: 'systems.html#guiding-principles' }
     },
     'ca-coord': {
       type: 'assumption',
@@ -189,7 +189,7 @@
       detail: 'With AI-native coding, writing field transforms takes hours; waiting 5 days for a partner to clarify webhook retries or send test payloads is what turns builds into multi-week projects.',
       flip: 'Dev shows build latency is mostly internal CRM/dialer plumbing rather than partner waits → invest in internal schema abstractions over partner onboarding kits.',
       validate: 'Dev Patel & Rachel Ng: breakdown of calendar days vs. coding hours on Keyrock & HomeBase.',
-      link: { label: 'See Partner Loop Compression plan →', href: 'systems.html#architecture' }
+      link: { label: 'See Partner Loop Compression plan →', href: 'systems.html#guiding-principles' }
     },
     'ca-ai-pr': {
       type: 'assumption',
@@ -231,7 +231,7 @@
       source: 'Date Audit · Decision #030',
       summary: 'Today is Thu Oct 1, 2026. The brief says “next month,” but Rachel & the Harbrook spec both state “4 weeks from signing” → Thu Oct 29, 2026.',
       detail: 'Planning to the stricter date protects the launch; if go-live is actually early November, we gain free buffer.',
-      link: { label: 'View week-by-week timeline →', href: 'systems.html#timeline' }
+      link: { label: 'View week-by-week timeline →', href: 'systems.html#timelineChart' }
     },
     'proof-pipeline': {
       type: 'proof',
