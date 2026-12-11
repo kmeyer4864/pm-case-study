@@ -320,22 +320,22 @@
       <div class="pillar rv">
         <div class="pn">01 · Shared Foundation First</div>
         <h3>Update the data model once to fix today’s leaks and unblock Harbrook.</h3>
-        <p>Some problems hit every source and must be solved before Harbrook goes live: phone-level opt-outs, per-channel consent, multi-contact referrals, update events, and duplicate linking. Fixing this shared model first protects compliance and prevents Harbrook from inheriting today’s failures.</p>
+        <p>Some problems hit every source and must be solved before Harbrook goes live: phone-level opt-outs <button type="button" data-cite="inc-optout">Aug 12</button>, per-channel consent <button type="button" data-cite="inc-brightside">Sep 15</button>, multi-contact updates, and duplicate linking. Fixing this shared model first protects compliance and prevents Harbrook from inheriting today’s failures.</p>
       </div>
       <div class="pillar g rv d1">
         <div class="pn">02 · Prioritize High-Value Partners</div>
         <h3>Ship Harbrook above all else — and gate custom work by partner value.</h3>
-        <p>Major partners like Harbrook serve 30+ referral partners for a flat $150 fee and will never conform to our API — and we never want our timeline stuck in another company’s roadmap. Reserve custom builds for high-value partners using a clear valuation and priority framework; keep small partners on the standard path.</p>
+        <p>Major partners like Harbrook serve 30+ referral partners for a flat $150 fee <button type="button" data-cite="harbrook-spec">Spec</button> and will never conform to our API — and we never want our timeline stuck in another company’s roadmap. Reserve custom builds for high-value partners using a clear valuation framework <button type="button" data-cite="value-vs-vol">4× value gap</button>; keep small partners on the standard path.</p>
       </div>
       <div class="pillar rv">
         <div class="pn">03 · Automate Maintenance &amp; Own Our Pages</div>
         <h3>Build an AI incident-to-PR pipeline, and fix the standard endpoint we control.</h3>
-        <p>Pair same-day drift monitoring with an automated <strong>Incident → AI Research → Draft Fix → Open PR → Eng Review</strong> loop to recover lost revenue and free up engineering capacity. In parallel, add consent to our standard endpoint and enforce an extensible standard schema across all Clever-owned landing pages.</p>
+        <p>Pair same-day drift monitoring with an automated <strong>Incident → AI Research → Draft Fix → Open PR → Eng Review</strong> loop <button type="button" data-cite="ca-ai-pr">Assumption</button> to recover lost revenue <button type="button" data-cite="leak-range">$100–330k</button> and free engineering capacity. In parallel, add consent to our standard endpoint and enforce an extensible capture schema across all Clever-owned landing pages <button type="button" data-cite="lp-cashoffer">LP gap</button>.</p>
       </div>
       <div class="pillar g rv d1">
         <div class="pn">04 · Compress Partner Feedback Loops</div>
         <h3>Speed up the real bottleneck in custom builds: partner coordination.</h3>
-        <p>A huge share of integration time isn’t mapping code — it’s waiting on partner specs, sandbox access, testing, and debugging back-and-forth. Combine cosmetic mapping configs with AI-drafted spec reviews, payload validators, and turnkey onboarding kits to collapse time-to-live.</p>
+        <p>A huge share of integration time isn’t mapping code — it’s waiting on partner specs, sandbox access, testing, and debugging back-and-forth <button type="button" data-cite="ca-coord">Assumption</button>. Combine cosmetic mapping configs with AI-drafted spec reviews, payload validators, and turnkey onboarding kits to collapse time-to-live.</p>
       </div>
     </div>
 
@@ -372,23 +372,23 @@
       <svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg>
     </div>
     <h3 id="loomTitle" style="margin:0">3-Minute Loom · Ready to Embed</h3>
-    <p style="margin-top:8px">Topic: <strong>Betting on the shared downstream layer to free our one engineer (CA3: maintenance vs. build cost).</strong></p>
+    <p style="margin-top:8px">Topic: <strong>Betting that automating maintenance frees our engineer to spend ~90% of time on gated high-value custom builds (CA3 + partner coordination share).</strong></p>
     <div class="mbeats">
       <div class="mbeat">
         <b>0:00 – 0:30 · The Decision</b>
-        <span>Don’t push partners to a standard endpoint. Fix the shared downstream layer first and build Harbrook on top — betting that keeping integrations alive eats more engineering time than building new ones.</span>
+        <span>Put “every partner conforms” to bed. Fix the overlapping shared data model first, dedicate ~90% of eng time to high-value custom partners like Harbrook, and let an AI incident-to-PR pipeline absorb routine bug maintenance.</span>
       </div>
       <div class="mbeat">
         <b>0:30 – 1:30 · Why I Made It</b>
-        <span>All 5 incidents were downstream, found by accident days to weeks late. Incident cost scales with partners × volume; build cost scales with partners only. The standard endpoint didn’t prevent Brightside or MoveMate.</span>
+        <span>Harbrook won’t change for 1 of 30 partners, Brightside broke on our standard API, and silent downstream failures scale with partners × volume — so automating triage and compressing partner feedback loops is the only way one engineer doubles volume.</span>
       </div>
       <div class="mbeat">
         <b>1:30 – 2:15 · Why I’m Unsure</b>
-        <span>The packet has zero engineering hour figures. Five escalated incidents could be the tip of the iceberg — or two-hour patches that don’t free much capacity at all.</span>
+        <span>Zero engineering-hour data in the packet. If those 5 escalated incidents were quick 2-hour patches and custom builds are mostly slow internal CRM plumbing rather than partner coordination waits, AI triage frees far less capacity than I’m betting.</span>
       </div>
       <div class="mbeat">
         <b>2:15 – 3:00 · What Would Change My Mind</b>
-        <span>Dev’s answer to two questions: hours per build vs. hours/month on maintenance. If builds take months and incidents take hours, shift investment to making builds faster (config + endpoint v2) and justify the shared layer on compliance alone.</span>
+        <span>Dev’s real split of build vs. maintenance hours and coding vs. coordination days. If internal build work dominates, pull schema/config tooling ahead of the AI incident pipeline — while keeping Phase 1 compliance &amp; Harbrook unchanged.</span>
       </div>
     </div>
     <p style="margin-top:16px;font-size:12.5px">To swap in the recorded video, paste your Loom embed link into <code>LOOM_EMBED_URL</code> at the top of <code>assets/site.js</code>.</p>
@@ -400,5 +400,6 @@
 </div>
 
 <script src="assets/site.js"></script>
+<script src="assets/citations.js"></script>
 </body>
 </html>
