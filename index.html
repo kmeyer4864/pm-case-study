@@ -1991,12 +1991,12 @@
             </div>
             <div class="rm-work-item">
               <div class="rm-work-top">
-                <span class="rm-work-title">4. Same-day drift monitor &amp; Incident → AI Research → Fix PR loop</span>
+                <span class="rm-work-title">4. Same-day awareness, custom-endpoint resilience &amp; guarded AI Fix PR loop</span>
                 <span class="rm-work-est">~5 eng-days</span>
               </div>
               <div class="rm-work-grid">
-                <div><span class="rm-work-lbl">What the work actually is</span>Monitor three signals per source (unexpected/missing fields vs. baseline shape, spikes in non-dialable leads, zero volume) into a daily Ops digest—and feed retained raw payloads to an AI coding agent that drafts a regression test and fix PR. <strong>Built-in safety guardrail:</strong> mandatory human engineering review on every AI-drafted PR, with hard repo/CI rules enforcing zero auto-merge on consent, opt-out, or billing logic.</div>
-                <div><span class="rm-work-lbl">Problems it solves</span>Catches silent breaks like Sep 8 HomeBase (<code>phone</code> → <code>phone_number</code>, 3 days unnoticed) on payload #1, prevents AI-drafted incident PRs from introducing compliance or billing bugs, and keeps routine maintenance off our lone engineer’s plate as volume doubles.</div>
+                <div><span class="rm-work-lbl">What the work actually is</span><strong>Bare-minimum floor (instant awareness):</strong> monitor three signals per source (unexpected/missing fields vs. baseline shape, spikes in non-dialable leads, zero-volume drops) into a daily Ops digest with named owners so nothing fails silently. <strong>Preventative support for custom endpoints:</strong> per-partner contract tests in CI, alias-tolerant parsing, and one-click replay from retained raw payloads once patched. <strong>Faster fixes with guardrails:</strong> feed raw payloads to an AI coding agent to draft a regression test and fix PR—with mandatory human engineering review and hard CI rules enforcing zero auto-merge on consent, opt-out, or billing logic.</div>
+                <div><span class="rm-work-lbl">Problems it solves</span>Guarantees we learn about silent breaks like Sep 8 HomeBase (<code>phone</code> → <code>phone_number</code>, 3 days unnoticed) or MoveMate (~3 weeks) on payload #1, lets us replay missed leads cleanly instead of losing them forever, prevents AI-drafted PRs from introducing compliance or billing bugs, and keeps custom-endpoint upkeep off our lone engineer’s plate as volume doubles.</div>
               </div>
             </div>
             <div class="rm-work-item">
