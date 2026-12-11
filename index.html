@@ -1,74 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>keen. · Senior PM Case Study — Submission for Clever Team</title>
   <meta name="robots" content="noindex,nofollow" />
-  <title>Lead Intake Systems — Keenan Meyer · Senior PM Case Study</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Roboto+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Poppins:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <link rel="stylesheet" href="assets/annotations.css" />
   <style>
-    :root {
+    /* ============================================================
+       1. CLEVER-MIRROR SINGLE-TRACK SYSTEMS CARD + STICKY NOTE
+       ============================================================ */
+    #trials.single-systems {
+      padding-bottom: clamp(72px, 9vh, 110px);
+    }
+    .trial-grid.single-track {
+      display: grid;
+      grid-template-columns: minmax(0, 620px);
+      justify-content: center;
+    }
+    .trial-grid.single-track .tcard {
+      width: 100%;
+      cursor: pointer;
+    }
+    .tcard.sys.is-opened .tc-arrow svg {
+      transform: rotate(90deg);
+    }
+    .tcard.sys .tc-pill-state {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #FDE68A;
+    }
+    .nav-right .nav-loom-btn {
+      font-family: 'Poppins', -apple-system, sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #fff;
+      background: #161E26;
+      border: 1px solid #161E26;
+      padding: 8px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 150ms ease, transform 120ms ease;
+      white-space: nowrap;
+    }
+    .nav-right .nav-loom-btn:hover { background: #0075EB; border-color: #0075EB; }
+
+    /* ============================================================
+       2. SCOPED CALM EDITORIAL CASE STUDY RESULTS (#resultsShell)
+       100% faithful to our calm editorial design, isolated from site.css
+       ============================================================ */
+    #resultsShell {
       --bg-paper: #ffffff;
       --bg-footer: #f8f7f9;
       --bg-panel: #f8f6f8;
       --bg-matrix: #fbfafb;
       --bg-quadrant: #faf8fa;
-
       --ink-primary: #161e26;
       --ink-byline: #16272c;
       --ink-node: #181b1d;
       --ink-chart: #111111;
-
       --muted-nav: #777777;
       --muted-placeholder: #999999;
-      --muted-footer-head: #888888;
       --muted-lead: #6d6c6e;
       --muted-cite: #858585;
-      --muted-cite-list: #8a8a8a;
       --muted-calc-note: #aaaaaa;
-
       --rule-section: #eeeeee;
       --rule-header: #f0f0f0;
-      --rule-search: #f4f4f4;
       --rule-node: #dedde0;
       --rule-calc: #efefef;
       --rule-table: #f1f1f1;
       --rule-leak: #f1eff2;
       --rule-evidence: #f3f3f3;
-
       --accent-blue: #0075eb;
       --accent-green: #00b373;
       --accent-orange: #ff8a00;
       --accent-purple: #9457df;
-
       --font-serif: 'Libre Baskerville', Georgia, serif;
       --font-sans: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'Roboto Mono', monospace;
-    }
 
-    *, *::before, *::after { box-sizing: border-box; }
-
-    html {
-      scroll-behavior: smooth;
-      background: var(--bg-paper);
+      display: none;
+      background: #ffffff;
       color: var(--ink-primary);
       font-family: var(--font-sans);
       font-size: 13px;
       line-height: 20px;
-      -webkit-font-smoothing: antialiased;
+      border-top: 1px solid var(--rule-section);
+    }
+    #resultsShell.is-open {
+      display: block;
+      animation: resultsReveal 380ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes resultsReveal {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg-paper);
-      overflow-x: hidden;
-    }
-
-    a { color: inherit; text-decoration: none; }
-    button {
+    #resultsShell button {
       font-family: inherit;
       cursor: pointer;
       border: none;
@@ -76,360 +114,33 @@
       padding: 0;
       color: inherit;
     }
-
-    /* Sticky Top Navigation — ALL sections visible at once */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      height: 56px;
-      padding: 0 40px;
-      border-bottom: 1px solid var(--rule-header);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
+    #resultsShell code {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      background: var(--bg-panel);
+      padding: 1px 5px;
+      border-radius: 4px;
     }
-
-    .header-left {
-      display: flex;
-      align-items: center;
-      min-width: 0;
-    }
-
-    .brand-mark {
-      font-family: var(--font-serif);
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--ink-primary);
-      letter-spacing: -0.2px;
-      flex-shrink: 0;
-    }
-
-    .header-nav {
-      display: flex;
-      align-items: center;
-      margin-left: 28px;
-      gap: 22px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .header-nav::-webkit-scrollbar { display: none; }
-
-    .nav-link {
-      position: relative;
-      font-size: 13px;
-      color: var(--muted-nav);
-      padding: 4px 0;
-      transition: color 150ms ease;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .nav-link::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: 2px;
-      width: 100%;
-      height: 1px;
-      background: var(--ink-primary);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 180ms ease;
-    }
-
-    .nav-link:hover { color: var(--ink-primary); }
-    .nav-link:hover::after { transform: scaleX(1); }
-    .nav-link.active { color: var(--accent-blue); font-weight: 500; }
-    .nav-link.active::after { display: none; }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-
-    .search-box {
-      display: flex;
-      align-items: center;
-      border: 1px solid var(--rule-search);
-      border-radius: 25px;
-      padding: 0 14px;
-      height: 30px;
-      width: 155px;
-      background: var(--bg-paper);
-    }
-
-    .search-box input {
-      border: none;
-      outline: none;
-      width: 100%;
-      font-family: var(--font-sans);
-      font-size: 12px;
-      color: var(--ink-primary);
-      background: transparent;
-    }
-    .search-box input::placeholder { color: var(--muted-placeholder); }
-
-    .pill-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      height: 28px;
-      padding: 6px 15px;
-      border-radius: 25px;
-      font-size: 12px;
-      font-weight: 400;
-      transition: background-color 150ms ease, transform 120ms ease;
-      white-space: nowrap;
-    }
-    .pill-btn:active { transform: scale(0.98); }
-    .pill-dark { background: var(--ink-primary); color: #ffffff; }
-    .pill-dark:hover { background: #0d1217; }
-    .pill-light { background: var(--bg-footer); color: var(--ink-primary); }
-    .pill-light:hover { background: #efedf2; }
-
-    /* Reading Column */
-    .column {
+    #resultsShell .column {
       width: 1050px;
       max-width: calc(100% - 48px);
       margin: 0 auto;
     }
 
-    /* Sections */
-    .hero {
-      padding-top: 34px;
-      padding-bottom: 12px;
-      scroll-margin-top: 72px;
-    }
-
-    .title-mask { overflow: hidden; }
-
-    .hero-title {
-      font-family: var(--font-serif);
-      font-size: 34px;
-      font-weight: 400;
-      line-height: 1.25;
-      letter-spacing: -0.65px;
-      color: var(--ink-primary);
-      margin: 0;
-      transform: translateY(100%);
-      animation: uncoverTitle 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    .hero-meta-block {
-      opacity: 0;
-      transform: translateY(8px);
-      animation: fadeUpBlock 480ms cubic-bezier(0.22, 1, 0.36, 1) 200ms forwards;
-    }
-
-    .hero-byline {
-      margin: 12px 0 0 0;
-      font-size: 14px;
-      line-height: 21px;
-      color: var(--ink-byline);
-    }
-
-    .hero-summary {
-      margin: 22px 0 0 0;
-      font-size: 14px;
-      line-height: 22px;
-      color: var(--ink-primary);
-      text-indent: 34px;
-      max-width: 860px;
-    }
-
-    @keyframes uncoverTitle { to { transform: translateY(0); } }
-    @keyframes fadeUpBlock { to { opacity: 1; transform: translateY(0); } }
-
-    /* Welcome Showcase: Loom Card + Single Systems Feature Card */
-    .welcome-grid {
-      margin-top: 32px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 20px;
-      align-items: stretch;
-    }
-
-    .loom-card {
-      position: relative;
-      background: var(--ink-node);
-      border-radius: 26px;
-      padding: 26px 28px;
-      color: #ffffff;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 248px;
-      text-align: left;
-      overflow: hidden;
-      transition: transform 200ms ease, box-shadow 200ms ease;
-    }
-    .loom-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 18px 40px rgba(22, 30, 38, 0.14);
-    }
-
-    .loom-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.68);
-    }
-
-    .loom-dot {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-    .loom-dot::before {
-      content: '';
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent-green);
-    }
-
-    .loom-center {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      margin: 22px 0;
-    }
-
-    .play-circle {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      background: #ffffff;
-      color: var(--ink-primary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: transform 180ms ease;
-    }
-    .loom-card:hover .play-circle { transform: scale(1.06); }
-
-    .loom-title {
-      font-family: var(--font-serif);
-      font-size: 19px;
-      font-weight: 400;
-      line-height: 26px;
-      margin: 0;
-      color: #ffffff;
-    }
-
-    .loom-sub {
-      margin: 6px 0 0 0;
-      font-size: 12px;
-      line-height: 18px;
-      color: rgba(255, 255, 255, 0.72);
-    }
-
-    .loom-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: rgba(255, 255, 255, 0.76);
-    }
-
-    .loom-embed-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 26px;
-      overflow: hidden;
-      background: var(--ink-node);
-    }
-    .loom-embed-wrap iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    /* Single Focal Systems Card (navs straight to #plan) */
-    .systems-card {
-      background: var(--bg-panel);
-      border: 1px solid var(--rule-section);
-      border-radius: 26px;
-      padding: 24px 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 248px;
-      transition: border-color 180ms ease, transform 200ms ease;
-    }
-    .systems-card:hover {
-      border-color: var(--rule-node);
-      transform: translateY(-2px);
-    }
-
-    .sys-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      color: var(--muted-nav);
-    }
-
-    .sys-card-graphic {
-      margin: 12px 0;
-      width: 100%;
-      height: 86px;
-      display: block;
-    }
-
-    .sys-card-title {
-      font-family: var(--font-serif);
-      font-size: 20px;
-      font-weight: 400;
-      line-height: 26px;
-      color: var(--ink-primary);
-      margin: 0;
-    }
-
-    .sys-card-desc {
-      margin: 6px 0 0 0;
-      font-size: 12.5px;
-      line-height: 18px;
-      color: var(--muted-lead);
-    }
-
-    .sys-card-cta {
-      margin-top: 14px;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      color: var(--accent-blue);
-    }
-
-    /* Editorial Sections */
-    .editorial-section {
+    #resultsShell .editorial-section {
       border-top: 1px solid var(--rule-section);
-      padding-top: 16px;
+      padding-top: 20px;
       margin-top: 64px;
-      scroll-margin-top: 74px;
+      scroll-margin-top: 84px;
+    }
+    #resultsShell .editorial-section:first-child {
+      border-top: none;
+      margin-top: 0;
+      padding-top: 56px;
     }
 
-    .eyebrow {
+    #resultsShell .eyebrow {
+      font-family: var(--font-sans);
       font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
@@ -437,8 +148,7 @@
       color: var(--muted-nav);
       margin: 0;
     }
-
-    .section-heading {
+    #resultsShell .section-heading {
       font-family: var(--font-serif);
       font-size: 27px;
       font-weight: 400;
@@ -447,17 +157,17 @@
       color: var(--ink-primary);
       margin: 12px 0 0 0;
     }
-
-    .sub-heading {
+    #resultsShell .sub-heading {
       font-family: var(--font-serif);
       font-size: 19px;
       font-weight: 400;
       line-height: 26px;
+      letter-spacing: -0.2px;
       color: var(--ink-primary);
       margin: 44px 0 0 0;
     }
-
-    .lead-para {
+    #resultsShell .lead-para {
+      font-family: var(--font-sans);
       font-size: 14px;
       line-height: 22px;
       color: var(--muted-lead);
@@ -465,32 +175,30 @@
       margin: 20px 0 0 0;
       max-width: 880px;
     }
-
-    .body-para {
+    #resultsShell .body-para {
+      font-family: var(--font-sans);
       font-size: 13px;
       line-height: 20.5px;
       color: var(--ink-primary);
       margin: 20px 0 0 0;
       max-width: 880px;
     }
-
-    .editorial-list {
+    #resultsShell .editorial-list {
       margin: 20px 0 0 0;
       padding-left: 24px;
       list-style-type: disc;
       max-width: 880px;
     }
-
-    .editorial-list li {
+    #resultsShell .editorial-list li {
       font-size: 13px;
       line-height: 20px;
       color: var(--ink-primary);
       margin-bottom: 16px;
     }
-    .editorial-list li:last-child { margin-bottom: 0; }
+    #resultsShell .editorial-list li:last-child { margin-bottom: 0; }
 
-    /* Unboxed Hairline Stat Strip */
-    .stat-strip {
+    /* Stat strip */
+    #resultsShell .stat-strip {
       margin-top: 32px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -499,8 +207,7 @@
       border-bottom: 1px solid var(--rule-calc);
       padding: 20px 0;
     }
-
-    .stat-num {
+    #resultsShell .stat-num {
       font-family: var(--font-serif);
       font-size: 24px;
       font-weight: 400;
@@ -508,39 +215,37 @@
       letter-spacing: -0.3px;
       line-height: 1.2;
     }
-
-    .stat-label {
+    #resultsShell .stat-label {
       margin-top: 6px;
       font-size: 12px;
       line-height: 18px;
       color: var(--muted-lead);
     }
 
-    /* Whisper-Quiet Inline Citations */
-    .cite {
+    /* Quiet superscript citations */
+    #resultsShell .cite {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-family: var(--font-mono);
       font-size: 10px;
+      font-weight: 500;
       line-height: 1;
       color: var(--muted-cite);
       vertical-align: super;
       margin-left: 2px;
       padding: 1px 3px;
       border-radius: 999px;
+      background: transparent;
+      border: none;
       cursor: pointer;
       transition: color 150ms ease, box-shadow 150ms ease;
-      user-select: none;
     }
-    .cite:hover { color: var(--accent-blue); }
-    .cite.active-ring {
-      color: var(--ink-primary);
-      box-shadow: 0 0 0 1px var(--ink-primary);
-    }
+    #resultsShell .cite:hover { color: var(--accent-blue); background: rgba(0, 117, 235, 0.06); }
+    #resultsShell .cite.active-ring { color: var(--ink-primary); box-shadow: 0 0 0 1px var(--ink-primary); }
 
-    /* Problem Matrix (2 clean columns) */
-    .leak-matrix-frame {
+    /* Problem Matrix */
+    #resultsShell .leak-matrix-frame {
       margin-top: 36px;
       background: var(--bg-matrix);
       border-radius: 28px;
@@ -549,14 +254,8 @@
       grid-template-columns: 1fr 1fr;
       gap: 22px;
     }
-
-    .quadrant {
-      background: var(--bg-quadrant);
-      border-radius: 20px;
-      padding: 22px;
-    }
-
-    .quadrant-header {
+    #resultsShell .quadrant { background: var(--bg-quadrant); border-radius: 20px; padding: 22px; }
+    #resultsShell .quadrant-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -567,14 +266,8 @@
       letter-spacing: 0.4px;
       color: var(--muted-nav);
     }
-
-    .leak-cards {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .leak-card {
+    #resultsShell .leak-cards { display: flex; flex-direction: column; gap: 10px; }
+    #resultsShell .leak-card {
       background: var(--bg-paper);
       border: 1px solid var(--rule-leak);
       border-radius: 16px;
@@ -585,47 +278,59 @@
     }
 
     /* Architecture Diagram */
-    .diagram-frame {
+    #resultsShell .diagram-frame {
       margin-top: 36px;
       background: var(--bg-panel);
       border-radius: 28px;
       padding: 24px;
       overflow: hidden;
     }
-
-    .diagram-svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .route-path {
+    #resultsShell .diagram-svg { width: 100%; height: auto; display: block; }
+    #resultsShell .route-path {
       fill: none;
       stroke: var(--muted-nav);
       stroke-width: 1.25;
       stroke-dasharray: 420;
-      stroke-dashoffset: 420;
-      transition: stroke-dashoffset 900ms cubic-bezier(0.22, 1, 0.36, 1);
+      stroke-dashoffset: 0;
     }
-    .diagram-frame.in-view .route-path { stroke-dashoffset: 0; }
 
-    /* 3-Column Hairline Grid (Prioritization & Trade-off Comparisons) */
-    .scenarios-grid {
+    /* Data Model Split */
+    #resultsShell .model-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    #resultsShell .model-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--rule-section);
+      border-radius: 22px;
+      padding: 20px 24px;
+    }
+    #resultsShell .model-card.after { background: var(--bg-paper); border-color: var(--rule-node); }
+    #resultsShell .model-flow {
+      margin: 12px 0 10px 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 18px;
+      color: var(--ink-primary);
+      padding: 10px 12px;
+      background: var(--bg-paper);
+      border: 1px solid var(--rule-leak);
+      border-radius: 10px;
+    }
+    #resultsShell .model-card.after .model-flow { background: var(--bg-panel); }
+
+    /* 3-Column Hairline Grid */
+    #resultsShell .scenarios-grid {
       margin-top: 32px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 28px;
     }
-
-    .scenario-col {
-      padding-top: 16px;
-      border-top: 1px solid var(--rule-section);
-    }
-    .scenario-col.chosen {
-      border-top: 2px solid var(--ink-primary);
-    }
-
-    .scenario-kicker {
+    #resultsShell .scenario-col { padding-top: 16px; border-top: 1px solid var(--rule-section); }
+    #resultsShell .scenario-col.chosen { border-top: 2px solid var(--ink-primary); }
+    #resultsShell .scenario-kicker {
       font-family: var(--font-mono);
       font-size: 10px;
       letter-spacing: 0.5px;
@@ -633,9 +338,8 @@
       color: var(--muted-nav);
       margin-bottom: 8px;
     }
-    .scenario-col.chosen .scenario-kicker { color: var(--accent-green); }
-
-    .scenario-title {
+    #resultsShell .scenario-col.chosen .scenario-kicker { color: var(--accent-green); }
+    #resultsShell .scenario-title {
       font-family: var(--font-serif);
       font-size: 16px;
       font-weight: 400;
@@ -643,50 +347,33 @@
       color: var(--ink-primary);
       margin: 0 0 10px 0;
     }
-
-    .scenario-body {
-      font-size: 13px;
-      line-height: 20px;
-      color: var(--ink-primary);
-      margin: 0;
-    }
-
-    .scenario-bullets {
-      margin: 10px 0 0 0;
-      padding-left: 18px;
-    }
-    .scenario-bullets li {
+    #resultsShell .scenario-body { font-size: 13px; line-height: 20px; color: var(--ink-primary); margin: 0; }
+    #resultsShell .scenario-bullets { margin: 10px 0 0 0; padding-left: 18px; }
+    #resultsShell .scenario-bullets li {
       font-size: 12.5px;
       line-height: 19px;
       color: var(--ink-primary);
       margin-bottom: 8px;
     }
-    .scenario-bullets li:last-child { margin-bottom: 0; }
+    #resultsShell .scenario-bullets li:last-child { margin-bottom: 0; }
 
-    /* Partner Valuation Calculator */
-    .calculator-frame {
+    /* Calculator */
+    #resultsShell .calculator-frame {
       margin-top: 44px;
       background: var(--bg-paper);
       border: 1px solid var(--rule-section);
       border-radius: 26px;
       padding: 24px 30px;
     }
-
-    .calc-title {
+    #resultsShell .calc-title {
       font-family: var(--font-serif);
       font-size: 19px;
       font-weight: 400;
       color: var(--ink-primary);
       margin: 0;
     }
-
-    .calc-sub {
-      margin: 6px 0 0 0;
-      font-size: 12.5px;
-      color: var(--muted-lead);
-    }
-
-    .calc-grid {
+    #resultsShell .calc-sub { margin: 6px 0 0 0; font-size: 12.5px; color: var(--muted-lead); }
+    #resultsShell .calc-grid {
       margin-top: 20px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -695,17 +382,16 @@
       border-bottom: 1px solid var(--rule-calc);
       padding: 14px 0;
     }
-
-    .calc-col { display: flex; flex-direction: column; gap: 6px; }
-    .calc-label {
+    #resultsShell .calc-col { display: flex; flex-direction: column; gap: 6px; }
+    #resultsShell .calc-label {
       font-family: var(--font-mono);
       font-size: 10px;
       color: var(--muted-nav);
       text-transform: uppercase;
       letter-spacing: 0.4px;
     }
-    .calc-input-row { display: flex; align-items: baseline; gap: 4px; }
-    .calc-input {
+    #resultsShell .calc-input-row { display: flex; align-items: baseline; gap: 4px; }
+    #resultsShell .calc-input {
       font-family: var(--font-sans);
       font-size: 18px;
       font-weight: 500;
@@ -717,10 +403,9 @@
       background: transparent;
       padding: 2px 0;
     }
-    .calc-input:focus { border-bottom-color: var(--accent-blue); }
-    .calc-note { font-size: 11px; color: var(--muted-calc-note); }
-
-    .calc-output-row {
+    #resultsShell .calc-input:focus { border-bottom-color: var(--accent-blue); }
+    #resultsShell .calc-note { font-size: 11px; color: var(--muted-calc-note); }
+    #resultsShell .calc-output-row {
       margin-top: 18px;
       display: flex;
       align-items: center;
@@ -729,14 +414,9 @@
       gap: 12px;
       transition: opacity 180ms ease;
     }
-    .calc-output-row.fading { opacity: 0.3; }
-    .calc-metrics {
-      font-size: 11.5px;
-      color: var(--ink-primary);
-      font-family: var(--font-mono);
-    }
-
-    .verdict-tag {
+    #resultsShell .calc-output-row.fading { opacity: 0.3; }
+    #resultsShell .calc-metrics { font-size: 11.5px; color: var(--ink-primary); font-family: var(--font-mono); }
+    #resultsShell .verdict-tag {
       display: inline-block;
       padding: 5px 10px;
       border-radius: 5px;
@@ -746,62 +426,34 @@
       background: var(--ink-primary);
       color: #ffffff;
     }
-    .verdict-tag.tier2 { background: var(--accent-blue); }
-    .verdict-tag.pass { background: var(--muted-nav); }
-
-    .calc-presets {
+    #resultsShell .verdict-tag.tier2 { background: var(--accent-blue); }
+    #resultsShell .verdict-tag.pass { background: var(--muted-nav); }
+    #resultsShell .calc-presets {
       margin-top: 18px;
       display: flex;
       align-items: center;
       gap: 18px;
       flex-wrap: wrap;
     }
-    .preset-btn {
+    #resultsShell .preset-btn {
       font-size: 10.5px;
       font-family: var(--font-mono);
       color: var(--ink-primary);
       transition: opacity 150ms ease;
     }
-    .preset-btn:hover { opacity: 0.65; }
-    .preset-btn.clear { color: var(--muted-placeholder); }
-    .preset-btn.harbrook { color: var(--accent-orange); }
-
-    /* Segmented Pill Toggle */
-    .pace-toggle {
-      margin-top: 24px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--bg-footer);
-      padding: 4px;
-      border-radius: 25px;
-      flex-wrap: wrap;
-    }
-
-    .pace-btn {
-      font-size: 12px;
-      padding: 6px 14px;
-      border-radius: 20px;
-      color: var(--muted-nav);
-      transition: background-color 150ms ease, color 150ms ease;
-    }
-    .pace-btn.active { background: var(--ink-primary); color: #ffffff; }
+    #resultsShell .preset-btn:hover { opacity: 0.65; }
+    #resultsShell .preset-btn.clear { color: var(--muted-placeholder); }
+    #resultsShell .preset-btn.harbrook { color: var(--accent-orange); }
 
     /* Hairline Tables */
-    .table-scroll {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .data-table {
+    #resultsShell .table-scroll { width: 100%; overflow-x: auto; }
+    #resultsShell .data-table {
       width: 100%;
       border-collapse: collapse;
       margin-top: 18px;
       font-size: 12.5px;
     }
-
-    .data-table th {
+    #resultsShell .data-table th {
       text-align: left;
       font-family: var(--font-mono);
       font-size: 10px;
@@ -813,16 +465,15 @@
       border-bottom: 1px solid var(--rule-section);
       white-space: nowrap;
     }
-    .data-table th:first-child { padding-left: 0; }
-    .data-table th:last-child { padding-right: 0; text-align: right; }
+    #resultsShell .data-table th:first-child { padding-left: 0; }
+    #resultsShell .data-table th:last-child { padding-right: 0; text-align: right; }
+    #resultsShell .data-table tr { border-bottom: 1px solid var(--rule-table); }
+    #resultsShell .data-table td { padding: 13px 8px; vertical-align: top; line-height: 18.5px; }
+    #resultsShell .data-table td:first-child { padding-left: 0; }
+    #resultsShell .data-table td:last-child { padding-right: 0; text-align: right; white-space: nowrap; }
+    #resultsShell .data-table td.left-last { text-align: left; white-space: normal; }
 
-    .data-table tr { border-bottom: 1px solid var(--rule-table); }
-    .data-table td { padding: 13px 8px; vertical-align: top; line-height: 18.5px; }
-    .data-table td:first-child { padding-left: 0; }
-    .data-table td:last-child { padding-right: 0; text-align: right; white-space: nowrap; }
-    .data-table td.left-last { text-align: left; white-space: normal; }
-
-    .status-tag {
+    #resultsShell .status-tag {
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -834,126 +485,22 @@
       text-transform: uppercase;
       white-space: nowrap;
     }
-    .tag-progress { background: rgba(0, 179, 115, 0.1); color: var(--accent-green); }
-    .tag-todo { background: rgba(0, 117, 235, 0.1); color: var(--accent-blue); }
-    .tag-hold { background: rgba(255, 138, 0, 0.1); color: var(--accent-orange); }
-    .tag-decision { background: rgba(148, 87, 223, 0.12); color: var(--accent-purple); }
-    .tag-crit { background: rgba(220, 38, 38, 0.1); color: #dc2626; }
-    .tag-muted { background: #f2f2f4; color: var(--muted-nav); }
+    #resultsShell .tag-progress { background: rgba(0, 179, 115, 0.1); color: var(--accent-green); }
+    #resultsShell .tag-todo { background: rgba(0, 117, 235, 0.1); color: var(--accent-blue); }
+    #resultsShell .tag-hold { background: rgba(255, 138, 0, 0.1); color: var(--accent-orange); }
+    #resultsShell .tag-decision { background: rgba(148, 87, 223, 0.12); color: var(--accent-purple); }
+    #resultsShell .tag-crit { background: rgba(220, 38, 38, 0.1); color: #dc2626; }
+    #resultsShell .tag-muted { background: #f2f2f4; color: var(--muted-nav); }
 
-    /* Timeline SVG Panel */
-    .timeline-frame {
-      margin-top: 32px;
-      background: var(--bg-panel);
-      border-radius: 26px;
-      padding: 22px 26px;
-    }
-    .timeline-svg { width: 100%; height: auto; display: block; }
-
-    /* Follow-On Quiet Callout */
-    .followon-box {
-      margin-top: 44px;
-      background: var(--bg-panel);
-      border: 1px solid var(--rule-section);
-      border-radius: 24px;
-      padding: 26px 30px;
-    }
-
-    /* Prototype & Appendix Tab Panels */
-    .tab-panel { display: none; margin-top: 22px; }
-    .tab-panel.active { display: block; }
-
-    .filter-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 14px;
-    }
-
-    .filter-chip {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--rule-node);
-      color: var(--muted-nav);
-      background: var(--bg-paper);
-      transition: all 140ms ease;
-    }
-    .filter-chip:hover { color: var(--ink-primary); border-color: var(--ink-primary); }
-    .filter-chip.active { background: var(--ink-primary); color: #ffffff; border-color: var(--ink-primary); }
-
-    .inline-search {
-      border: 1px solid var(--rule-node);
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-family: var(--font-sans);
-      font-size: 12px;
-      width: 260px;
-      max-width: 100%;
-      outline: none;
-      color: var(--ink-primary);
-    }
-    .inline-search:focus { border-color: var(--accent-blue); }
-
-    /* Compact scrollable container for long prototype / log tables */
-    .bounded-scroll {
-      max-height: 460px;
-      overflow-y: auto;
-      border-top: 1px solid var(--rule-section);
-      border-bottom: 1px solid var(--rule-section);
-      margin-top: 14px;
-      padding-right: 6px;
-    }
-
-    /* Harbrook Simulator Sliders */
-    .sim-panel {
-      background: var(--bg-paper);
-      border: 1px solid var(--rule-section);
-      border-radius: 22px;
-      padding: 22px 26px;
-      display: grid;
-      grid-template-columns: 1fr 1fr 0.85fr;
-      gap: 24px;
-      align-items: center;
-    }
-    .sim-control label {
-      display: flex;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--muted-nav);
-      margin-bottom: 8px;
-    }
-    .sim-control label strong { color: var(--ink-primary); }
-    .sim-control input[type="range"] { width: 100%; accent-color: var(--ink-primary); }
-    .sim-result { text-align: right; }
-    .sim-result-num {
-      font-family: var(--font-serif);
-      font-size: 26px;
-      color: var(--ink-primary);
-      line-height: 1.15;
-    }
-    .sim-result-sub {
-      margin-top: 4px;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      color: var(--muted-nav);
-    }
-
-    /* Expandable Roadmap Breakdown */
-    .roadmap-head-row {
+    /* Expandable Roadmap */
+    #resultsShell .roadmap-head-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       margin-top: 22px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--rule-section);
     }
-
-    .roadmap-cols-hdr {
+    #resultsShell .roadmap-cols-hdr {
       display: grid;
       grid-template-columns: 112px minmax(0, 1fr) 136px 76px 24px;
       gap: 12px;
@@ -966,13 +513,9 @@
       padding: 10px 0;
       border-bottom: 1px solid var(--rule-section);
     }
-    .roadmap-cols-hdr span:nth-child(4) { text-align: right; }
-
-    details.roadmap-phase {
-      border-bottom: 1px solid var(--rule-table);
-    }
-
-    details.roadmap-phase summary {
+    #resultsShell .roadmap-cols-hdr span:nth-child(4) { text-align: right; }
+    #resultsShell details.roadmap-phase { border-bottom: 1px solid var(--rule-table); }
+    #resultsShell details.roadmap-phase summary {
       list-style: none;
       cursor: pointer;
       display: grid;
@@ -985,76 +528,24 @@
       color: var(--ink-primary);
       transition: background-color 140ms ease;
     }
-    details.roadmap-phase summary::-webkit-details-marker { display: none; }
-    details.roadmap-phase summary:hover { background: rgba(248, 246, 248, 0.7); }
-
-    .rm-window {
-      font-size: 12px;
-      color: var(--muted-lead);
-      white-space: nowrap;
-    }
-    .rm-days {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--ink-primary);
-      text-align: right;
-      white-space: nowrap;
-    }
-    .rm-chev {
-      font-family: var(--font-mono);
-      font-size: 14px;
-      color: var(--muted-nav);
-      text-align: right;
-      line-height: 18px;
-      transition: transform 180ms ease, color 150ms ease;
-    }
-    details.roadmap-phase[open] .rm-chev {
-      color: var(--ink-primary);
-      transform: rotate(45deg);
-    }
-
-    .rm-body {
-      padding: 4px 0 22px 124px;
-      display: grid;
-      gap: 14px;
-    }
-
-    .rm-work-item {
+    #resultsShell details.roadmap-phase summary::-webkit-details-marker { display: none; }
+    #resultsShell details.roadmap-phase summary:hover { background: rgba(248, 246, 248, 0.7); }
+    #resultsShell .rm-window { font-size: 12px; color: var(--muted-lead); white-space: nowrap; }
+    #resultsShell .rm-days { font-family: var(--font-mono); font-size: 12px; color: var(--ink-primary); text-align: right; white-space: nowrap; }
+    #resultsShell .rm-chev { font-family: var(--font-mono); font-size: 14px; color: var(--muted-nav); text-align: right; line-height: 18px; transition: transform 180ms ease; }
+    #resultsShell details.roadmap-phase[open] .rm-chev { color: var(--ink-primary); transform: rotate(45deg); }
+    #resultsShell .rm-body { padding: 4px 0 22px 124px; display: grid; gap: 14px; }
+    #resultsShell .rm-work-item {
       padding: 14px 16px;
       background: var(--bg-panel);
       border: 1px solid var(--rule-leak);
       border-radius: 14px;
     }
-
-    .rm-work-top {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 6px;
-    }
-    .rm-work-title {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink-primary);
-    }
-    .rm-work-est {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      color: var(--muted-nav);
-      white-space: nowrap;
-    }
-
-    .rm-work-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-top: 8px;
-      font-size: 12px;
-      line-height: 18px;
-      color: var(--ink-primary);
-    }
-    .rm-work-lbl {
+    #resultsShell .rm-work-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+    #resultsShell .rm-work-title { font-size: 13px; font-weight: 500; color: var(--ink-primary); }
+    #resultsShell .rm-work-est { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted-nav); white-space: nowrap; }
+    #resultsShell .rm-work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 8px; font-size: 12px; line-height: 18px; color: var(--ink-primary); }
+    #resultsShell .rm-work-lbl {
       display: block;
       font-family: var(--font-mono);
       font-size: 9.5px;
@@ -1064,44 +555,89 @@
       margin-bottom: 3px;
     }
 
-    /* Data Model Before/After Split */
-    .model-grid {
-      margin-top: 24px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-    .model-card {
+    /* Follow-On Box, Tabs, Filters, Simulator, Decision Log */
+    #resultsShell .followon-box {
+      margin-top: 44px;
       background: var(--bg-panel);
       border: 1px solid var(--rule-section);
-      border-radius: 22px;
-      padding: 20px 24px;
+      border-radius: 24px;
+      padding: 26px 30px;
     }
-    .model-card.after {
+    #resultsShell .pace-toggle {
+      margin-top: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg-footer);
+      padding: 4px;
+      border-radius: 25px;
+      flex-wrap: wrap;
+    }
+    #resultsShell .pace-btn {
+      font-size: 12px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      color: var(--muted-nav);
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+    #resultsShell .pace-btn.active { background: var(--ink-primary); color: #ffffff; }
+    #resultsShell .tab-panel { display: none; margin-top: 22px; }
+    #resultsShell .tab-panel.active { display: block; }
+    #resultsShell .filter-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    #resultsShell .filter-chip {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--rule-node);
+      color: var(--muted-nav);
       background: var(--bg-paper);
-      border-color: var(--rule-node);
     }
-    .model-flow {
-      margin: 12px 0 10px 0;
+    #resultsShell .filter-chip.active { background: var(--ink-primary); color: #ffffff; border-color: var(--ink-primary); }
+    #resultsShell .inline-search {
+      border: 1px solid var(--rule-node);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      width: 260px;
+      max-width: 100%;
+      outline: none;
+      color: var(--ink-primary);
+    }
+    #resultsShell .bounded-scroll {
+      max-height: 460px;
+      overflow-y: auto;
+      border-top: 1px solid var(--rule-section);
+      border-bottom: 1px solid var(--rule-section);
+      margin-top: 14px;
+      padding-right: 6px;
+    }
+    #resultsShell .sim-panel {
+      background: var(--bg-paper);
+      border: 1px solid var(--rule-section);
+      border-radius: 22px;
+      padding: 22px 26px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+    }
+    #resultsShell .sim-control label {
+      display: flex;
+      justify-content: space-between;
       font-family: var(--font-mono);
       font-size: 11px;
-      line-height: 18px;
-      color: var(--ink-primary);
-      padding: 10px 12px;
-      background: var(--bg-paper);
-      border: 1px solid var(--rule-leak);
-      border-radius: 10px;
+      color: var(--muted-nav);
+      margin-bottom: 8px;
     }
-    .model-card.after .model-flow {
-      background: var(--bg-panel);
-    }
-
-    /* Decision Log Accordion */
-    details.log-item {
-      border-bottom: 1px solid var(--rule-table);
-      padding: 12px 0;
-    }
-    details.log-item summary {
+    #resultsShell .sim-control label strong { color: var(--ink-primary); }
+    #resultsShell .sim-control input[type="range"] { width: 100%; accent-color: var(--ink-primary); }
+    #resultsShell .sim-result { text-align: right; }
+    #resultsShell .sim-result-num { font-family: var(--font-serif); font-size: 26px; color: var(--ink-primary); line-height: 1.15; }
+    #resultsShell .sim-result-sub { margin-top: 4px; font-family: var(--font-mono); font-size: 10.5px; color: var(--muted-nav); }
+    #resultsShell details.log-item { border-bottom: 1px solid var(--rule-table); padding: 12px 0; }
+    #resultsShell details.log-item summary {
       list-style: none;
       cursor: pointer;
       display: flex;
@@ -1111,69 +647,36 @@
       font-size: 13px;
       color: var(--ink-primary);
     }
-    details.log-item summary::-webkit-details-marker { display: none; }
-    details.log-item summary:hover { color: var(--accent-blue); }
-    .log-meta {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: var(--muted-nav);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .log-body {
-      margin-top: 10px;
-      padding-left: 16px;
-      border-left: 2px solid var(--rule-section);
-      font-size: 12.5px;
-      line-height: 19px;
-      color: var(--muted-lead);
-    }
+    #resultsShell details.log-item summary::-webkit-details-marker { display: none; }
+    #resultsShell .log-meta { font-family: var(--font-mono); font-size: 10px; color: var(--muted-nav); white-space: nowrap; flex-shrink: 0; }
+    #resultsShell .log-body { margin-top: 10px; padding-left: 16px; border-left: 2px solid var(--rule-section); font-size: 12.5px; line-height: 19px; color: var(--muted-lead); }
 
-    /* Footer */
-    .site-footer {
-      margin-top: 120px;
+    #resultsShell .ed-footer {
+      margin-top: 96px;
       background: var(--bg-footer);
-      padding: 48px 0 40px 0;
+      padding: 44px 0 38px 0;
     }
-
-    .footer-row {
+    #resultsShell .ed-footer-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 18px;
-      padding-bottom: 24px;
+      padding-bottom: 20px;
       border-bottom: 1px solid var(--rule-section);
     }
+    #resultsShell .ed-footer-brand { font-family: var(--font-serif); font-size: 20px; color: var(--ink-primary); }
+    #resultsShell .ed-footer-nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted-nav); }
+    #resultsShell .ed-footer-nav a:hover, #resultsShell .ed-footer-nav button:hover { color: var(--ink-primary); }
+    #resultsShell .colophon { margin-top: 18px; font-size: 11px; color: var(--muted-nav); }
 
-    .footer-brand {
-      font-family: var(--font-serif);
-      font-size: 20px;
-      color: var(--ink-primary);
-    }
-
-    .footer-nav {
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-      font-size: 12.5px;
-      color: var(--muted-nav);
-    }
-    .footer-nav a:hover, .footer-nav button:hover { color: var(--ink-primary); }
-
-    .colophon {
-      margin-top: 20px;
-      font-size: 11px;
-      color: var(--muted-nav);
-    }
-
-    /* Whisper-Quiet Hover Preview Popover */
+    /* Hover Preview Popover & Slide-Over Evidence Drawer */
     .cite-popover {
       position: fixed;
-      z-index: 95;
+      z-index: 260;
       max-width: 310px;
-      background: var(--bg-paper);
-      border: 1px solid var(--rule-node);
+      background: #ffffff;
+      border: 1px solid #dedde0;
       border-radius: 10px;
       padding: 12px 14px;
       box-shadow: 0 10px 28px rgba(22, 30, 38, 0.08);
@@ -1181,36 +684,14 @@
       opacity: 0;
       transform: translateY(4px);
       transition: opacity 140ms ease, transform 140ms ease;
+      font-family: 'Roboto', sans-serif;
     }
     .cite-popover.visible { opacity: 1; transform: translateY(0); }
-    .cite-popover-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 9.5px;
-      letter-spacing: 0.06em;
-      color: var(--muted-nav);
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-    .cite-popover-title {
-      font-family: var(--font-serif);
-      font-size: 13px;
-      line-height: 18px;
-      color: var(--ink-primary);
-      margin: 0 0 5px 0;
-    }
-    .cite-popover-body {
-      font-size: 11.5px;
-      line-height: 16px;
-      color: var(--muted-lead);
-      margin: 0 0 6px 0;
-    }
-    .cite-popover-hint {
-      font-family: var(--font-mono);
-      font-size: 9.5px;
-      color: var(--accent-blue);
-    }
+    .cite-popover-eyebrow { font-family: 'Roboto Mono', monospace; font-size: 9.5px; letter-spacing: 0.06em; color: #777; text-transform: uppercase; margin-bottom: 4px; }
+    .cite-popover-title { font-family: 'Libre Baskerville', Georgia, serif; font-size: 13px; line-height: 18px; color: #161e26; margin: 0 0 5px 0; }
+    .cite-popover-body { font-size: 11.5px; line-height: 16px; color: #6d6c6e; margin: 0 0 6px 0; }
+    .cite-popover-hint { font-family: 'Roboto Mono', monospace; font-size: 9.5px; color: #0075eb; }
 
-    /* Slide-Over Evidence Drawer */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -1218,10 +699,9 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 240ms ease;
-      z-index: 90;
+      z-index: 280;
     }
     .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
-
     .evidence-drawer {
       position: fixed;
       top: 0;
@@ -1229,273 +709,194 @@
       width: 400px;
       max-width: 92vw;
       height: 100vh;
-      background: var(--bg-paper);
+      background: #ffffff;
       border-top-left-radius: 18px;
       border-bottom-left-radius: 18px;
-      border-left: 1px solid var(--rule-section);
+      border-left: 1px solid #eeeeee;
       padding: 28px;
       display: flex;
       flex-direction: column;
       transform: translateX(100%);
       transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 100;
+      z-index: 290;
       overflow-y: auto;
+      font-family: 'Roboto', sans-serif;
     }
     .evidence-drawer.open { transform: translateX(0); }
-
-    .drawer-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--rule-evidence);
-    }
-    .drawer-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      color: var(--muted-nav);
-      text-transform: uppercase;
-    }
-    .drawer-close { font-size: 12px; color: var(--muted-nav); padding: 4px 8px; }
-    .drawer-close:hover { color: var(--ink-primary); }
-    .drawer-title {
-      font-family: var(--font-serif);
-      font-size: 19px;
-      font-weight: 400;
-      line-height: 26px;
-      color: var(--ink-primary);
-      margin: 20px 0 12px 0;
-    }
-    .drawer-body {
-      font-size: 13px;
-      line-height: 20px;
-      color: var(--ink-primary);
-      margin: 0 0 18px 0;
-    }
-    .drawer-meta {
-      padding: 14px 0;
-      border-top: 1px solid var(--rule-evidence);
-      border-bottom: 1px solid var(--rule-evidence);
-      font-size: 12px;
-      color: var(--muted-lead);
-      line-height: 18px;
-    }
-    .drawer-link {
-      display: inline-block;
-      margin-top: 14px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--accent-blue);
-    }
+    .drawer-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid #f3f3f3; }
+    .drawer-eyebrow { font-family: 'Roboto Mono', monospace; font-size: 10.5px; color: #777; text-transform: uppercase; }
+    .drawer-close { font-size: 12px; color: #777; padding: 4px 8px; border: none; background: none; cursor: pointer; }
+    .drawer-close:hover { color: #161e26; }
+    .drawer-title { font-family: 'Libre Baskerville', Georgia, serif; font-size: 19px; font-weight: 400; line-height: 26px; color: #161e26; margin: 20px 0 12px 0; }
+    .drawer-body { font-size: 13px; line-height: 20px; color: #161e26; margin: 0 0 18px 0; }
+    .drawer-meta { padding: 14px 0; border-top: 1px solid #f3f3f3; border-bottom: 1px solid #f3f3f3; font-size: 12px; color: #6d6c6e; line-height: 18px; }
+    .drawer-link { display: inline-block; margin-top: 14px; font-family: 'Roboto Mono', monospace; font-size: 11px; color: #0075eb; }
     .drawer-link:hover { text-decoration: underline; }
-    .drawer-nav {
-      margin-top: auto;
-      padding-top: 20px;
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--muted-nav);
-    }
-    .drawer-nav button:hover { color: var(--ink-primary); }
+    .drawer-nav { margin-top: auto; padding-top: 20px; display: flex; justify-content: space-between; font-size: 12px; color: #777; }
+    .drawer-nav button { border: none; background: none; color: inherit; cursor: pointer; font-family: inherit; }
+    .drawer-nav button:hover { color: #161e26; }
 
-    /* Loom Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(22, 30, 38, 0.36);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 110;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-card {
-      background: var(--bg-paper);
-      border-radius: 22px;
-      max-width: 620px;
-      width: 100%;
-      padding: 28px 30px;
-      box-shadow: 0 24px 60px rgba(22, 30, 38, 0.18);
-      max-height: 88vh;
-      overflow-y: auto;
-    }
-    .modal-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .modal-beat {
-      margin-top: 12px;
-      padding: 12px 14px;
-      background: var(--bg-panel);
-      border-radius: 12px;
-      font-size: 12.5px;
-      line-height: 19px;
-    }
-    .modal-beat strong { display: block; font-size: 12px; margin-bottom: 2px; color: var(--ink-primary); }
-
-    /* Responsive */
     @media (max-width: 980px) {
-      .welcome-grid,
-      .leak-matrix-frame,
-      .scenarios-grid,
-      .stat-strip,
-      .sim-panel,
-      .model-grid,
-      .rm-work-grid { grid-template-columns: 1fr; }
-      .calc-grid { grid-template-columns: repeat(2, 1fr); }
-      .sim-result { text-align: left; }
-      .search-box { display: none; }
-      .roadmap-cols-hdr { display: none; }
-      details.roadmap-phase summary {
-        grid-template-columns: 1fr auto;
-        gap: 6px 12px;
-      }
-      details.roadmap-phase summary .rm-window,
-      details.roadmap-phase summary .rm-days { text-align: left; }
-      .rm-body { padding-left: 0; }
+      #resultsShell .leak-matrix-frame,
+      #resultsShell .scenarios-grid,
+      #resultsShell .stat-strip,
+      #resultsShell .sim-panel,
+      #resultsShell .model-grid,
+      #resultsShell .rm-work-grid { grid-template-columns: 1fr; }
+      #resultsShell .calc-grid { grid-template-columns: repeat(2, 1fr); }
+      #resultsShell .sim-result { text-align: left; }
+      #resultsShell .roadmap-cols-hdr { display: none; }
+      #resultsShell details.roadmap-phase summary { grid-template-columns: 1fr auto; gap: 6px 12px; }
+      #resultsShell details.roadmap-phase summary .rm-window,
+      #resultsShell details.roadmap-phase summary .rm-days { text-align: left; }
+      #resultsShell .rm-body { padding-left: 0; }
     }
-
     @media (max-width: 760px) {
-      .site-header {
-        height: auto;
-        padding: 10px 16px;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-      .header-left {
-        width: 100%;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 8px;
-      }
-      .header-nav {
-        order: 3;
-        width: 100%;
-        margin-left: 0;
-        padding-top: 6px;
-        border-top: 1px solid var(--rule-header);
-        gap: 16px;
-      }
-      .header-right {
-        position: absolute;
-        top: 10px;
-        right: 16px;
-      }
-      .nav-link { font-size: 12px; }
-      .header-right .pill-btn { padding: 5px 11px; font-size: 11px; }
-      .hero-title { font-size: 26px; }
-      .section-heading { font-size: 22px; line-height: 29px; }
-      .column { max-width: calc(100% - 32px); }
-      .calculator-frame, .followon-box { padding: 20px; }
-      .leak-matrix-frame { padding: 16px; }
-      .editorial-section, .hero { scroll-margin-top: 96px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-      .hero-title, .hero-meta-block { opacity: 1 !important; transform: none !important; }
-      .route-path { stroke-dashoffset: 0 !important; }
+      #resultsShell .column { max-width: calc(100% - 32px); }
+      #resultsShell .section-heading { font-size: 22px; line-height: 29px; }
+      #resultsShell .calculator-frame, #resultsShell .followon-box { padding: 20px; }
+      #resultsShell .leak-matrix-frame { padding: 16px; }
     }
   </style>
 </head>
 <body>
-  <!-- Sticky Top Nav: Every section accessible right here -->
-  <header class="site-header">
-    <div class="header-left">
-      <a href="#welcome" class="brand-mark">keen.</a>
-      <nav class="header-nav" aria-label="Primary sections">
-        <a href="#welcome" class="nav-link active">Welcome</a>
-        <a href="#problem" class="nav-link">The Problem</a>
-        <a href="#plan" class="nav-link">The Plan</a>
-        <a href="#tradeoffs" class="nav-link">Trade-offs</a>
-        <a href="#prototype" class="nav-link">Prototype</a>
-        <a href="#appendix" class="nav-link">Appendix</a>
-      </nav>
-    </div>
-    <div class="header-right">
-      <div class="search-box">
-        <input type="text" id="pageSearch" placeholder="Jump to topic..." aria-label="Jump to topic" />
-      </div>
-      <button type="button" class="pill-btn pill-dark" id="openLoomBtn">Watch 3-Min Loom</button>
-    </div>
-  </header>
 
-  <main class="column">
-    <!-- ══════════════════ 1. WELCOME ══════════════════ -->
-    <section id="welcome" class="hero">
-      <div class="title-mask">
-        <h1 class="hero-title" id="heroTitle">Lead Intake Systems: Doubling Volume, Same Team</h1>
-      </div>
-      <div class="hero-meta-block">
-        <p class="hero-byline">Keenan Meyer · Senior Product Manager Case Study · October 1, 2026</p>
-        <p class="hero-summary">
-          Clever expects lead volume to roughly double next year without growing the lead-ingestion team. The core argument below is simple: the bottleneck isn’t how leads arrive—it’s what happens right after they arrive. Everything in this case study lives on one continuous page; use the top tabs to jump anywhere, and hover or click any small superscript number<button class="cite" data-cite="01">01</button> to inspect the underlying numbers, packet evidence, or assumptions.
-        </p>
+<!-- ══════════════════════════ NAV (CLEVER MIRROR · ALL SECTIONS ACCESSIBLE) ══════════════════════════ -->
+<header class="nav">
+  <a class="logo" href="#welcome" aria-label="keen. home">
+    <svg class="mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <rect width="36" height="36" rx="11" fill="#0075EB"/>
+      <path d="M12 10.5v15M12 18.2l7.6-7.2M15.8 15l6.8 10.5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="25.5" cy="11.5" r="3" fill="#00B373"/>
+    </svg>
+    <span class="wordmark">keen<span class="dot">.</span></span>
+  </a>
+  <nav class="nav-center" aria-label="Primary">
+    <a href="#welcome" class="active">Welcome</a>
+    <a href="#problem" data-open-results>The Problem</a>
+    <a href="#plan" data-open-results>The Plan</a>
+    <a href="#tradeoffs" data-open-results>Trade-offs</a>
+    <a href="#prototype" data-open-results>Prototype</a>
+    <a href="#appendix" data-open-results>Appendix</a>
+  </nav>
+  <div class="nav-right">
+    <button type="button" class="nav-loom-btn" id="navLoomBtn">Watch 3-Min Loom</button>
+  </div>
+  <button type="button" class="nav-mbtn" data-mbtn aria-expanded="false" aria-label="Menu">
+    <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    Menu
+  </button>
+</header>
 
-        <div class="welcome-grid">
-          <!-- Left: 3-Minute Loom Card -->
-          <div id="loomSlot">
-            <button type="button" class="loom-card" id="loomCardBtn" style="width:100%;">
-              <div class="loom-top">
-                <span class="loom-dot">3-Minute Walkthrough</span>
-                <span>03:00</span>
-              </div>
-              <div class="loom-center">
-                <span class="play-circle" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                </span>
-                <div>
-                  <h2 class="loom-title">The call I’m least sure of: Harbrook’s Oct 29 deadline</h2>
-                  <p class="loom-sub">Why shipping Harbrook safely in 19 business days—without triggering a Day-1 compliance breach—is the tightest bet in this plan.</p>
-                </div>
-              </div>
-              <div class="loom-foot">
-                <span>Click to read the 4-beat Loom walkthrough</span>
-                <span>Open Outline →</span>
-              </div>
-            </button>
+<div class="mmenu" data-mmenu>
+  <a href="#welcome">Welcome</a>
+  <a href="#trials">Systems Case Study</a>
+  <div class="msep"></div>
+  <a href="#problem" data-open-results>The Problem</a>
+  <a href="#plan" data-open-results>The Plan</a>
+  <a href="#tradeoffs" data-open-results>Trade-offs &amp; Roadmap</a>
+  <a href="#prototype" data-open-results>Working Prototype (45 Decisions)</a>
+  <a href="#appendix" data-open-results>Appendix &amp; Decision Log</a>
+</div>
+
+<!-- ══════════════════════════ CLEVER-MIRROR WELCOME HERO ══════════════════════════ -->
+<section class="hero" id="welcome" data-sect>
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <h1 class="greet rv"><span data-greet>Hi Clever team!</span> <span class="wave" aria-hidden="true">👋</span></h1>
+    <p class="hero-sub rv d1">Thanks for the challenge. <b>Here’s how I’d double Clever’s leads on the same team.</b></p>
+
+    <div class="vid studio rv d2" data-loom-slot role="button" tabindex="0" aria-label="Watch 3-minute Loom walkthrough or preview outline">
+      <div class="st-grid" aria-hidden="true"></div>
+      <div class="st-glow" aria-hidden="true"></div>
+      <div class="st-top">
+        <span class="st-pill"><span class="rec-dot"></span>Loom · K. Meyer</span>
+      </div>
+      <span class="play" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></svg>
+      </span>
+      <div class="st-cap">
+        <b>The call I’m least sure of: Harbrook’s Oct 29 deadline</b>
+        <span>Why Plan A ships Harbrook + Day-1 compliance fixes in 19 business days—and what triggers Plan B</span>
+      </div>
+      <div class="st-bar" aria-hidden="true">
+        <span class="st-time">0:00 / 3:00</span>
+        <span class="st-track"></span>
+        <span class="st-act">Preview script</span>
+      </div>
+    </div>
+    <p class="hero-note rv d3">Keenan Meyer · Senior Product Manager Candidate · October 1, 2026</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════ SYSTEMS CASE STUDY LAUNCH CARD (CLEVER MIRROR + STICKY NOTE) ══════════════════════════ -->
+<section class="section has-rec rec-systems single-systems" id="trials" data-sect>
+  <div class="section-hd tight">
+    <p class="kick rv"><span class="bar"></span>Case study submission</p>
+    <h2 class="th rv">Lead Intake Systems</h2>
+    <p class="lede sm rv d1">Standardize everything we control, translate high-value partners on our side, and protect Harbrook’s October 29 launch with zero Day-1 compliance risk.</p>
+  </div>
+
+  <div class="trial-grid has-rec single-track">
+    <div class="recflag">
+      <svg viewBox="0 0 1000 232" preserveAspectRatio="none" aria-hidden="true">
+        <path class="shaft" d="M840,112 C840,180 715,222 645,256"/>
+        <path class="head" d="M645,256 L675,254 M645,256 L657,229"/>
+      </svg>
+      <div class="note"><p class="txt">Click here to review the Systems case study results! Full proposal, expandable roadmap, live 44-lead prototype &amp; interactive data.</p></div>
+    </div>
+
+    <!-- SINGLE FOCAL SYSTEMS CARD: clicks open the full editorial results right beneath -->
+    <a class="tcard sys rec" id="systemsLaunchCard" data-track="systems" href="#problem" role="button" aria-expanded="false" aria-controls="resultsShell">
+      <div class="tc-bg" aria-hidden="true">
+        <span class="aura a1"></span><span class="aura a2"></span>
+        <svg class="tc-glyph doodle" viewBox="0 0 420 260" preserveAspectRatio="xMidYMid slice">
+          <g class="orbit" style="transform-origin:332px 104px" fill="none" stroke="#fff" stroke-opacity=".085" stroke-width="1.5" stroke-dasharray="3 11">
+            <circle cx="332" cy="104" r="118"/>
+          </g>
+          <g class="dd" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+            <path class="dd-a" d="M268,54 C308,47 358,48 396,56 C378,88 344,110 338,134 C337,146 338,152 337,160 C330,164 322,163 317,159 C317,150 318,144 316,132 C308,108 283,86 268,54"/>
+            <path class="dd-b" d="M290,34 c-2,6 0,10 -1,15"/>
+            <path class="dd-b" d="M336,26 c2,7 0,11 1,16"/>
+            <path class="dd-b" d="M380,36 c-2,5 1,9 0,14"/>
+            <path class="dd-b" d="M327,172 c-1,6 1,10 0,15"/>
+            <circle class="dd-b" cx="327" cy="198" r="6"/>
+            <circle class="dd-a" cx="38" cy="152" r="10"/>
+            <path class="dd-a" d="M52,145 C84,136 91,116 124,112"/>
+            <path class="dd-a" d="M53,152 C87,151 100,155 131,152"/>
+            <path class="dd-a" d="M52,159 C84,168 92,188 125,193"/>
+            <circle class="dd-b" cx="137" cy="110" r="5.5"/>
+            <circle class="dd-b" cx="144" cy="152" r="5.5"/>
+            <circle class="dd-b" cx="138" cy="195" r="5.5"/>
+          </g>
+        </svg>
+        <span class="sparkfield">
+          <span class="spark" style="left:34.5%;width:2px;height:2px;animation-duration:15s;animation-delay:-10.4s"></span>
+          <span class="spark" style="left:78.3%;width:4px;height:4px;animation-duration:14.2s;animation-delay:-9.3s"></span>
+          <span class="spark" style="left:24.9%;width:2px;height:2px;animation-duration:14.1s;animation-delay:-6.7s"></span>
+          <span class="spark" style="left:89.4%;width:2px;height:2px;animation-duration:21.2s;animation-delay:-9.3s"></span>
+          <span class="spark" style="left:55%;width:4px;height:4px;animation-duration:14.7s;animation-delay:-6.7s"></span>
+        </span>
+      </div>
+      <div class="tc-shake">
+        <div class="tc-mid"><h3>Systems</h3></div>
+        <div class="tc-foot">
+          <div>
+            <p>Fix Day-1 compliance &amp; data model blockers, hit Harbrook’s Oct 29 launch, and automate ongoing maintenance.</p>
+            <span class="tc-pill-state" id="systemsCardState">Click to open case study results ↓</span>
           </div>
-
-          <!-- Right: Single Focal Systems Card (jumps directly to #plan) -->
-          <a href="#plan" class="systems-card">
-            <div class="sys-card-top">
-              <span>Systems Case Study</span>
-              <span>Oct 29 Target</span>
-            </div>
-            <svg class="sys-card-graphic" viewBox="0 0 360 86" fill="none" aria-hidden="true">
-              <rect x="2" y="10" width="76" height="24" rx="7" fill="#ffffff" stroke="#dedde0"/>
-              <text x="12" y="25" font-family="Roboto Mono, monospace" font-size="8.5" fill="#181b1d">Harbrook</text>
-              <rect x="2" y="50" width="76" height="24" rx="7" fill="#ffffff" stroke="#dedde0"/>
-              <text x="12" y="65" font-family="Roboto Mono, monospace" font-size="8.5" fill="#777777">Partners</text>
-              <path d="M78 22 C106 22, 106 43, 134 43" stroke="#777777" stroke-width="1.2"/>
-              <path d="M78 62 C106 62, 106 43, 134 43" stroke="#777777" stroke-width="1.2"/>
-              <rect x="134" y="18" width="102" height="50" rx="10" fill="#181b1d"/>
-              <text x="148" y="40" font-family="Roboto Mono, monospace" font-size="8.5" fill="#ffffff">SHARED RULES</text>
-              <text x="148" y="54" font-family="Roboto Mono, monospace" font-size="7.5" fill="#9ca3af">Opt-out · Consent</text>
-              <path d="M236 43 C256 43, 256 22, 276 22" stroke="#777777" stroke-width="1.2"/>
-              <path d="M236 43 C256 43, 256 64, 276 64" stroke="#777777" stroke-width="1.2"/>
-              <rect x="276" y="10" width="82" height="24" rx="7" fill="#ffffff" stroke="#dedde0"/>
-              <circle cx="288" cy="22" r="3" fill="#00b373"/>
-              <text x="297" y="25" font-family="Roboto Mono, monospace" font-size="8.5" fill="#181b1d">Dialer</text>
-              <rect x="276" y="52" width="82" height="24" rx="7" fill="#ffffff" stroke="#dedde0"/>
-              <circle cx="288" cy="64" r="3" fill="#0075eb"/>
-              <text x="297" y="67" font-family="Roboto Mono, monospace" font-size="8.5" fill="#181b1d">Digital</text>
-            </svg>
-            <div>
-              <h2 class="sys-card-title">Lead Intake Systems Proposal</h2>
-              <p class="sys-card-desc">Plain-English diagnosis, prioritization plan, valuation framework, and working 44-lead prototype.</p>
-              <div class="sys-card-cta">Jump to The Plan →</div>
-            </div>
-          </a>
+          <span class="tc-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </div>
       </div>
-    </section>
+    </a>
+  </div>
+</section>
 
+<!-- ══════════════════════════ EXPANDABLE CASE STUDY RESULTS (CALM EDITORIAL FORMAT) ══════════════════════════ -->
+<div id="resultsShell" aria-hidden="true">
+  <main class="column">
     <!-- ══════════════════ 2. THE PROBLEM ══════════════════ -->
-    <section id="problem" class="editorial-section">
+    <section id="problem" class="editorial-section" data-sect>
       <p class="eyebrow">THE PROBLEM</p>
       <h2 class="section-heading">Why some customers aren’t called—and others are called too often</h2>
       <p class="lead-para">
@@ -1552,7 +953,7 @@
     </section>
 
     <!-- ══════════════════ 3. THE PLAN ══════════════════ -->
-    <section id="plan" class="editorial-section">
+    <section id="plan" class="editorial-section" data-sect>
       <p class="eyebrow">THE PLAN &amp; PRIORITIZATION</p>
       <h2 class="section-heading">Standardize what we control. Translate high-value partners on our side.</h2>
       <p class="lead-para">
@@ -1810,7 +1211,7 @@
     </section>
 
     <!-- ══════════════════ 4. TRADE-OFFS, TIMELINE & RISKS ══════════════════ -->
-    <section id="tradeoffs" class="editorial-section">
+    <section id="tradeoffs" class="editorial-section" data-sect>
       <p class="eyebrow">TRADE-OFFS, TIMELINE &amp; RISKS</p>
       <h2 class="section-heading">Why not ship pure Harbrook first—or fix everything first?</h2>
       <p class="lead-para">
@@ -2130,7 +1531,7 @@
     </section>
 
     <!-- ══════════════════ 5. WORKING PROTOTYPE (OPTIONAL DEEP DIVE) ══════════════════ -->
-    <section id="prototype" class="editorial-section">
+    <section id="prototype" class="editorial-section" data-sect>
       <p class="eyebrow">WORKING PROTOTYPE · LIVE PROOF</p>
       <h2 class="section-heading">44 real payloads run end-to-end through the proposed rules</h2>
       <p class="lead-para">
@@ -2249,7 +1650,7 @@
     </section>
 
     <!-- ══════════════════ 6. APPENDIX: DATA & DECISION LOG (OPTIONAL REFERENCE) ══════════════════ -->
-    <section id="appendix" class="editorial-section">
+    <section id="appendix" class="editorial-section" data-sect>
       <p class="eyebrow">APPENDIX · OPTIONAL REFERENCE</p>
       <h2 class="section-heading">Supporting data, Harbrook simulator &amp; full thinking trail</h2>
       <p class="lead-para">
@@ -2327,13 +1728,12 @@
     </section>
   </main>
 
-  <!-- Minimal Footer -->
-  <footer class="site-footer">
+  <footer class="ed-footer">
     <div class="column">
-      <div class="footer-row">
-        <span class="footer-brand">keen.</span>
-        <div class="footer-nav">
-          <a href="#welcome">Welcome</a>
+      <div class="ed-footer-row">
+        <span class="ed-footer-brand">keen.</span>
+        <div class="ed-footer-nav">
+          <a href="#welcome">Back to Top ↑</a>
           <a href="#problem">The Problem</a>
           <a href="#plan">The Plan</a>
           <a href="#tradeoffs">Trade-offs</a>
@@ -2345,88 +1745,139 @@
       <p class="colophon">© 2026 Keenan Meyer — Senior Product Manager Case Study · Built on the Oct 1, 2026 packet (Jul–Sep incident log + 44 payloads)</p>
     </div>
   </footer>
+</div>
 
-  <!-- Hover Preview Popover -->
-  <div class="cite-popover" id="citePopover" role="tooltip" aria-hidden="true">
-    <div class="cite-popover-eyebrow" id="popoverNum">CITATION 01</div>
-    <p class="cite-popover-title" id="popoverTitle"></p>
-    <p class="cite-popover-body" id="popoverBody"></p>
-    <span class="cite-popover-hint">Click to inspect full evidence →</span>
+<!-- Whisper-Quiet Hover Preview Popover -->
+<div class="cite-popover" id="citePopover" role="tooltip" aria-hidden="true">
+  <div class="cite-popover-eyebrow" id="popoverNum">CITATION 01</div>
+  <p class="cite-popover-title" id="popoverTitle"></p>
+  <p class="cite-popover-body" id="popoverBody"></p>
+  <span class="cite-popover-hint">Click to inspect full evidence →</span>
+</div>
+
+<!-- Slide-Over Evidence Drawer -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="evidence-drawer" id="evidenceDrawer" aria-hidden="true" aria-label="Evidence Drawer">
+  <div class="drawer-top">
+    <span class="drawer-eyebrow" id="drawerCiteNum">CITATION 01</span>
+    <button type="button" class="drawer-close" id="drawerClose">Close ✕</button>
   </div>
+  <h3 class="drawer-title" id="drawerTitle">Evidence</h3>
+  <p class="drawer-body" id="drawerBody"></p>
+  <div class="drawer-meta" id="drawerMeta"></div>
+  <a class="drawer-link" id="drawerLink" href="#prototype" style="display:none;">Inspect below →</a>
+  <div class="drawer-nav">
+    <button type="button" id="drawerPrev">← Previous</button>
+    <button type="button" id="drawerNext">Next →</button>
+  </div>
+</aside>
 
-  <!-- Evidence Drawer -->
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <aside class="evidence-drawer" id="evidenceDrawer" aria-hidden="true" aria-label="Evidence Drawer">
-    <div class="drawer-top">
-      <span class="drawer-eyebrow" id="drawerCiteNum">CITATION 01</span>
-      <button type="button" class="drawer-close" id="drawerClose">Close ✕</button>
+<!-- ══════════════════════════ LOOM OUTLINE MODAL ══════════════════════════ -->
+<div class="modal" id="loomModal" role="dialog" aria-modal="true" aria-labelledby="loomTitle">
+  <div class="modal-box wide">
+    <button type="button" class="modal-close" data-modal-close aria-label="Close">&times;</button>
+    <div class="ic" style="margin:0 0 14px">
+      <svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg>
     </div>
-    <h3 class="drawer-title" id="drawerTitle">Evidence</h3>
-    <p class="drawer-body" id="drawerBody"></p>
-    <div class="drawer-meta" id="drawerMeta"></div>
-    <a class="drawer-link" id="drawerLink" href="#prototype" style="display:none;">Inspect below →</a>
-    <div class="drawer-nav">
-      <button type="button" id="drawerPrev">← Previous</button>
-      <button type="button" id="drawerNext">Next →</button>
+    <h3 id="loomTitle" style="margin:0">3-Minute Loom · The Decision I’m Least Sure Of</h3>
+    <p style="margin-top:8px">Topic: <strong>Shipping Harbrook + Day-1 compliance fixes inside 19 business days (Plan A → Live Thu, Oct 29).</strong></p>
+    <div class="mbeats">
+      <div class="mbeat">
+        <b>0:00 – 0:30 · The Decision</b>
+        <span>Ship “Minimum Safe Harbrook” by Oct 29: ONLY the true Day-1 blockers (phone + email opt-outs, per-channel consent where our opt-out wins, raw retry log, and Harbrook’s webhooks)—using partner wait windows to pull shared updates forward, and fast-following duplicate linking right after launch.</span>
+      </div>
+      <div class="mbeat">
+        <b>0:30 – 1:30 · Why I Made It</b>
+        <span>Pure Harbrook first breaches TCPA on the second test referral (Keisha Grant texted over opt-out) and wastes time on throwaway code. Fixing every downstream leak first misses Oct 29. Plan A (Minimum Safe Harbrook: ~8d Day-1 compliance &amp; Stage-1 lead core + ~10–11d Harbrook) keeps Day 1 compliant and lands cleanly on Thursday, Oct 29.</span>
+      </div>
+      <div class="mbeat">
+        <b>1:30 – 2:15 · Why I’m Still Unsure</b>
+        <span>Even trimmed to ~18–19 eng-days inside 19 business days, buffer is tight: Harbrook is bespoke (borrower + co-borrower + loan officer, follow-up events, 2 deals / 1 fee), and a typical partner build already runs ~2 focused weeks. Any unexpected outage or late sandbox access puts Oct 29 under pressure.</span>
+      </div>
+      <div class="mbeat">
+        <b>2:15 – 3:00 · What Would Change My Mind</b>
+        <span>Two gates: Dev’s real estimate for Harbrook’s bespoke logic on Day 1, and our Friday Oct 16 checkpoint. If Harbrook runs over ~10–11 days or incidents eat capacity, trigger Plan B (2–3 week contractor or temporary extra engineer) so Oct 29 still holds—Day-1 opt-out and consent fixes never slip.</span>
+      </div>
     </div>
-  </aside>
-
-  <!-- 3-Minute Loom Modal -->
-  <div class="modal-backdrop" id="loomModal" role="dialog" aria-modal="true" aria-labelledby="loomModalTitle">
-    <div class="modal-card">
-      <div class="modal-head">
-        <div>
-          <p class="eyebrow">3-MINUTE LOOM · THE DECISION I’M LEAST SURE OF</p>
-          <h3 id="loomModalTitle" class="sub-heading" style="margin-top:8px;">Shipping Harbrook + Day-1 compliance fixes in 19 business days</h3>
-        </div>
-        <button type="button" class="drawer-close" id="closeLoomModal">Close ✕</button>
-      </div>
-      <p class="body-para" style="margin-top:12px;">
-        Clever confirmed a typical custom integration takes ~2 focused weeks (longer when bespoke), and most engineering time goes to maintenance or other work. That makes Harbrook’s Oct 29 deadline—not maintenance vs. build—the tightest bet in this plan.
-      </p>
-      <div class="modal-beat">
-        <strong>0:00 – 0:30 · The Decision</strong>
-        Ship “Minimum Safe Harbrook” by Oct 29: ONLY the true Day-1 blockers (phone + email opt-outs, per-channel consent where our opt-out wins, raw retry log, and Harbrook’s webhooks)—using partner wait windows to pull shared updates forward, and fast-following duplicate linking right after launch.
-      </div>
-      <div class="modal-beat">
-        <strong>0:30 – 1:30 · Why I Made It</strong>
-        Pure Harbrook first breaches TCPA on the second test referral (Keisha Grant texted over opt-out) and wastes time on throwaway code. Fixing every downstream leak first misses Oct 29. Plan A (Minimum Safe Harbrook: ~8d Day-1 compliance &amp; Stage-1 lead core + ~10–11d Harbrook) keeps Day 1 compliant and lands cleanly on Thursday, Oct 29.
-      </div>
-      <div class="modal-beat">
-        <strong>1:30 – 2:15 · Why I’m Still Unsure</strong>
-        Even trimmed to ~18–19 eng-days inside 19 business days, buffer is tight: Harbrook is bespoke (borrower + co-borrower + loan officer, follow-up events, 2 deals / 1 fee), and a typical partner build already runs ~2 focused weeks. Any unexpected outage or late sandbox access puts Oct 29 under pressure.
-      </div>
-      <div class="modal-beat">
-        <strong>2:15 – 3:00 · What Would Change My Mind</strong>
-        Two gates: Dev’s real estimate for Harbrook’s bespoke logic on Day 1, and our Friday Oct 16 checkpoint. If Harbrook runs over ~10–11 days or incidents eat capacity, trigger Plan B (2–3 week contractor or temporary extra engineer) so Oct 29 still holds—Day-1 opt-out and consent fixes never slip.
-      </div>
+    <p style="margin-top:16px;font-size:12.5px">To swap in the recorded video, paste your Loom embed URL into <code>LOOM_EMBED_URL</code> at the top of <code>assets/site.js</code>.</p>
+    <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">
+      <button type="button" class="btn" id="modalJumpPlan" style="margin-top:0">Open Case Study Results</button>
+      <button type="button" class="btn ghost" data-modal-close style="margin-top:0">Close</button>
     </div>
   </div>
+</div>
 
-  <!-- Data Bundles (prototype decisions/alerts + 56-entry thinking log) -->
-  <script src="assets/data.js"></script>
-  <script src="assets/thinking-data.js"></script>
-  <script>
-    (function () {
-      // Optional: paste Loom embed URL here (e.g. "https://www.loom.com/embed/...") to replace the preview card automatically
-      const LOOM_EMBED_URL = "";
+<script src="assets/site.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/thinking-data.js"></script>
+<script>
+  (function () {
+    // 0. Click-to-open reveal for #resultsShell (triggered by Systems card, top-nav tabs, or URL hash)
+    const resultsShell = document.getElementById("resultsShell");
+    const systemsCard = document.getElementById("systemsLaunchCard");
+    const systemsState = document.getElementById("systemsCardState");
+    const resultHashes = new Set(["#problem", "#plan", "#tradeoffs", "#prototype", "#appendix", "#follow-on"]);
 
-      if (LOOM_EMBED_URL) {
-        const slot = document.getElementById("loomSlot");
-        if (slot) {
-          slot.innerHTML = `<div class="loom-embed-wrap"><iframe src="${LOOM_EMBED_URL}" allowfullscreen></iframe></div>`;
+    function openResultsAndScroll(targetHash) {
+      const wasOpen = resultsShell.classList.contains("is-open");
+      if (!wasOpen) {
+        resultsShell.classList.add("is-open");
+        resultsShell.setAttribute("aria-hidden", "false");
+        if (systemsCard) {
+          systemsCard.classList.add("is-opened");
+          systemsCard.setAttribute("aria-expanded", "true");
+        }
+        if (systemsState) systemsState.textContent = "Case study results open below ↓";
+      }
+      if (targetHash) {
+        const targetEl = document.querySelector(targetHash);
+        if (targetEl) {
+          requestAnimationFrame(() => {
+            targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
         }
       }
+    }
 
-      // Personalize greeting cleanly if ?name= is present
-      const params = new URLSearchParams(window.location.search);
-      const guest = params.get("name");
-      if (guest) {
-        const byline = document.querySelector(".hero-byline");
-        if (byline) byline.textContent = `Prepared for ${guest} · Keenan Meyer · Senior Product Manager Case Study · October 1, 2026`;
-      }
+    if (systemsCard) {
+      systemsCard.addEventListener("click", (e) => {
+        e.preventDefault();
+        openResultsAndScroll("#problem");
+      });
+    }
 
-      // 1. Plain-English Inline Citations (01–30) with exact underlying evidence & assumptions
+    document.querySelectorAll("[data-open-results]").forEach((a) => {
+      a.addEventListener("click", (e) => {
+        const hash = a.getAttribute("href");
+        if (hash && hash.startsWith("#")) {
+          e.preventDefault();
+          openResultsAndScroll(hash);
+        }
+      });
+    });
+
+    const navLoomBtn = document.getElementById("navLoomBtn");
+    if (navLoomBtn) {
+      navLoomBtn.addEventListener("click", () => {
+        const modal = document.getElementById("loomModal");
+        if (modal) modal.classList.add("open");
+      });
+    }
+    const modalJumpPlan = document.getElementById("modalJumpPlan");
+    if (modalJumpPlan) {
+      modalJumpPlan.addEventListener("click", () => {
+        const modal = document.getElementById("loomModal");
+        if (modal) modal.classList.remove("open");
+        openResultsAndScroll("#plan");
+      });
+    }
+
+    // Auto-open if landing directly on a case-study hash (e.g. from systems.html / pipeline.html / thinking.html redirects)
+    if (window.location.hash && resultHashes.has(window.location.hash)) {
+      openResultsAndScroll(window.location.hash);
+    }
+
+    // 1. Plain-English Inline Citations(01–30) with exact underlying evidence & assumptions
       const citations = {
         "01": { title: "How Inline Citations Work", body: "Every superscript number links a headline claim to its underlying packet evidence, calculation, or stated assumption—so the main narrative stays fast to read while every detail remains verifiable.", meta: "Basis: Oct 1, 2026 packet · 5 partners + Clever web + Harbrook test batch", link: "#appendix", linkLabel: "Browse full 56-entry decision log ↓" },
         "02": { title: "Current Shared-Layer Gaps", body: "Today’s intake has no lead record before customer/deal creation, matches on email only, overwrites phone numbers on new submissions, silently drops duplicates within 180 days, and keeps raw payloads for only 2 of 7 sources (30 days).", meta: "Source: Packet Current State · findings.md §A", link: "#prototype", linkLabel: "Inspect 44-payload prototype ↓" },
@@ -2552,17 +2003,6 @@
         let n = parseInt(currentCite, 10) + 1;
         openCite(n > totalCites ? 1 : n, null);
       });
-
-      // 2. Loom Modal
-      const loomModal = document.getElementById("loomModal");
-      function openLoom() { loomModal.classList.add("open"); }
-      function closeLoom() { loomModal.classList.remove("open"); }
-      document.getElementById("openLoomBtn").addEventListener("click", openLoom);
-      const loomCardBtn = document.getElementById("loomCardBtn");
-      if (loomCardBtn) loomCardBtn.addEventListener("click", openLoom);
-      document.getElementById("closeLoomModal").addEventListener("click", closeLoom);
-      loomModal.addEventListener("click", (e) => { if (e.target === loomModal) closeLoom(); });
-      document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeDrawer(); closeLoom(); } });
 
       // 3. Partner Valuation Calculator
       const leadsIn = document.getElementById("calcLeads");
@@ -2784,47 +2224,7 @@
       });
       if (logSearch) logSearch.addEventListener("input", renderLog);
       renderLog();
-
-      // 9. Active Scroll-Spy on Top Nav Tabs + Diagram Animation
-      const sectionIds = ["welcome", "problem", "plan", "tradeoffs", "prototype", "appendix"];
-      const navLinks = Array.from(document.querySelectorAll(".header-nav .nav-link"));
-
-      const spy = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.id;
-            navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${id}`));
-          }
-        });
-      }, { rootMargin: "-25% 0px -65% 0px" });
-
-      sectionIds.forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) spy.observe(el);
-      });
-
-      const arch = document.getElementById("archDiagram");
-      if (arch) {
-        new IntersectionObserver((entries) => {
-          entries.forEach((e) => { if (e.isIntersecting) arch.classList.add("in-view"); });
-        }, { threshold: 0.15 }).observe(arch);
-      }
-
-      // 10. Search Jump
-      const pageSearch = document.getElementById("pageSearch");
-      pageSearch.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") {
-          const q = pageSearch.value.trim().toLowerCase();
-          if (!q) return;
-          for (const sec of document.querySelectorAll("section, .calculator-frame, .followon-box")) {
-            if (sec.textContent.toLowerCase().includes(q)) {
-              sec.scrollIntoView({ behavior: "smooth", block: "start" });
-              break;
-            }
-          }
-        }
-      });
-    })();
-  </script>
+  })();
+</script>
 </body>
 </html>
