@@ -214,27 +214,36 @@
       color: var(--muted-lead);
     }
 
-    /* Quiet superscript citations */
+    /* Clickable blue superscript citations */
     #resultsShell .cite {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 500;
+      font-size: 9.5px;
+      font-weight: 600;
       line-height: 1;
-      color: var(--muted-cite);
+      color: var(--accent-blue);
       vertical-align: super;
       margin-left: 2px;
-      padding: 1px 3px;
+      padding: 2px 5px;
       border-radius: 999px;
-      background: transparent;
-      border: none;
+      background: rgba(0, 117, 235, 0.08);
+      border: 1px solid rgba(0, 117, 235, 0.2);
       cursor: pointer;
-      transition: color 150ms ease, box-shadow 150ms ease;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, transform 120ms ease;
     }
-    #resultsShell .cite:hover { color: var(--accent-blue); background: rgba(0, 117, 235, 0.06); }
-    #resultsShell .cite.active-ring { color: var(--ink-primary); box-shadow: 0 0 0 1px var(--ink-primary); }
+    #resultsShell .cite:hover {
+      color: #ffffff;
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      transform: translateY(-1px);
+    }
+    #resultsShell .cite.active-ring {
+      color: #ffffff;
+      background: #161e26;
+      border-color: #161e26;
+    }
 
     /* Problem Matrix (4-Group Holistic Audit) */
     #resultsShell .leak-matrix-frame {
@@ -1020,14 +1029,14 @@
       position: fixed;
       top: 0;
       right: 0;
-      width: 400px;
-      max-width: 92vw;
+      width: 470px;
+      max-width: 94vw;
       height: 100vh;
       background: #ffffff;
       border-top-left-radius: 18px;
       border-bottom-left-radius: 18px;
       border-left: 1px solid #eeeeee;
-      padding: 28px;
+      padding: 26px 28px;
       display: flex;
       flex-direction: column;
       transform: translateX(100%);
@@ -1038,15 +1047,32 @@
     }
     .evidence-drawer.open { transform: translateX(0); }
     .drawer-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid #f3f3f3; }
-    .drawer-eyebrow { font-family: 'Roboto Mono', monospace; font-size: 10.5px; color: #777; text-transform: uppercase; }
+    .drawer-eyebrow { font-family: 'Roboto Mono', monospace; font-size: 10.5px; color: #0075eb; font-weight: 500; text-transform: uppercase; }
     .drawer-close { font-size: 12px; color: #777; padding: 4px 8px; border: none; background: none; cursor: pointer; }
     .drawer-close:hover { color: #161e26; }
-    .drawer-title { font-family: 'Libre Baskerville', Georgia, serif; font-size: 19px; font-weight: 400; line-height: 26px; color: #161e26; margin: 20px 0 12px 0; }
-    .drawer-body { font-size: 13px; line-height: 20px; color: #161e26; margin: 0 0 18px 0; }
-    .drawer-meta { padding: 14px 0; border-top: 1px solid #f3f3f3; border-bottom: 1px solid #f3f3f3; font-size: 12px; color: #6d6c6e; line-height: 18px; }
+    .drawer-title { font-family: 'Libre Baskerville', Georgia, serif; font-size: 19px; font-weight: 400; line-height: 26px; color: #161e26; margin: 18px 0 10px 0; }
+    .drawer-body { font-size: 13px; line-height: 20px; color: #161e26; margin: 0 0 14px 0; }
+    .drawer-rich { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+    .dr-card { background: #f8f6f8; border: 1px solid #eceaef; border-radius: 12px; padding: 12px 14px; }
+    .dr-lbl { font-family: 'Roboto Mono', monospace; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.55px; color: #6d6c6e; margin-bottom: 8px; display: block; }
+    .dr-math { font-family: 'Roboto Mono', monospace; font-size: 11px; line-height: 17px; color: #161e26; margin: 0; white-space: pre-line; }
+    .dr-bars { display: flex; flex-direction: column; gap: 8px; }
+    .dr-bar-row { display: flex; flex-direction: column; gap: 3px; }
+    .dr-bar-head { display: flex; justify-content: space-between; font-size: 11.5px; color: #161e26; gap: 8px; }
+    .dr-bar-val { font-family: 'Roboto Mono', monospace; font-size: 11px; font-weight: 500; white-space: nowrap; }
+    .dr-bar-track { height: 7px; background: #e8e6eb; border-radius: 999px; overflow: hidden; }
+    .dr-bar-fill { height: 100%; border-radius: 999px; background: #0075eb; }
+    .dr-bar-fill.green { background: #00b373; }
+    .dr-bar-fill.orange { background: #ff8a00; }
+    .dr-bar-fill.red { background: #dc2626; }
+    .dr-list { margin: 0; padding-left: 16px; font-size: 12px; line-height: 18px; color: #161e26; display: flex; flex-direction: column; gap: 6px; }
+    .dr-quote { border-left: 2.5px solid #0075eb; padding-left: 11px; font-size: 12px; line-height: 18px; color: #3a4450; font-style: italic; margin: 0; }
+    .dr-quote + .dr-quote { margin-top: 8px; }
+    .dr-quote strong { font-style: normal; color: #161e26; }
+    .drawer-meta { padding: 12px 0; border-top: 1px solid #f3f3f3; border-bottom: 1px solid #f3f3f3; font-size: 11.5px; color: #6d6c6e; line-height: 17px; }
     .drawer-link { display: inline-block; margin-top: 14px; font-family: 'Roboto Mono', monospace; font-size: 11px; color: #0075eb; }
     .drawer-link:hover { text-decoration: underline; }
-    .drawer-nav { margin-top: auto; padding-top: 20px; display: flex; justify-content: space-between; font-size: 12px; color: #777; }
+    .drawer-nav { margin-top: auto; padding-top: 18px; display: flex; justify-content: space-between; font-size: 12px; color: #777; }
     .drawer-nav button { border: none; background: none; color: inherit; cursor: pointer; font-family: inherit; }
     .drawer-nav button:hover { color: #161e26; }
 
@@ -1218,29 +1244,14 @@
         <div class="reframe-card">
           <div class="scenario-kicker">What Clever Gave Us · The Original Problem</div>
           <p class="scenario-body" style="margin-top:6px;">
-            Lead volume is projected to roughly <strong>double next year</strong> while the lead-ingestion team stays fixed at <strong>1 engineer and ~2 hours/week of Operations</strong>.<button class="cite" data-cite="05">05</button> At the same time, a major lender partner (<strong>Harbrook Home Loans</strong>) wants to go live by <strong>October 29</strong>, and the last 90 days surfaced recurring intake failures: silent outages, dropped leads, duplicate calls, and two TCPA compliance breaches.
+            Lead volume is projected to roughly <strong>double next year</strong> while the lead-ingestion team stays fixed at <strong>1 engineer and ~2 hours/week of Operations</strong>,<button class="cite" data-cite="05">05</button> and a major new lender (<strong>Harbrook Home Loans</strong>) is signed to go live by <strong>October 29</strong>. Inside Clever, <strong>Partnerships and Engineering disagree on the path forward</strong>: Engineering asked to pressure-test whether partners should conform to a standard lead endpoint instead of building more custom integrations, while Partnerships warned Harbrook sends one format to 30+ referral partners and won’t change quickly—with two more lenders and a referral network right behind them.<button class="cite" data-cite="09">09</button>
           </p>
         </div>
         <div class="reframe-card thesis">
           <div class="scenario-kicker" style="color:var(--accent-green);">The Reframe · Core Position</div>
           <p class="scenario-body" style="margin-top:6px;">
-            <strong>Put the idea that all partners will conform to a standard endpoint to bed.</strong> High-value partners like Harbrook send one format to 30+ referral partners for a flat $150 fee—they won’t build to Clever’s spec, and waiting on another company’s roadmap stalls growth.<button class="cite" data-cite="09">09</button> Prioritizing custom integrations for high-value, high-converting partners is the <em>best</em> use of our engineer’s time. The real bottleneck is broken shared handling <em>after</em> leads arrive and silent maintenance work that steals engineering capacity.<button class="cite" data-cite="02">02</button>
+            <strong>Put the idea that all partners will conform to a standard endpoint to bed.</strong> High-value partners like Harbrook send one format to 30+ referral partners for a flat $150 fee—they won’t build to Clever’s spec, and <strong>we never want to be beholden to another company’s roadmap</strong>.<button class="cite" data-cite="09">09</button> Prioritizing custom integrations for high-value, high-converting partners is the <em>best</em> use of our engineer’s time. The real bottleneck is broken shared handling <em>after</em> leads arrive and silent maintenance work that steals engineering capacity<button class="cite" data-cite="02">02</button>—compounded by having <strong>no clear framework for deciding when a custom integration is worth building, or how to prioritize when multiple partners compete for the same engineer at once</strong>.<button class="cite" data-cite="17">17</button>
           </p>
-        </div>
-      </div>
-
-      <div class="stat-strip">
-        <div>
-          <div class="stat-num">~$45k / mo</div>
-          <div class="stat-label">Recoverable revenue from fixing today’s intake bugs (~$90k/mo at 2× volume).<button class="cite" data-cite="03">03</button></div>
-        </div>
-        <div>
-          <div class="stat-num">2 compliance breaches</div>
-          <div class="stat-label">In 90 days—an opted-out customer texted and implied-consent leads autodialed—with per-message legal risk.<button class="cite" data-cite="04">04</button></div>
-        </div>
-        <div>
-          <div class="stat-num">~2 weeks / build</div>
-          <div class="stat-label">Typical custom partner integration today—while the majority of engineering time is spent on maintenance and other work.<button class="cite" data-cite="21">21</button></div>
         </div>
       </div>
 
@@ -1252,23 +1263,23 @@
             <span class="quadrant-count">Legal risk <button class="cite" data-cite="07">07</button></span>
           </div>
           <ul class="quadrant-list">
-            <li><strong>Email-only opt-out hole (Aug 12 / Owen Pruitt):</strong> Opted-out customer returned via Keyrock under a new email and same phone—called &amp; texted anyway.</li>
-            <li><strong>Standard API lacks consent (Sep 15 Brightside):</strong> Implied-consent leads were autodialed because Clever’s own standard endpoint has no consent field.</li>
-            <li><strong>Partner consent overrides Clever opt-out:</strong> Harbrook test co-borrower Keisha Grant sends <code>text: true</code> despite an existing Clever text opt-out.</li>
-            <li><strong>Uncompliant Clever landing pages (Sep 22):</strong> Owned forms like <code>cash-offer-v3</code> shipped with no consent field or email.</li>
+            <li><strong>Email-only opt-out hole (Aug 12 / Owen Pruitt):</strong> Opted-out customer returned via Keyrock under a new email and same phone—called &amp; texted anyway.<button class="cite" data-cite="04">04</button></li>
+            <li><strong>Standard API lacks consent (Sep 15 Brightside):</strong> Implied-consent leads were autodialed because Clever’s own standard endpoint has no consent field.<button class="cite" data-cite="04">04</button></li>
+            <li><strong>Partner consent overrides Clever opt-out:</strong> Harbrook test co-borrower Keisha Grant sends <code>text: true</code> despite an existing Clever text opt-out.<button class="cite" data-cite="12">12</button></li>
+            <li><strong>Uncompliant Clever landing pages (Sep 22):</strong> Owned forms like <code>cash-offer-v3</code> shipped with no consent field or email.<button class="cite" data-cite="06">06</button></li>
           </ul>
         </div>
 
         <div class="quadrant">
           <div class="quadrant-header">
             <span>2. Silent Drops &amp; Missed Revenue</span>
-            <span class="quadrant-count">~$45k/mo <button class="cite" data-cite="06">06</button></span>
+            <span class="quadrant-count">~$45k/mo <button class="cite" data-cite="03">03</button></span>
           </div>
           <ul class="quadrant-list">
-            <li><strong>Status updates dropped as duplicates (Jul 22 NestQuote):</strong> ~340 “touring” and “pre-approved” re-sends vanished from the dialer (~$32k/mo).</li>
-            <li><strong>No-phone leads untouched for ~3 weeks (Sep 2 MoveMate):</strong> 112 email-only leads never entered the dialer and sat unseen (~$7k/mo).</li>
-            <li><strong>Silent partner field rename (Sep 8 HomeBase):</strong> Partner renamed <code>phone</code> → <code>phone_number</code>; ~130 leads failed for 3 days unnoticed (~$6k/mo).</li>
-            <li><strong>Returning customers dropped (Monica Reyes):</strong> Lost deal 171 days prior triggered a silent duplicate drop despite ~2× repeat conversion.</li>
+            <li><strong>Status updates dropped as duplicates (Jul 22 NestQuote):</strong> ~340 “touring” and “pre-approved” re-sends in 2 weeks vanished from the dialer (~$32k/mo).<button class="cite" data-cite="03">03</button></li>
+            <li><strong>No-phone leads untouched ~18 days (Sep 2 MoveMate):</strong> 112 email-only leads from mid-Aug to Sep 2 never entered the dialer (~$7k/mo).<button class="cite" data-cite="03">03</button></li>
+            <li><strong>Silent partner field rename (Sep 8 HomeBase):</strong> Partner renamed <code>phone</code> → <code>phone_number</code>; ~130 leads failed over ~3.3 days (Sat–Tue) unnoticed (~$6k/mo).<button class="cite" data-cite="03">03</button></li>
+            <li><strong>Returning customers dropped (Monica Reyes):</strong> Lost deal 170 days prior triggered a silent duplicate drop despite ~2× repeat conversion.<button class="cite" data-cite="06">06</button></li>
           </ul>
         </div>
 
@@ -1278,10 +1289,10 @@
             <span class="quadrant-count">Structural <button class="cite" data-cite="02">02</button></span>
           </div>
           <ul class="quadrant-list">
-            <li><strong>No separate Lead record:</strong> Every submission immediately overwrites 1 customer email/phone (Sam Cho) and creates 1 deal with no intake audit trail.</li>
-            <li><strong>Broken multi-person &amp; multi-deal referrals:</strong> Harbrook sends borrower, co-borrower, and loan officer (who must never be dialed), plus 2 deals under 1 flat $150 fee.</li>
-            <li><strong>Active deals called &amp; paid twice (Ruth Abernathy):</strong> 196-day active Brightside deal cleared the 180-day dup window—HomeBase triggered a second call and fee.</li>
-            <li><strong>Unwritten credit rules &amp; disputes:</strong> Keyrock disputes ~5% of payouts because overlapping leads aren’t linked with a clear partner credit policy.</li>
+            <li><strong>No separate Lead record:</strong> Every submission immediately overwrites 1 customer email/phone (Sam Cho) and creates 1 deal with no intake audit trail.<button class="cite" data-cite="11">11</button></li>
+            <li><strong>Broken multi-person &amp; multi-deal referrals:</strong> Harbrook sends borrower, co-borrower, and loan officer (who must never be dialed), plus 2 deals under 1 flat $150 fee.<button class="cite" data-cite="19">19</button></li>
+            <li><strong>Active deals called &amp; paid twice (Ruth Abernathy):</strong> 196-day active Brightside deal cleared the 180-day dup window—HomeBase triggered a second call and fee.<button class="cite" data-cite="07">07</button></li>
+            <li><strong>Unwritten credit rules &amp; disputes:</strong> Keyrock disputes ~5% (1 in 20) of payouts because overlapping leads aren’t linked with a clear partner credit policy.<button class="cite" data-cite="20">20</button></li>
           </ul>
         </div>
 
@@ -1291,11 +1302,30 @@
             <span class="quadrant-count">Capacity <button class="cite" data-cite="08">08</button></span>
           </div>
           <ul class="quadrant-list">
-            <li><strong>Zero automated detection:</strong> Every outage in the 90-day log was discovered late by hand; raw payloads are retained for only 2 of 7 sources.</li>
-            <li><strong>Maintenance crowds out partner builds:</strong> Most engineering time goes to upkeep while silent incidents roughly triple as volume × partners grows.</li>
-            <li><strong>Manual review queues don’t scale:</strong> ~840 ambiguous phone/duplicate matches per month would immediately overwhelm Ops’s ~2 hrs/week budget.<button class="cite" data-cite="20">20</button></li>
-            <li><strong>Unfiltered custom-build requests:</strong> Without a clear value threshold, small partners compete with ~$246k/mo partnerships for the same engineer.</li>
+            <li><strong>Zero automated detection:</strong> Every outage in the 90-day log was discovered late by hand; raw payloads are retained for only 2 of 7 sources.<button class="cite" data-cite="06">06</button></li>
+            <li><strong>Maintenance crowds out partner builds:</strong> Most engineering time goes to upkeep while silent incidents roughly triple (~3.1×) as volume × partners grows.<button class="cite" data-cite="08">08</button></li>
+            <li><strong>Manual review queues don’t scale:</strong> ~840 ambiguous phone/duplicate matches per month would immediately overwhelm Ops’s ~8.7 hrs/month budget.<button class="cite" data-cite="20">20</button></li>
+            <li><strong>Unfiltered custom-build requests:</strong> Without a clear value threshold, small partners compete with ~$246k/mo partnerships for the same engineer.<button class="cite" data-cite="18">18</button></li>
           </ul>
+        </div>
+      </div>
+
+      <h3 class="sub-heading" style="margin-top:38px;">What these four problems cost Clever today</h3>
+      <p class="body-para" style="margin-top:8px;color:var(--muted-lead);">
+        Quantified bottom-up from the 90-day incident log and packet figures—click any blue citation to inspect the full math, assumptions, and charts.
+      </p>
+      <div class="stat-strip" style="margin-top:16px;">
+        <div>
+          <div class="stat-num">~$45k / mo <button class="cite" data-cite="03">03</button></div>
+          <div class="stat-label">Recoverable revenue lost to intake bugs today (~$90k/mo at 2× volume)—excluding ~$84k–$168k/mo in Brightside manual-dial overflow.<button class="cite" data-cite="27">27</button></div>
+        </div>
+        <div>
+          <div class="stat-num">2 TCPA breaches <button class="cite" data-cite="04">04</button></div>
+          <div class="stat-label">Logged in 90 days (opted-out customer texted; implied-consent leads autodialed)—carrying per-message statutory legal exposure that scales with volume.</div>
+        </div>
+        <div>
+          <div class="stat-num">3 days – 3 weeks <button class="cite" data-cite="06">06</button></div>
+          <div class="stat-label">How long silent intake outages ran unnoticed before being spotted by hand (HomeBase ~3.3 days / ~130 leads; MoveMate ~18 days / 112 leads).</div>
         </div>
       </div>
     </section>
@@ -1662,7 +1692,7 @@
           <div class="calc-col">
             <label class="calc-label" for="calcRev">03 Net rev / conversion</label>
             <div class="calc-input-row">
-              <input type="number" id="calcRev" class="calc-input" value="4480" min="0" step="50" />
+              <input type="number" id="calcRev" class="calc-input" value="4480" min="0" step="10" />
               <button class="cite" data-cite="19">19</button>
             </div>
             <span class="calc-note" id="noteRev">Incl. 33% buy+sell, -$150 fee</span>
@@ -1826,7 +1856,7 @@
       <!-- Clearly Demarcated Follow-On Opportunity -->
       <div class="followon-box" id="follow-on">
         <p class="eyebrow">FOLLOW-ON OPPORTUNITY · OUTSIDE CORE INGESTION SCOPE</p>
-        <h3 class="sub-heading" style="margin-top:10px;">Freeing manual-dial capacity for all 90 Brightside leads/day (~$84k–$168k/mo)</h3>
+        <h3 class="sub-heading" style="margin-top:10px;">Freeing manual-dial capacity for all 90 Brightside leads/day (~$84k–$168k/mo)<button class="cite" data-cite="27">27</button></h3>
         <p class="body-para" style="margin-top:12px;">
           Brightside leads are among Clever’s most valuable (~$420/lead), and ~90 arrive each day while manual-dial capacity is ~60/day.<button class="cite" data-cite="26">26</button> This follow-on idea makes two practical assumptions: <strong>neither Brightside nor TCPA/FCC law is going to change</strong>, and <strong>taking lower-value dials (auto or manual) off home concierges’ plates frees capacity to work all 90 Brightside leads per day manually</strong>.
         </p>
@@ -2077,7 +2107,7 @@
           <div class="sim-control">
             <label for="simDual">Buy + sell share (1 fee, 2 deals) <strong id="simDualVal">33%</strong></label>
             <input type="range" id="simDual" min="10" max="60" step="1" value="33" />
-            <div class="calc-note" style="margin-top:6px;">Assumes 250 referrals/mo · $3,882 gross/side · $150 flat referral fee</div>
+            <div class="calc-note" style="margin-top:6px;">Assumes 250 referrals/mo · $3,882 gross/side (Keyrock benchmark) · $150 flat fee (scenarios.md $87k low case also lowers gross to HomeBase’s $3,450)</div>
           </div>
           <div class="sim-result">
             <div class="sim-result-num" id="simRevOut">$246k / mo</div>
@@ -2155,7 +2185,7 @@
   <div class="cite-popover-eyebrow" id="popoverNum">CITATION 01</div>
   <p class="cite-popover-title" id="popoverTitle"></p>
   <p class="cite-popover-body" id="popoverBody"></p>
-  <span class="cite-popover-hint">Click to inspect full evidence →</span>
+  <span class="cite-popover-hint">Click for full math, assumptions &amp; charts →</span>
 </div>
 
 <!-- Slide-Over Evidence Drawer -->
@@ -2167,6 +2197,7 @@
   </div>
   <h3 class="drawer-title" id="drawerTitle">Evidence</h3>
   <p class="drawer-body" id="drawerBody"></p>
+  <div class="drawer-rich" id="drawerRich"></div>
   <div class="drawer-meta" id="drawerMeta"></div>
   <a class="drawer-link" id="drawerLink" href="#prototype" style="display:none;">Inspect below →</a>
   <div class="drawer-nav">
@@ -2273,38 +2304,303 @@
       openResultsAndScroll(window.location.hash);
     }
 
-    // 1. Plain-English Inline Citations(01–30) with exact underlying evidence & assumptions
+    // 1. Independently Audited Citations (01–30) with Rich Drawer Math, Charts, Quotes & Assumptions
       const citations = {
-        "01": { title: "How Inline Citations Work", body: "Every superscript number links a headline claim to its underlying packet evidence, calculation, or stated assumption—so the main narrative stays fast to read while every detail remains verifiable.", meta: "Basis: Oct 1, 2026 packet · 5 partners + Clever web + Harbrook test batch", link: "#appendix", linkLabel: "Browse full 56-entry decision log ↓" },
-        "02": { title: "Current Shared-Layer Gaps", body: "Today’s intake has no lead record before customer/deal creation, matches on email only, overwrites phone numbers on new submissions, silently drops duplicates within 180 days, and keeps raw payloads for only 2 of 7 sources (30 days).", meta: "Source: Packet Current State · findings.md §A", link: "#prototype", linkLabel: "Inspect 44-payload prototype ↓" },
-        "03": { title: "Bottom-Up Recovery (~$45k/mo) vs. Top-Down Ceiling (~$330k/mo)", body: "Sizing each logged incident bottom-up gives ~$45k/mo (~$35k–$67k) in recoverable intake fixes: NestQuote status re-sends (~$32k/mo), MoveMate no-phone leads routed to digital (~$7k/mo), and same-day detection of HomeBase-class field renames (~$6k/mo). Top-down failure rates sum to ~$330k/mo, which overstates losses because NestQuote failures are mostly re-sends and Keyrock’s 7% are mostly duplicates already being worked.", meta: "Source: incident-math.md · Decision #044", link: "#appendix", linkLabel: "View Partner Economics Table ↓" },
-        "04": { title: "Two TCPA Compliance Breaches in 90 Days", body: "Aug 12: an opted-out customer returned via Keyrock under a different email and was texted (replayed by Owen Pruitt in the sample payloads). Sep 15: Brightside’s implied-consent leads were autodialed because the standard JSON endpoint has no consent field. Statutory TCPA damages accrue per call/text and scale with volume.", meta: "Source: Packet Incident Log (Aug 12, Sep 15)", link: "#prototype", linkLabel: "See Owen Pruitt blocked in Prototype ↓" },
-        "05": { title: "Fixed Lead-Ingestion Team Constraint", body: "Lead ingestion runs on 1 engineer and ~2 hours/week (~8.7 hours/month) of Ops support. Clever confirmed the ‘team won’t grow’ constraint covers lead ingestion specifically. A single silent backlog like MoveMate’s 112 leads consumes Ops’s entire month.", meta: "Source: Brief + Clever Q16 answer (#054)" },
-        "06": { title: "Not Called When Expected (5 Documented Cases)", body: "Jul 22 NestQuote (~340 status re-sends dropped as duplicates); Sep 2 MoveMate (112 email-only leads untouched ~3 wks); Sep 8 HomeBase (~130 leads lost over 3.3 days after phone → phone_number rename); Monica Reyes (171-day lost deal dropped); Sep 22 cash-offer-v3 landing page (no consent or email).", meta: "Source: Packet Incident Log & Sample Payloads", link: "#prototype", linkLabel: "Inspect all cases in Prototype ↓" },
-        "07": { title: "Called More Than Expected (4 Documented Cases)", body: "Aug 12 / Owen Pruitt (email-only opt-out miss); Sep 15 Brightside (implied consent autodialed); Harbrook test co-borrower Keisha Grant (text: true vs Clever text opt-out); Ruth Abernathy (196-day active Brightside deal cleared 180-day dup window → called & paid twice).", meta: "Source: Packet Incident Log & Sample Payloads", link: "#prototype", linkLabel: "Compare Before vs. After ↓" },
-        "08": { title: "Why 2× Volume Roughly Triples the Incident Surface", body: "New builds scale with partner count (3–4 expected over 2 quarters), while incidents and compliance risk scale with partners × volume (~7 sources growing to ~11 at 2× volume). Clever confirmed typical builds take ~2 focused weeks (~40–55 hrs/mo across 3–4 builds) while 2× incidents are modeled at ~40–125 hrs/mo.", meta: "Source: scenarios.md + Clever Q10 answer (#054)" },
-        "09": { title: "Why Harbrook Will Not Conform to Clever’s API", body: "Harbrook sends one standardized webhook format to 30+ referral partners for a flat $150 per referral fee and explicitly will not customize payloads for Clever. Requiring conformance puts Clever’s launch inside another company’s backlog.", meta: "Source: Harbrook Spec & Partnerships Slack thread" },
-        "10": { title: "Why Day-1 Blockers + Fast-Follow Beats Both Extremes", body: "Scoping pre-launch strictly to true Day-1 legal and spec blockers (~8d compliance & Stage-1 lead core + ~10–11d Harbrook = ~18–19 eng-days inside 19 business days) hits Thursday, Oct 29 cleanly, pulls shared updates into partner wait windows, and fast-follows duplicate linking and monitoring right after launch.", meta: "Source: Prioritization pressure-test · Oct 29 (19 business days)" },
-        "11": { title: "Why Stop Overwriting Phone Numbers Ships With Phone Opt-Outs", body: "Today a customer record holds one email and one phone, overwritten by each new lead (seen in Sam Cho’s payload). Checking opt-outs by phone only works reliably if we stop overwriting past phone numbers at the same time.", meta: "Source: Packet Current State + Sam Cho payload" },
-        "12": { title: "Keisha Grant — Harbrook Day-1 TCPA Proof", body: "In Harbrook’s 3-referral test batch (harbrook_test_02), co-borrower Keisha Grant arrives with text: true and a consent certificate, while Clever’s customer record (C-391451) shows she opted out of Texts. Per-channel eligibility ensures Clever’s opt-out always overrides partner flags.", meta: "Source: Harbrook test batch · Customer C-391451", link: "#prototype", linkLabel: "See Keisha Grant decision ↓" },
-        "13": { title: "Partner Wait Time Is Built Into Every Custom Build", body: "Clever confirmed a typical custom integration takes ~2 focused weeks including internal testing and partner testing. Waiting on Harbrook sandbox credentials, test webhooks, and QA sign-off creates natural windows to build internal shared fixes in parallel.", meta: "Source: Clever Q10 confirmation (#054)" },
-        "14": { title: "Why Full Duplicate Linking Can Fast-Follow Harbrook", body: "Harbrook launches at ~250 referrals/month (~12/business day). At ~3% cross-partner overlap, that’s only ~7–8 overlapping referrals per month (~2/week)—roughly 15 minutes/week for Ops to flag until full cross-partner duplicate linking ships in November.", meta: "Source: Harbrook launch volume (250/mo) × ~3% overlap rate" },
-        "15": { title: "Automated Incident → AI Research → Fix PR Loop", body: "Same-day format/volume monitoring detects renames like HomeBase on payload #1. Retained raw payloads give an AI coding agent deterministic context to diagnose the drift, add a regression test, and open a PR—always requiring human engineering review, with zero auto-merge on compliance or consent.", meta: "Source: Working prototype drift monitor + safety guardrail", link: "#prototype", linkLabel: "View 9 Live Monitor Alerts ↓" },
-        "16": { title: "Compressing Partner Coordination Feedback Loops", body: "With AI-assisted coding, writing field transforms takes hours; calendar time is dominated by clarifying partner specs, waiting on sandbox access, and debugging payloads. An AI spec checklist + self-serve payload validator shifts debugging off the engineer’s calendar.", meta: "Source: Stated operating assumption — verify build vs. wait split with Dev" },
-        "17": { title: "Why Value per Lead Beats Raw Volume (4× Gap)", body: "NestQuote sends 2.25× Keyrock’s volume (5,400 vs. 2,400/mo) yet generates half the revenue ($875k vs. $1.69M). A Keyrock lead is worth $704 vs. NestQuote $162 and MoveMate $105—so custom integration priority must be gated on revenue per engineer-day, never lead volume.", meta: "Source: Packet Partner Economics", link: "#appendix", linkLabel: "Inspect 7-Source Economics Table ↓" },
-        "18": { title: "Harbrook Volume & Conversion Benchmarks", body: "Launch run-rate: ~250 pre-approved referrals/month (per Harbrook spec). Base conversion uses Keyrock’s 22% pre-approved mortgage benchmark; sensitivity tested from 12% ($87k/mo) to 30% ($399k/mo).", meta: "Source: Harbrook Spec & Scenarios", link: "#appendix", linkLabel: "Test in Harbrook Simulator ↓" },
-        "19": { title: "Harbrook Net Revenue per Conversion ($4,480)", body: "Gross per converted side ($3,882) × (1 + 33% buy+sell mix) minus one $150 flat referral fee = $986 net per referral, or ~$4,480 per converted referral (~$246k/month at 250 referrals).", meta: "Source: Proposal Appendix B", link: "#appendix", linkLabel: "Adjust Buy+Sell Mix in Simulator ↓" },
-        "20": { title: "Why Human Review Queues Collapse (~840/mo vs. 8.7 Ops hrs)", body: "Phone-only matches (~3% ≈ 450/mo) plus cross-partner duplicates (~3% ≈ 390/mo) create ~840 manual decisions/month (~1,680 at 2× volume) against ~8.7 hours/month of Ops capacity. Pre-launch policy defaults are mandatory.", meta: "Source: Scrutiny audit · Decision #035 & #042" },
-        "21": { title: "Clever’s Real Build-Time Benchmark (Q10)", body: "Clever confirmed a typical custom integration takes ‘a couple of weeks of mostly focused time’ (build, internal test, partner test), longer with bespoke work, and that new builds are intermittent with ‘the majority of the time’ spent on maintenance or unrelated work.", meta: "Source: Clever Q10 answer (#054)", link: "#appendix", linkLabel: "Read Entry #054 in Decision Log ↓" },
-        "22": { title: "Plan A (Oct 29 Live) vs. Friday Oct 16 Checkpoint", body: "There are 19 business days from Fri Oct 2 to Thu Oct 29. Plan A (~8d Day-1 compliance & Stage-1 lead core + ~10–11d Harbrook = ~18–19 eng-days) meets the Oct 29 launch deadline on time. Because slack is tight, Friday Oct 16 triggers Plan B (2–3 week contractor or extra eng support) if Harbrook’s bespoke scope runs hot—keeping Oct 29 intact without cutting Day-1 compliance.", meta: "Source: Schedule math · Decision #031" },
-        "23": { title: "North Star & Team Capacity Metrics", body: "North star: revenue from partner leads. Team proof points: (1) shipping every high-value partner clearing our ≥ $100k/mo bar on the existing team (tracked by % of engineering time on high-value builds vs. maintenance/firefighting), and (2) automating monitoring & incident triage so format breaks are caught same-day (vs. 3 days–3 weeks today), zero opted-out contacts are reached, and Ops stays inside ~2 hrs/wk.", meta: "Source: Proposal §10 · Decision #040" },
-        "24": { title: "Honest Answer to Engineering’s Standard-Endpoint Push", body: "Engineering is right that absorbing a partner’s format is still a custom translation. What changes: (1) we enforce the upgraded standard endpoint on everything we control + small partners, (2) translations land in one shared schema so downstream rules are built once, and (3) format drift alerts fire same day.", meta: "Source: Proposal §3.3 · Decision #038" },
-        "25": { title: "1 in 5 Phone-Only Matches Is a Household Member", body: "Phone matching recovers ~3% more returning customers (~2× conversion), but 20% of phone-only matches are different household members sharing a number (e.g., Jen & Marcus Okafor). Auto-merging corrupts records irreversibly; link with explicit rules instead.", meta: "Source: Packet Matching Stats & Keyrock payload 02" },
-        "26": { title: "Scope Clarification From Clever (Q16)", body: "Clever confirmed the ‘team won’t grow’ constraint covers lead ingestion only, and welcomed concierge/dialing ideas as follow-on opportunities if capacity allows—keeping the core intake plan tightly focused.", meta: "Source: Clever Q16 answer (#054–#055)", link: "#appendix", linkLabel: "Read Entry #055 in Decision Log ↓" },
-        "27": { title: "Brightside Overflow & FCC 2024 AI Voice Rule", body: "The FCC ruled in 2024 that AI-generated voices count as ‘artificial voice’ under the TCPA, requiring prior express (written) consent—so implied-consent Brightside leads never qualify. Running AI voice/text on lower-value express-consent leads (once Compliance approves wording) frees human dialers for ~$420 Brightside leads.", meta: "Source: Proposal §15 · Decisions #046–#048" },
-        "28": { title: "Working Prototype Scope & Honest Boundaries", body: "Standard-library Python pipeline (prototype/, ~1,300 lines incl. 20 passing tests) implements adapters, normalization, identity, per-channel eligibility, updates, duplicate linking, and drift monitoring on all 44 payloads. Does not prove database migration, live dialer webhooks, or production load.", meta: "Source: prototype/README.md" },
-        "29": { title: "Full 56-Entry Decision Log", body: "Tracks every question, dead end, adversarial pushback, Clever Q&A update (#054–#055), and who made each call (Keenan vs. Clever vs. AI analysis) from Session 1 through this final build.", meta: "Source: decision-log.md (#001–#056)" },
-        "30": { title: "Why NestQuote & Keyrock Ceilings Overstate Real Loss", body: "NestQuote’s 18% failure rate is ~75% status updates on active deals (loss is the ignored ‘pre-approved’ trigger, not a lost customer). Keyrock’s 7% is mostly cross-partner duplicates (~1 in 20 leads) already being worked.", meta: "Source: incident-math.md · Decisions #036, #044" }
+        "01": {
+          title: "How Inline Citations Work",
+          body: "Every blue citation links a headline claim or calculated number to its underlying packet primitives, step-by-step math, and explicit assumptions.",
+          meta: "Basis: Oct 1, 2026 packet · 5 partners + Clever web + Harbrook test batch",
+          link: "#appendix", linkLabel: "Browse full 56-entry decision log ↓"
+        },
+        "02": {
+          title: "Current Shared-Layer Gaps (Packet §6)",
+          body: "Today’s intake turns every submission straight into 1 Customer + 1 Deal with email-only matching, overwritten phone numbers, silent 180-day duplicate drops, and almost no raw payload retention.",
+          assumptions: [
+            "No separate Lead record: every lead writes straight to Customer + Deal (even flagged duplicates).",
+            "1 email & 1 phone per customer: newer submissions overwrite prior numbers (Sam Cho).",
+            "Raw payload retention: 30 days for NestQuote & HomeBase only; 0 days for Keyrock, Brightside, MoveMate, Small Partners, and Clever Web (2 of 7 sources).",
+            "Standard JSON API (/api/leads) has no consent field; anything extra is silently dropped."
+          ],
+          meta: "Source: packet/6_numbers_and_current_state.md · findings.md §A",
+          link: "#prototype", linkLabel: "Inspect 44-payload prototype ↓"
+        },
+        "03": {
+          title: "Audited Bottom-Up Recovery (~$45k/mo) vs. Top-Down Ceiling",
+          body: "Independently audited from the 90-day incident log and Packet §6 unit economics. Bottom-up recoverable intake fixes total ~$45.6k/mo (~$35k–$67k range; ~$90k/mo at 2× volume).",
+          bars: [
+            { label: "NestQuote status re-sends (base 30% signal)", val: "$32.3k/mo", pct: 71, cls: "" },
+            { label: "MoveMate no-phone → digital (40% proxy)", val: "$7.2k/mo", pct: 16, cls: "green" },
+            { label: "HomeBase rename (same-day catch, 1/qtr)", val: "$6.2k/mo", pct: 14, cls: "orange" },
+            { label: "Keyrock opt-out fix (TCPA risk avoided)", val: "$0 rev", pct: 2, cls: "red" }
+          ],
+          math: "1. NestQuote: 340 leads ÷ 14d × 30.4d/mo = 738/mo\n   738 × $162/lead × 30% signal (est., 20–50%) × 90% capture = $32,293/mo ($22k–$54k)\n2. MoveMate: 112 leads ÷ 18d (mid-Aug→Sep 2) × 30.4d/mo = 189/mo\n   189 × $105/lead × 40% digital proxy (est.) × 90% capture = $7,150/mo\n3. HomeBase: 1,200/mo ÷ 30.4 × 3.3d (Sat Sep 5→Tue Sep 8) = 130.3 leads\n   130.3 × $264/lead × 60% late-email loss (est.) × 90% capture ÷ 3 mo = $6,190/mo\nTotal: $32.3k + $7.2k + $6.2k = $45,633/mo (~$45k/mo · ~$91k/mo at 2×)",
+          assumptions: [
+            "Judgment calls explicitly flagged: 30% recoverable signal on NestQuote re-sends (pre-approved buyers likely convert above 9% average, making 30% conservative), 40% digital-only proxy on MoveMate, 60% late-email loss on HomeBase, and 90% capture rate.",
+            "MoveMate caveat: 189/mo (~10.5%) exceeds MoveMate’s reported 6% failure rate (108/mo), and 5 of 6 sample MoveMate leads lack a zip needed for digital concierge—so $7.2k/mo is an upper-end estimate.",
+            "Why we don’t quote the ~$332k/mo top-down ceiling: ~76% of NestQuote failures are status re-sends on active deals, and ~1 in 20 Keyrock leads are duplicates already being worked."
+          ],
+          meta: "Source: packet/5_incident_log.md · packet/6_numbers_and_current_state.md · incident-math.md",
+          link: "#appendix", linkLabel: "View 7-Source Partner Economics Table ↓"
+        },
+        "04": {
+          title: "Two TCPA Compliance Breaches in 90 Days",
+          body: "Both logged compliance escalations were systemic intake failures—not one-off human errors—and statutory TCPA exposure accrues per call or text.",
+          quotes: [
+            "<strong>Marcy Hale (Compliance, Aug 12):</strong> “A customer who opted out of all contact last year got a text yesterday. He came back through Keyrock with a different email address. How did this happen?”",
+            "<strong>Marcy Hale (Compliance, Sep 15):</strong> “Brightside leads have been going to the autodialer all morning. Those members agreed to be contacted through their membership terms, which isn’t consent to autodial. Pulled them at 9:40. We need a rule.”"
+          ],
+          assumptions: [
+            "Owen Pruitt (keyrock_05.json) replays the Aug 12 hole: same phone (602-555-0159) as opted-out C-413491, different email.",
+            "Brightside uses Clever’s standard JSON endpoint (/api/leads), which has no consent field—proving the current standard endpoint didn’t prevent our biggest compliance breach."
+          ],
+          meta: "Source: packet/5_incident_log.md (Aug 12 & Sep 15)",
+          link: "#prototype", linkLabel: "See Owen Pruitt blocked in Prototype ↓"
+        },
+        "05": {
+          title: "Fixed Lead-Ingestion Team Constraint",
+          body: "Lead ingestion runs on 1 dedicated engineer and ~2 hours/week (~8.7 hours/month) of Operations support. Clever confirmed the ‘team won’t grow’ constraint covers lead ingestion specifically.",
+          math: "Ops monthly budget = 2 hrs/wk × (52 ÷ 12) = 8.67 hrs/mo (~8.7 hrs/mo)\nDaily volume today = ~440 partner + ~50 web = ~490 leads/day (~14,760/mo)\nNext year (2×) = ~980 leads/day (~29,520/mo) on the same 1 eng + 8.7 Ops hrs/mo",
+          quotes: [
+            "<strong>Packet §6:</strong> “Ops time for lead intake is about two hours, one day a week. Anything a person has to look at, fix or decide by hand comes out of that. Concierge, who make the calls, is a separate team.”"
+          ],
+          meta: "Source: packet/6_numbers_and_current_state.md · Clever Q16 answer (#054)"
+        },
+        "06": {
+          title: "Silent Outages Running 3 Days to ~3 Weeks Unnoticed",
+          body: "Every outage in the 90-day incident log was discovered late by hand because Clever has zero schema-drift alerts, zero no-phone routing, and retains raw payloads for only 2 of 7 sources.",
+          bars: [
+            { label: "MoveMate no-phone backlog (112 leads, Aug 15–Sep 2)", val: "~18 days", pct: 100, cls: "red" },
+            { label: "NestQuote dropped updates (~340 leads, Jul 8–22)", val: "14 days", pct: 78, cls: "orange" },
+            { label: "HomeBase phone→phone_number (~130 leads, Sep 5–8)", val: "~3.3 days", pct: 22, cls: "" },
+            { label: "Target with same-day drift monitor (prototype)", val: "Payload #1", pct: 4, cls: "green" }
+          ],
+          math: "HomeBase: 1,200 leads/mo ÷ 30.4d × 3.3d (Sat–Tue) = 130.3 leads (~130)\nMoveMate: 112 leads untouched mid-Aug → Sep 2 (~18d ≈ ~2.6 weeks)\nMonica Reyes (nestquote_04): lost deal D-509918 created Apr 13 → 170d before Sep 30 arrival (< 180d dup window → silently dropped)",
+          meta: "Source: packet/5_incident_log.md · Sample Payloads",
+          link: "#prototype", linkLabel: "Inspect all 9 live alerts in Prototype ↓"
+        },
+        "07": {
+          title: "Compliance & Duplicate Over-Contact Cases (4 Real Cases)",
+          body: "Four documented packet cases where leads were contacted illegally, over opt-out, or twice on an active deal.",
+          assumptions: [
+            "Owen Pruitt (Keyrock): opted out of All (C-413491), returned under new email + same phone → called & texted.",
+            "Brightside (Sep 15): implied-consent leads autodialed via standard JSON endpoint.",
+            "Keisha Grant (Harbrook test_02): partner sends text: true despite Clever text opt-out (C-391451).",
+            "Ruth Abernathy (HomeBase v2): active Brightside deal D-499004 was 196 days old (Mar 19 → Oct 1), clearing the 180-day dup window → called & paid twice."
+          ],
+          meta: "Source: packet/5_incident_log.md · customers.csv · deals.csv",
+          link: "#prototype", linkLabel: "Compare Before vs. After (9 Cases) ↓"
+        },
+        "08": {
+          title: "Why 2× Volume Roughly Triples (~3.1×) the Incident Surface",
+          body: "New partner builds scale linearly with partner count (3–4 expected over 2 quarters), while incidents and compliance exposure scale with sources × volume.",
+          bars: [
+            { label: "Incident surface today (7 sources × 1× vol)", val: "1.0× baseline", pct: 32, cls: "" },
+            { label: "Incident surface next year (11 sources × 2× vol)", val: "3.14× (~3×)", pct: 100, cls: "red" },
+            { label: "Modeled new builds (3–4 partners / 6 mo)", val: "~40–53 hrs/mo", pct: 44, cls: "orange" },
+            { label: "Modeled 2× incidents without automation", val: "~42–126 hrs/mo", pct: 95, cls: "red" }
+          ],
+          math: "Surface multiplier = (11 sources ÷ 7 sources) × 2× volume = 3.14× (~3×)\nBuilds (Clever Q10 ~2 wks = ~80 hrs): 3–4 builds ÷ 6 mo = 40–53 hrs/mo\nIncidents today: 5 logged ÷ 3 mo (1.67/mo) × 8–24 hrs (est.) = 13–40 hrs/mo\nIncidents at 3.14×: 42–126 hrs/mo — crowds out partner builds without automation",
+          assumptions: [
+            "Linear sources × volume scaling and 8–24 hrs per incident are modeled assumptions (scenarios.md), anchored to 5 escalated incidents in 90 days as a floor."
+          ],
+          meta: "Source: scenarios.md · Clever Q10 answer (#054)"
+        },
+        "09": {
+          title: "Partnerships vs. Engineering Tension (Original Slack Thread)",
+          body: "In Clever’s Oct 1 #lead-intake Slack thread, Engineering directly asked us to pressure-test forcing partners onto a standard endpoint, while Partnerships warned Harbrook sends one format to 30+ partners and won’t change.",
+          quotes: [
+            "<strong>Dev Patel (Engineering, 10:33 AM):</strong> “We’re thin on eng and custom integrations take time. It’d be a lot easier on us if partners just conformed to a standard lead endpoint. @you, since this is landing on your plate: can you pressure test that assumption before we commit to another one-off?”",
+            "<strong>Rachel Ng (Partnerships, 10:15 AM):</strong> “Heads up: they send that same format to all 30-some partners, so I’d expect getting them to change anything on their side to be slow. And we need to move quickly on this one.”"
+          ],
+          assumptions: [
+            "Harbrook pays/receives a flat $150 referral fee across 30+ referral partners—Clever is 1 of 30+, so waiting puts a ~$246k/mo launch at the bottom of another company’s roadmap."
+          ],
+          meta: "Source: packet/4_slack_thread.md · Harbrook API Spec v3"
+        },
+        "10": {
+          title: "Why Day-1 Blockers + Fast-Follow Beats Both Extremes",
+          body: "There are exactly 19 weekdays between Fri Oct 2 and Wed Oct 28 ahead of Thu Oct 29 launch. Scoping pre-launch strictly to true Day-1 legal & spec blockers fits inside that window.",
+          math: "Calendar window: Oct 2 (1) + Oct 5–9 (5) + Oct 12–16 (5) + Oct 19–23 (5) + Oct 26–28 (3) = 19 weekdays\nPre-launch scope: ~8d Day-1 compliance & Stage-1 Lead log + ~10–11d Harbrook = ~18–19 eng-days\n(Footnote: 18 weekdays if Mon Oct 12 holiday is observed.)",
+          assumptions: [
+            "Interleaving Week 1 webhooks + Lead log starts Harbrook’s sandbox on Day 5 instead of Day 15, using Week 2 wait time for 100% internal compliance work."
+          ],
+          meta: "Source: Schedule math · Decision #031"
+        },
+        "11": {
+          title: "Why Stop Overwriting Phone Numbers Ships With Phone Opt-Outs",
+          body: "Today a customer record holds one email and one phone, overwritten by each new lead (seen in Sam Cho’s payload). Checking opt-outs by phone only works reliably if we stop overwriting past phone numbers at the same time.",
+          assumptions: [
+            "Backfill retained 30-day raw payloads (NestQuote & HomeBase) on Day 1 so recently overwritten numbers aren’t missed."
+          ],
+          meta: "Source: packet/6_numbers_and_current_state.md + Sam Cho payload"
+        },
+        "12": {
+          title: "Keisha Grant — Harbrook Day-1 TCPA Proof",
+          body: "In Harbrook’s 3-referral test batch (harbrook_test_02.json), co-borrower Keisha Grant arrives with text: true and a consent certificate—while Clever’s customer record (C-391451) shows she opted out of Texts.",
+          math: "Harbrook payload: consent = { call: true, text: true, certificate_url: ... }\nClever customers.csv (C-391451): opt_out = 'Texts'\nProposed rule: Clever opt-out ALWAYS beats partner consent → Call: Yes (if borrower unreachable), Text: BLOCKED",
+          meta: "Source: packet/8_new_partner_spec/test_batch/harbrook_test_02.json · customers.csv",
+          link: "#prototype", linkLabel: "See Keisha Grant decision ↓"
+        },
+        "13": {
+          title: "Partner Wait Time Is Built Into Every Custom Build",
+          body: "Clever confirmed a typical custom integration takes ~2 focused weeks including internal testing and partner testing. Waiting on Harbrook sandbox credentials, test webhooks, and QA sign-off creates natural windows to build internal shared fixes in parallel.",
+          meta: "Source: Clever Q10 confirmation (#054)"
+        },
+        "14": {
+          title: "Why Full Duplicate Linking Can Fast-Follow Harbrook",
+          body: "Harbrook launches at ~250 referrals/month (~12/business day). At Clever’s 3% cross-partner overlap rate, temporary manual flagging in late October is tiny (~2 cases/week).",
+          math: "Monthly overlap = 250 referrals/mo × 3% = 7.5 referrals/mo (~7–8/mo)\nWeekly overlap = 7.5 ÷ 4.33 wks/mo = 1.73/wk (~2/wk)\nDaily arrival = 250 ÷ 21.7 business days = 11.5/bday (~12/bday)\nInterim Ops cost = ~2/wk × ~7–8 min (est.) ≈ ~15 min/wk until Nov automation",
+          meta: "Source: Harbrook Spec (250/mo) × Tasha Slack overlap rate (~3%)"
+        },
+        "15": {
+          title: "Automated Incident → AI Research → Guarded Fix PR Loop",
+          body: "Same-day format/volume monitoring catches renames like HomeBase on payload #1. Retained raw payloads give an AI coding agent deterministic context to draft a regression test and fix PR—always requiring human engineering review.",
+          assumptions: [
+            "Bare-minimum floor: instant awareness via daily digest with named owners.",
+            "Hard CI safety rule: zero auto-merge on consent, opt-out, or billing logic."
+          ],
+          meta: "Source: Working prototype drift monitor + safety guardrail",
+          link: "#prototype", linkLabel: "View 9 Live Monitor Alerts ↓"
+        },
+        "16": {
+          title: "Compressing Partner Coordination Feedback Loops",
+          body: "With AI-assisted coding, writing field transforms takes hours; calendar time is dominated by clarifying partner specs, waiting on sandbox access, and debugging payloads. A self-serve payload validator shifts debugging off the engineer’s calendar.",
+          assumptions: [
+            "Stated operating assumption: validate actual build-vs-wait split with Dev in Week 1."
+          ],
+          meta: "Source: Operating assumption · Scale Phase"
+        },
+        "17": {
+          title: "Partner Economics: Why Value/Lead Beats Raw Volume (4.3× Gap)",
+          body: "NestQuote sends 2.25× Keyrock’s lead volume yet produces ~half the revenue. Gating custom builds on monthly net revenue (≥ $100k/mo and ≥ $10k/eng-day) keeps engineering focused on highest-ROI partners.",
+          bars: [
+            { label: "Harbrook (est. 250/mo · $986/ref)", val: "$986 / ref", pct: 100, cls: "orange" },
+            { label: "Keyrock (2,400/mo · 22% × $3,200)", val: "$704 / lead", pct: 71, cls: "green" },
+            { label: "Clever Web (1,600/mo · 14% × $3,900)", val: "$546 / lead", pct: 55, cls: "" },
+            { label: "Brightside (2,000/mo · 12% × $3,500)", val: "$420 / lead", pct: 43, cls: "" },
+            { label: "HomeBase (1,200/mo · 12% × $2,200)", val: "$264 / lead", pct: 27, cls: "" },
+            { label: "NestQuote (5,400/mo · 9% × $1,800)", val: "$162 / lead", pct: 16, cls: "" },
+            { label: "MoveMate (1,800/mo · 7% × $1,500)", val: "$105 / lead", pct: 11, cls: "" }
+          ],
+          math: "Volume ratio: NestQuote 5,400 ÷ Keyrock 2,400 = 2.25×\nMonthly rev: Keyrock $1,689,600 vs NestQuote $874,800 (51.8%)\nValue/lead ratio: Keyrock $704 ÷ NestQuote $162 = 4.35×",
+          meta: "Source: packet/6_numbers_and_current_state.md (exact products)",
+          link: "#appendix", linkLabel: "Inspect 7-Source Economics Table ↓"
+        },
+        "18": {
+          title: "Harbrook Volume & Sensitivity Band ($87k – $399k/mo)",
+          body: "Launch run-rate is ~250 pre-approved referrals/month per Harbrook’s spec. Base case uses Keyrock’s 22% pre-approved mortgage conversion benchmark (~$246k/mo).",
+          bars: [
+            { label: "Low (12% conv · 20% dual · $3,450 HomeBase gross)", val: "$87k/mo", pct: 22, cls: "" },
+            { label: "Base (22% conv · 33% dual · $3,882 Keyrock gross)", val: "$246k/mo", pct: 62, cls: "green" },
+            { label: "High (30% conv · 50% dual · $3,882 Keyrock gross)", val: "$399k/mo", pct: 100, cls: "orange" }
+          ],
+          math: "Low:  250 × (12% × $3,450 × 1.20 − $150) = 250 × $346.80 = $86,700 (~$87k)\nBase: 250 × (22% × $3,882 × 1.33 − $150) = 250 × $985.87 = $246,468 (~$246k)\nHigh: 250 × (30% × $3,882 × 1.50 − $150) = 250 × $1,596.90 = $399,225 (~$399k)",
+          assumptions: [
+            "Note on interactive simulator: the Appendix slider holds gross/side constant at $3,882, so sliding to 12% / 20% reads $102k/mo there (vs. $87k/mo when gross also drops to HomeBase’s $3,450)."
+          ],
+          meta: "Source: Harbrook Spec v3 · scenarios.md",
+          link: "#appendix", linkLabel: "Test in Harbrook Simulator ↓"
+        },
+        "19": {
+          title: "Harbrook Per-Referral Math ($986/ref · $4,480/conversion)",
+          body: "Step-by-step derivation of Harbrook’s net revenue per referral and per converted referral (independently audited).",
+          math: "1. Gross per converted side (from Keyrock):\n   $3,200 net + ($150 fee ÷ 22% conv) = $3,881.82 (~$3,882)\n   (Cross-check: Clever Web with no partner fee = $3,900)\n2. Net rev per referral (base: 22% conv, 33% buy+sell, 1 flat $150 fee):\n   22% × $3,882 × (1 + 33%) − $150 = $1,135.87 − $150 = $985.87 (~$986)\n3. Net rev per converted referral (calculator input):\n   $985.87 ÷ 22% = $3,882 × 1.33 − ($150 ÷ 22%) = $4,481.24 (~$4,480)\n4. Monthly net rev (250 referrals/mo):\n   250 × $985.87 = $246,468 (~$246k/mo; calc: 250 × 22% × $4,480 = $246,400)",
+          assumptions: [
+            "33% buy+sell mix comes from 1 of 3 referrals in Harbrook’s test batch (harbrook_test_03).",
+            "Assumes sale side converts at the same 22% rate as the purchase side and both sides fall under one flat $150 referral fee per Harbrook’s commercial terms."
+          ],
+          meta: "Source: packet/6_numbers_and_current_state.md · Harbrook Spec v3 · Proposal Appendix B",
+          link: "#appendix", linkLabel: "Adjust Buy+Sell Mix in Simulator ↓"
+        },
+        "20": {
+          title: "Why Human Review Queues Collapse (~840/mo vs. ~8.7 Ops hrs)",
+          body: "Flagging every ambiguous phone match and cross-partner duplicate for human review immediately exceeds Operations’ entire monthly intake budget—even before volume doubles.",
+          bars: [
+            { label: "Total Ops intake budget (~2 hrs/wk)", val: "8.7 hrs/mo", pct: 31, cls: "green" },
+            { label: "Manual queue today (~840 cases × 1 min)", val: "~14.0 hrs/mo", pct: 50, cls: "orange" },
+            { label: "Manual queue at 2× (~1,680 cases × 1 min)", val: "~28.0 hrs/mo", pct: 100, cls: "red" }
+          ],
+          math: "Ops capacity: 2 hrs/wk × (52 ÷ 12) = 8.67 hrs/mo (~8.7 hrs/mo)\nPhone-only matches: 3% × 14,760 total leads/mo = 443/mo (~450/mo; 1/5 ≈ 90 household)\nCross-partner dupes: ~390/mo (2.96% of 13,160 partner leads; email-matched → disjoint)\nCombined queue: 443 + 390 = 833–840/mo (at 1 min/case = ~14 hrs/mo; ~28 hrs/mo at 2×)\nKeyrock payout dispute: 1 in 20 leads = 5.0% (~120 Keyrock leads/mo)",
+          quotes: [
+            "<strong>Tasha Greene (Ops, Oct 1):</strong> “About 390 (~3%) of partner leads each month match an open deal from a different partner... Keyrock’s partner manager is on me again (about 1 in 20 of their leads got marked as duplicates last quarter).”"
+          ],
+          meta: "Source: packet/4_slack_thread.md · packet/6_numbers_and_current_state.md"
+        },
+        "21": {
+          title: "Clever’s Real Build-Time Benchmark (Q10 Answer)",
+          body: "Clever confirmed that a typical custom integration takes roughly 2 focused weeks including internal and partner testing, and that the majority of engineering time goes to maintenance or unrelated work.",
+          quotes: [
+            "<strong>Clever Q10 Response (#054):</strong> “A couple of weeks of mostly focused time (build, internal test, partner test), longer with bespoke work; new builds are intermittent and the majority of the time goes to maintenance or unrelated work.”"
+          ],
+          meta: "Source: Clever Q10 answer · Decision Log #054",
+          link: "#appendix", linkLabel: "Read Entry #054 in Decision Log ↓"
+        },
+        "22": {
+          title: "Schedule Math: 19 Business Days (Oct 2 – Oct 28)",
+          body: "There are 19 weekdays from Fri Oct 2 to Wed Oct 28 before Thu Oct 29 launch. Scoping pre-launch to ~8d compliance & Lead core + ~10–11d Harbrook fits inside 19 business days.",
+          meta: "Source: Schedule math · Decision #031"
+        },
+        "23": {
+          title: "North Star & Team Capacity Metrics",
+          body: "North star: revenue from partner leads. Instead of optimizing raw speed-to-live on every small partner, we measure whether the existing team ships every high-value partner clearing ≥ $100k/mo while automating away maintenance drag.",
+          assumptions: [
+            "Metric 1 (Capacity): % of engineering time spent shipping high-value custom integrations vs. firefighting intake bugs.",
+            "Metric 2 (Automated awareness): Time to detect a format break or silent drop — target same day (payload #1) vs. 3 days–3 weeks today.",
+            "Guardrails: 0 opted-out contacts reached; Ops stays ≤ ~2 hrs/wk."
+          ],
+          meta: "Source: Proposal §10 · Decision #040"
+        },
+        "24": {
+          title: "Honest Answer to Engineering’s Standard-Endpoint Push",
+          body: "Engineering is right that absorbing a partner’s format is still a custom translation. What changes: (1) we enforce the upgraded standard endpoint on everything we control + small partners, (2) translations land in one shared schema so downstream rules are built once, and (3) format drift alerts fire same day.",
+          meta: "Source: Proposal §3.3 · Decision #038"
+        },
+        "25": {
+          title: "1 in 5 Phone-Only Matches Is a Household Member",
+          body: "Phone matching recovers ~3% more returning customers (~2× conversion), but 20% of phone-only matches (~90/mo) are different household members sharing a number (e.g., Jen & Marcus Okafor). Link with rules instead of auto-merging.",
+          meta: "Source: packet/6_numbers_and_current_state.md · keyrock_02.json"
+        },
+        "26": {
+          title: "Scope Clarification From Clever (Q16 Answer)",
+          body: "Clever confirmed the ‘team won’t grow’ constraint covers lead ingestion only (not concierge/dialing), and welcomed concierge/dialing overflow ideas as a follow-on opportunity.",
+          meta: "Source: Clever Q16 answer (#054–#055)",
+          link: "#appendix", linkLabel: "Read Entry #055 in Decision Log ↓"
+        },
+        "27": {
+          title: "Brightside Manual-Dial Overflow Math (~$84k–$168k/mo)",
+          body: "Independently audited from Packet §5 (Sep 15) and §6 speed-to-lead decay. Brightside sends ~90 leads/business day into ~60/day of manual-dial capacity, leaving ~1/3 (~667 leads/mo) outside the 5-minute window.",
+          bars: [
+            { label: "Reached 5–30 min late (30% conversion loss)", val: "$84k / mo", pct: 30, cls: "orange" },
+            { label: "Reached > 1 hour late (60% conversion loss)", val: "$168k / mo", pct: 60, cls: "red" },
+            { label: "Never reached (100% loss ceiling)", val: "$280k / mo", pct: 100, cls: "red" }
+          ],
+          math: "Overflow share = (90 − 60) ÷ 90 = 1/3 (33.3%) of Brightside’s 2,000 leads/mo\nOverflow volume = 2,000 × 1/3 = 666.7 leads/mo (~670/mo)\nBrightside value/lead = 12% conv × $3,500 = $420/lead\nLow (5–30m late → 70% of normal = 30% loss): 666.7 × $420 × 30% = $84,000/mo\nHigh (>1 hr late → 40% of normal = 60% loss): 666.7 × $420 × 60% = $168,000/mo",
+          assumptions: [
+            "FCC 2024 ruling classifies AI voice as ‘artificial voice’ under TCPA, requiring prior express written consent—so AI voice cannot call Brightside’s implied-consent leads directly, only lower-value express-consent leads (subject to Compliance sign-off) to free human concierges for Brightside.",
+            "Assumes $420/lead reflects the pre-Sep-15 <5-minute dial baseline."
+          ],
+          meta: "Source: packet/5_incident_log.md (Sep 15) · packet/6_numbers_and_current_state.md · incident-math.md"
+        },
+        "28": {
+          title: "Working Prototype Scope & Audited Counts",
+          body: "Standard-library Python pipeline (prototype/, 1,311 lines incl. 20 passing unit/end-to-end tests) runs 41 real packet payloads + 3 synthetic Harbrook retry/event fixtures through the exact shared rules.",
+          math: "44 payloads in → 45 auditable decisions (harbrook_test_02 has 2 consumer contacts):\n19 autodial + 7 manual + 5 digital + 12 linked/updated/idempotent + 1 suppressed + 1 ops exception = 45\nAlerts emitted: 9 live monitor alerts · Tests passing: 20 / 20",
+          assumptions: [
+            "Honest boundary: proves rule logic, schema normalization, compliance precedence, and drift detection—does not prove production DB migration, live dialer webhooks, or load."
+          ],
+          meta: "Source: prototype/README.md · prototype/out/decisions.json"
+        },
+        "29": {
+          title: "Full 56-Entry Decision Log",
+          body: "Tracks every question, dead end, adversarial pushback, Clever Q&A update (#054–#055), and who made each call (Keenan vs. Clever vs. AI analysis) from Session 1 through this final build.",
+          meta: "Source: decision-log.md (#001–#056)"
+        },
+        "30": {
+          title: "Why NestQuote & Keyrock Ceilings Overstate Real Loss",
+          body: "Top-down failure rates sum to $332,388 (~$330k/mo), which overstates recoverable loss because ~76% of NestQuote failures are status re-sends on active deals and Keyrock’s 7% is mostly cross-partner duplicates (~1 in 20 leads) already being worked.",
+          math: "Top-down sum: NestQuote $157,464 + Keyrock $118,272 + HomeBase $28,512 + Brightside $16,800 + MoveMate $11,340 = $332,388 (~$330k/mo)\nBottom-up recoverable: ~$45,633/mo (~$45k/mo; see Citation 03)",
+          meta: "Source: incident-math.md · Decisions #036, #044"
+        }
       };
 
       const totalCites = Object.keys(citations).length;
@@ -2313,6 +2609,7 @@
       const drawerCiteNum = document.getElementById("drawerCiteNum");
       const drawerTitle = document.getElementById("drawerTitle");
       const drawerBody = document.getElementById("drawerBody");
+      const drawerRich = document.getElementById("drawerRich");
       const drawerMeta = document.getElementById("drawerMeta");
       const drawerLink = document.getElementById("drawerLink");
       const popover = document.getElementById("citePopover");
@@ -2322,6 +2619,39 @@
       let currentCite = "01";
       let activeBtn = null;
       let hideTimer = null;
+
+      function escHtml(s) {
+        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      function renderDrawerRich(data) {
+        if (!drawerRich) return;
+        const blocks = [];
+        if (data.bars && data.bars.length) {
+          blocks.push(`<div class="dr-card"><span class="dr-lbl">Visual Comparison</span><div class="dr-bars">${
+            data.bars.map((b) => `
+              <div class="dr-bar-row">
+                <div class="dr-bar-head"><span>${escHtml(b.label)}</span><span class="dr-bar-val">${escHtml(b.val)}</span></div>
+                <div class="dr-bar-track"><div class="dr-bar-fill ${b.cls || ""}" style="width:${Math.max(2, Math.min(100, b.pct))}%"></div></div>
+              </div>`).join("")
+          }</div></div>`);
+        }
+        if (data.math) {
+          blocks.push(`<div class="dr-card"><span class="dr-lbl">Audited Math &amp; Formulas</span><pre class="dr-math">${escHtml(data.math)}</pre></div>`);
+        }
+        if (data.quotes && data.quotes.length) {
+          blocks.push(`<div class="dr-card"><span class="dr-lbl">Original Packet Excerpt</span>${
+            data.quotes.map((q) => `<p class="dr-quote">${q}</p>`).join("")
+          }</div>`);
+        }
+        if (data.assumptions && data.assumptions.length) {
+          blocks.push(`<div class="dr-card"><span class="dr-lbl">Key Assumptions &amp; Context</span><ul class="dr-list">${
+            data.assumptions.map((a) => `<li>${escHtml(a)}</li>`).join("")
+          }</ul></div>`);
+        }
+        drawerRich.innerHTML = blocks.join("");
+        drawerRich.style.display = blocks.length ? "flex" : "none";
+      }
 
       function showPopover(num, btn) {
         if (window.matchMedia("(max-width: 760px)").matches) return;
@@ -2357,6 +2687,7 @@
         drawerCiteNum.textContent = `CITATION ${currentCite} OF ${totalCites}`;
         drawerTitle.textContent = data.title;
         drawerBody.textContent = data.body;
+        renderDrawerRich(data);
         drawerMeta.textContent = data.meta;
         if (data.link) {
           drawerLink.href = data.link;
@@ -2620,7 +2951,7 @@
             `<span class="term-crit">! SUPPRESSED</span> Owen Pruitt (Keyrock) — phone 602-555-0159 matched opted-out customer C-413491 (email differed). Zero contact, zero fee.`,
             `<span class="term-ok">✓ OPT-OUT WINS</span> Keisha Grant (Harbrook co-borrower) — Clever text opt-out overrode partner text:true.`,
             `<span class="term-warn">! 9 MONITOR ALERTS</span> HomeBase 'phone_number' rename caught on payload #1 · MoveMate no-phone · cash-offer-v3 missing consent · Brightside manual capacity.`,
-            `<span class="term-ok">DONE</span> 44 payloads in → <strong>45 decisions</strong> (19 autodial · 7 manual · 5 digital · 9 linked/updated/idempotent · 1 suppressed · 1 ops exception) · wrote out/report.html &amp; out/decisions.json`
+            `<span class="term-ok">DONE</span> 44 payloads in → <strong>45 decisions</strong> (19 autodial · 7 manual · 5 digital · 12 linked/updated/idempotent · 1 suppressed · 1 ops exception) · wrote out/report.html &amp; out/decisions.json`
           ];
           streamLines(lines, revealProtoResults);
         });
@@ -2665,9 +2996,9 @@
       const KNOWN_CUSTOMERS = [
         { id: "C-413491", name: "Owen Pruitt", emails: ["owen.pruitt@example.com"], phones: ["6025550159"], optOut: "All", deal: null },
         { id: "C-391451", name: "Keisha Grant", emails: ["keisha.grant@example.com"], phones: ["7045550193"], optOut: "Texts", deal: null },
-        { id: "C-499004", name: "Ruth Abernathy", emails: ["ruth.abernathy@example.com"], phones: ["3145550139"], optOut: "No", deal: { id: "D-499004", source: "Brightside", side: "sell", zip: "63118", status: "Active", ageDays: 196 } },
-        { id: "C-444315", name: "Jordan Pike", emails: ["jordan.pike@example.com"], phones: ["3145550191"], optOut: "No", deal: { id: "D-444315", source: "Brightside", side: "sell", zip: "63119", status: "Active", ageDays: 42 } },
-        { id: "C-452698", name: "Marcus Okafor", emails: ["marcus.okafor@example.com"], phones: ["3145550166"], optOut: "No", deal: { id: "D-452698", source: "MoveMate", side: "buy", zip: "63104", status: "Active", ageDays: 28 } }
+        { id: "C-433820", name: "Ruth Abernathy", emails: ["ruth.abernathy@example.com"], phones: ["3145550139"], optOut: "No", deal: { id: "D-499004", source: "Brightside", side: "sell", zip: "63118", status: "Active", ageDays: 196 } },
+        { id: "C-444315", name: "Jordan Pike", emails: ["jordan.pike@example.com"], phones: ["3145550191"], optOut: "No", deal: { id: "D-510552", source: "Brightside", side: "sell", zip: "63119", status: "Active", ageDays: 170 } },
+        { id: "C-452698", name: "Marcus Okafor", emails: ["marcus.okafor@example.com"], phones: ["3145550166"], optOut: "No", deal: { id: "D-519767", source: "MoveMate", side: "buy", zip: "63104", status: "Active", ageDays: 149 } }
       ];
 
       const SANDBOX_PRESETS = {
@@ -3053,8 +3384,9 @@
         const dual = parseInt(simDual.value, 10) / 100;
         simConvVal.textContent = `${simConv.value}%`;
         simDualVal.textContent = `${simDual.value}%`;
-        const perRef = Math.round(conv * 3882 * (1 + dual) - 150);
-        const monthly = Math.round((perRef * 250) / 1000);
+        const perRefExact = conv * 3882 * (1 + dual) - 150;
+        const perRef = Math.round(perRefExact);
+        const monthly = Math.round((perRefExact * 250) / 1000);
         simRevOut.textContent = `$${monthly.toLocaleString()}k / mo`;
         const label = monthly < 140 ? "Low scenario" : monthly > 320 ? "High scenario" : "Base band";
         simPerRefOut.textContent = `$${perRef.toLocaleString()} net / referral · ${label}`;
