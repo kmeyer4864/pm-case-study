@@ -1686,13 +1686,12 @@
 
       <div class="scenarios-grid">
         <div class="scenario-col chosen">
-          <div class="scenario-kicker">1 · Plan A — Live Thu, Oct 29 (~18–19 eng-days)</div>
-          <h4 class="scenario-title">Minimum Safe Harbrook (True Day-1 Blockers Only)</h4>
+          <div class="scenario-kicker">1 · Plan A — Oct 2 to Oct 28 → Live Oct 29 (~18–19d)</div>
+          <h4 class="scenario-title">Minimum Safe Harbrook (All Day-1 Blockers, Interleaved)</h4>
           <ul class="scenario-bullets">
-            <li><strong>Phone + email opt-out check &amp; stop overwriting phones (~2.5d):</strong> closes the email-only opt-out hole for Harbrook and every existing partner.<button class="cite" data-cite="11">11</button></li>
-            <li><strong>Per-channel consent &amp; person roles (~3d):</strong> stops Harbrook’s <code>text: true</code> from texting opted-out customers like Keisha Grant on Day 1, and separates loan officers from consumer leads.<button class="cite" data-cite="12">12</button></li>
-            <li><strong>Additive “Inbound Lead” + retry log (~2.5d):</strong> Stage-1 lead table next to today’s database so Harbrook’s 5× retries never create duplicate deals.</li>
-            <li><strong>Harbrook’s 2 webhooks (~10–11d):</strong> respond in &lt;10s, handle borrower + co-borrower, never dial loan officers, and create 2 deals under 1 $150 fee—<strong>live Thursday, Oct 29</strong>.</li>
+            <li><strong>Week 1 — Lead log + Harbrook webhooks (~6d):</strong> Additive “Inbound Lead” table (~2.5d) + Harbrook’s 2 async webhooks &amp; parser (~3.5d) so Harbrook starts sandbox testing on Day 5 instead of Day 15.</li>
+            <li><strong>Week 2 — Compliance rules during sandbox wait (~5.5d):</strong> Phone + email opt-outs without overwriting phones (~2.5d)<button class="cite" data-cite="11">11</button> + per-channel consent &amp; person roles so Clever’s opt-out beats partner consent (~3d).<button class="cite" data-cite="12">12</button></li>
+            <li><strong>Week 3–4 — Wire multi-person/2-deals + E2E QA (~7d):</strong> Connect borrower/co-borrower/2-deals-1-fee mapping into live compliance rules and complete sandbox QA for <strong>Thursday, Oct 29 go-live</strong>.</li>
           </ul>
         </div>
 
@@ -1854,93 +1853,70 @@
       </div>
 
       <div id="roadmapAccordion">
-        <!-- Phase 1 -->
+        <!-- Phase 1: All Pre-Launch Blockers Combined (Interleaved to De-Risk Partner Wait) -->
         <details class="roadmap-phase" open>
           <summary>
             <span><span class="status-tag tag-progress">PRE-LAUNCH</span></span>
-            <span><strong>Day-1 compliance &amp; Stage-1 data model:</strong> separate Inbound Lead log, phone + email opt-outs, stop overwriting phones, per-channel consent, and borrower/co-borrower/loan-officer roles</span>
-            <span class="rm-window">Oct 2 – Oct 13</span>
-            <span class="rm-days">~8d</span>
+            <span><strong>Minimum Safe Harbrook (Plan A → Live Thu, Oct 29):</strong> all Day-1 blockers in one interleaved sprint—stand up Lead log + Harbrook webhooks in Week 1 so partner sandbox starts early, build internal compliance rules during Week 2 wait time, then wire &amp; QA for Oct 29</span>
+            <span class="rm-window">Oct 2 – Oct 28</span>
+            <span class="rm-days">~18–19d</span>
             <span class="rm-chev">+</span>
           </summary>
           <div class="rm-body">
             <div class="rm-work-item">
               <div class="rm-work-top">
-                <span class="rm-work-title">1. Additive “Inbound Lead” table (Stage-1 data model)</span>
+                <span class="rm-work-title">Week 1 · 1. Additive “Inbound Lead” table (Stage-1 data model)</span>
                 <span class="rm-work-est">~2.5 eng-days</span>
               </div>
               <div class="rm-work-grid">
                 <div><span class="rm-work-lbl">What the work actually is</span>Create an append-only lead table alongside today’s Customer and Deal tables. Every webhook lands here first—storing the raw payload, partner ID, retry ID, and every routing/consent decision—before writing downstream. Zero breaking migration to live reporting or dialers.</div>
-                <div><span class="rm-work-lbl">Problems it solves</span>Ends blind debugging (only 2 of 7 sources keep raw payloads today), meets Ops’s requirement that every routing decision be explainable from the record, and gives Harbrook safe retry deduplication from Day 1.</div>
+                <div><span class="rm-work-lbl">Problems it solves</span>Unblocks Harbrook webhook landing immediately, ends blind debugging (only 2 of 7 sources keep raw payloads today), makes every decision explainable, and enables safe retry deduplication.</div>
               </div>
             </div>
             <div class="rm-work-item">
               <div class="rm-work-top">
-                <span class="rm-work-title">2. Phone + email opt-out check &amp; preserve contact history</span>
+                <span class="rm-work-title">Week 1 · 2. Harbrook async webhooks (&lt;10s SLA, 5× retry dedup &amp; parser)</span>
+                <span class="rm-work-est">~3.5 eng-days</span>
+              </div>
+              <div class="rm-work-grid">
+                <div><span class="rm-work-lbl">What the work actually is</span>Stand up Harbrook’s 2 webhooks (referrals + events) writing directly to the Inbound Lead table with &lt;10s HTTP 2xx accept, deduplication on <code>referral_id</code> / <code>event_id</code>, and stateless payload parsing/normalization (phone extensions, ranked contact points). Started in Week 1 so Harbrook connects their sandbox by Day 5 instead of Day 15.</div>
+                <div><span class="rm-work-lbl">Problems it solves</span>Surfaces external partner IT/sandbox delays in Week 1 instead of launch week, meets Harbrook’s 10-second timeout, and stops 5× retries from spawning duplicate deals.</div>
+              </div>
+            </div>
+            <div class="rm-work-item">
+              <div class="rm-work-top">
+                <span class="rm-work-title">Week 2 (while Harbrook tests sandbox) · 3. Phone + email opt-out check &amp; contact history</span>
                 <span class="rm-work-est">~2.5 eng-days</span>
               </div>
               <div class="rm-work-grid">
-                <div><span class="rm-work-lbl">What the work actually is</span>Stop overwriting a customer’s single phone/email when a new lead arrives; keep a multi-value contact history per person and check opt-outs against every phone and email on file before any lead enters dialing or texting. Backfill from retained 30-day raw payloads.</div>
-                <div><span class="rm-work-lbl">Problems it solves</span>Directly closes the Aug 12 TCPA breach (Owen Pruitt returning through Keyrock under a new email) and stops silent phone-number destruction (Sam Cho) across every partner at once.</div>
+                <div><span class="rm-work-lbl">What the work actually is</span>100% internal work built during Harbrook’s sandbox setup window: stop overwriting a customer’s single phone/email, preserve full contact history per person, and check opt-outs across every phone and email before dialing or texting (plus backfill from 30-day raw payloads).</div>
+                <div><span class="rm-work-lbl">Problems it solves</span>Directly closes the Aug 12 TCPA breach (Owen Pruitt returning under a new email) and stops silent phone overwrites (Sam Cho) across every partner—with zero calendar wait on Harbrook.</div>
               </div>
             </div>
             <div class="rm-work-item">
               <div class="rm-work-top">
-                <span class="rm-work-title">3. Per-channel consent rules &amp; explicit person roles</span>
+                <span class="rm-work-title">Week 2 (while Harbrook tests sandbox) · 4. Per-channel consent rules &amp; explicit person roles</span>
                 <span class="rm-work-est">~3 eng-days</span>
               </div>
               <div class="rm-work-grid">
                 <div><span class="rm-work-lbl">What the work actually is</span>Compute call, autodial, and text eligibility separately per person (each with a logged reason), enforce that Clever’s opt-out always beats partner consent flags, route implied consent to manual-dial lists only, and separate borrower, co-borrower, and loan officer (partner contact) roles.</div>
-                <div><span class="rm-work-lbl">Problems it solves</span>Prevents texting Harbrook co-borrower Keisha Grant over her Clever opt-out on Day 1, prevents autodialing Brightside implied-consent leads (Sep 15 breach), and ensures Harbrook loan officers are never dialed as consumer leads.</div>
+                <div><span class="rm-work-lbl">Problems it solves</span>Blocks texting Harbrook co-borrower Keisha Grant over her Clever opt-out on Day 1, prevents autodialing Brightside implied-consent leads (Sep 15 breach), and ensures Harbrook loan officers are never dialed.</div>
+              </div>
+            </div>
+            <div class="rm-work-item">
+              <div class="rm-work-top">
+                <span class="rm-work-title">Week 3–4 · 5. Wire Harbrook multi-person &amp; 2-deals / 1-fee mapping + E2E QA</span>
+                <span class="rm-work-est">~6.5–7.5 eng-days</span>
+              </div>
+              <div class="rm-work-grid">
+                <div><span class="rm-work-lbl">What the work actually is</span>Connect Harbrook’s parsed payloads through the live compliance layer: link co-borrowers to the borrower’s deal (called only if borrower unreachable), split <code>purchase_and_sale</code> into 2 deals tied to a single $150 fee, handle null <code>target_area</code>, and complete end-to-end sandbox QA ahead of Wed Oct 28 go/no-go.</div>
+                <div><span class="rm-work-lbl">Problems it solves</span>Unlocks Harbrook’s ~$246k/month base revenue on Thursday, October 29 with zero double-charged fees, zero dialed loan officers, and zero Day-1 compliance exposure.</div>
               </div>
             </div>
           </div>
         </details>
 
-        <!-- Phase 2 -->
-        <details class="roadmap-phase">
-          <summary>
-            <span><span class="status-tag tag-progress">PRE-LAUNCH</span></span>
-            <span><strong>Harbrook live integration (Plan A → Live Thu, Oct 29):</strong> 2 async webhooks (&lt;10s accept), 5× retry deduplication, multi-person parsing, and buy+sell mapping (2 deals under 1 $150 fee)</span>
-            <span class="rm-window">Oct 14 – Oct 28</span>
-            <span class="rm-days">~10–11d</span>
-            <span class="rm-chev">+</span>
-          </summary>
-          <div class="rm-body">
-            <div class="rm-work-item">
-              <div class="rm-work-top">
-                <span class="rm-work-title">1. Async referral &amp; event webhooks (&lt;10s SLA + idempotency)</span>
-                <span class="rm-work-est">~3.5 eng-days</span>
-              </div>
-              <div class="rm-work-grid">
-                <div><span class="rm-work-lbl">What the work actually is</span>Build Harbrook’s two dedicated endpoints that write immediately to the Inbound Lead table, return HTTP 2xx within 10 seconds, process asynchronously, and ignore repeat deliveries sharing the same <code>referral_id</code> or <code>event_id</code>.</div>
-                <div><span class="rm-work-lbl">Problems it solves</span>Meets Harbrook’s hard 10-second webhook timeout and prevents Harbrook’s up-to-5× retry policy from spawning duplicate customer deals or duplicate calls.</div>
-              </div>
-            </div>
-            <div class="rm-work-item">
-              <div class="rm-work-top">
-                <span class="rm-work-title">2. Multi-person referral &amp; 2-deals / 1-fee mapping</span>
-                <span class="rm-work-est">~3.5 eng-days</span>
-              </div>
-              <div class="rm-work-grid">
-                <div><span class="rm-work-lbl">What the work actually is</span>Parse borrower and co-borrower onto separate person records (linking co-borrower to the borrower’s deal so they are only dialed if the borrower is unreachable), store loan officer as partner contact only, and split <code>purchase_and_sale</code> referrals into 2 deals tied to a single $150 fee.</div>
-                <div><span class="rm-work-lbl">Problems it solves</span>Unlocks Harbrook’s ~$246k/month base revenue without double-paying referral fees, double-dialing spouses, or accidentally dialing loan officers.</div>
-              </div>
-            </div>
-            <div class="rm-work-item">
-              <div class="rm-work-top">
-                <span class="rm-work-title">3. Field normalization, sandbox QA &amp; Oct 29 launch verification</span>
-                <span class="rm-work-est">~3–4 eng-days</span>
-              </div>
-              <div class="rm-work-grid">
-                <div><span class="rm-work-lbl">What the work actually is</span>Handle phone extensions and ranked contact points, gracefully route referrals where <code>target_area</code> is null at open, and run end-to-end validation against Harbrook’s sandbox and test batch ahead of Oct 28 go/no-go.</div>
-                <div><span class="rm-work-lbl">Problems it solves</span>Prevents silent drops when zip/area arrives later in follow-up events and protects the Thursday, October 29 go-live date.</div>
-              </div>
-            </div>
-          </div>
-        </details>
-
-        <!-- Phase 3 -->
+        <!-- Phase 2 (was Phase 3) -->
         <details class="roadmap-phase">
           <summary>
             <span><span class="status-tag tag-hold">PARALLEL WAIT</span></span>
