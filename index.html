@@ -1859,15 +1859,15 @@
           <summary>
             <span><span class="status-tag tag-progress">PRE-LAUNCH</span></span>
             <span><strong>Day-1 compliance &amp; Stage-1 data model:</strong> separate Inbound Lead log, phone + email opt-outs, stop overwriting phones, per-channel consent, and borrower/co-borrower/loan-officer roles</span>
-            <span class="rm-window">Oct 2 – Oct 15</span>
-            <span class="rm-days">~13d</span>
+            <span class="rm-window">Oct 2 – Oct 13</span>
+            <span class="rm-days">~8d</span>
             <span class="rm-chev">+</span>
           </summary>
           <div class="rm-body">
             <div class="rm-work-item">
               <div class="rm-work-top">
                 <span class="rm-work-title">1. Additive “Inbound Lead” table (Stage-1 data model)</span>
-                <span class="rm-work-est">~4 eng-days</span>
+                <span class="rm-work-est">~2.5 eng-days</span>
               </div>
               <div class="rm-work-grid">
                 <div><span class="rm-work-lbl">What the work actually is</span>Create an append-only lead table alongside today’s Customer and Deal tables. Every webhook lands here first—storing the raw payload, partner ID, retry ID, and every routing/consent decision—before writing downstream. Zero breaking migration to live reporting or dialers.</div>
@@ -1877,7 +1877,7 @@
             <div class="rm-work-item">
               <div class="rm-work-top">
                 <span class="rm-work-title">2. Phone + email opt-out check &amp; preserve contact history</span>
-                <span class="rm-work-est">~4 eng-days</span>
+                <span class="rm-work-est">~2.5 eng-days</span>
               </div>
               <div class="rm-work-grid">
                 <div><span class="rm-work-lbl">What the work actually is</span>Stop overwriting a customer’s single phone/email when a new lead arrives; keep a multi-value contact history per person and check opt-outs against every phone and email on file before any lead enters dialing or texting. Backfill from retained 30-day raw payloads.</div>
@@ -1887,7 +1887,7 @@
             <div class="rm-work-item">
               <div class="rm-work-top">
                 <span class="rm-work-title">3. Per-channel consent rules &amp; explicit person roles</span>
-                <span class="rm-work-est">~5 eng-days</span>
+                <span class="rm-work-est">~3 eng-days</span>
               </div>
               <div class="rm-work-grid">
                 <div><span class="rm-work-lbl">What the work actually is</span>Compute call, autodial, and text eligibility separately per person (each with a logged reason), enforce that Clever’s opt-out always beats partner consent flags, route implied consent to manual-dial lists only, and separate borrower, co-borrower, and loan officer (partner contact) roles.</div>
@@ -1902,7 +1902,7 @@
           <summary>
             <span><span class="status-tag tag-progress">PRE-LAUNCH</span></span>
             <span><strong>Harbrook live integration:</strong> 2 async webhooks (&lt;10s accept), 5× retry deduplication, multi-person parsing, and buy+sell mapping (2 deals under 1 $150 fee)</span>
-            <span class="rm-window">Oct 16 – Nov 4*</span>
+            <span class="rm-window">Oct 14 – Oct 30*</span>
             <span class="rm-days">~14d*</span>
             <span class="rm-chev">+</span>
           </summary>
@@ -1945,7 +1945,7 @@
           <summary>
             <span><span class="status-tag tag-hold">PARALLEL WAIT</span></span>
             <span><strong>Shared status updates (NestQuote + Harbrook):</strong> pulled into Harbrook sandbox/QA wait windows when open, otherwise immediately after launch</span>
-            <span class="rm-window">Oct wait / Nov 5–11</span>
+            <span class="rm-window">Oct wait / Nov 2–6</span>
             <span class="rm-days">~5d</span>
             <span class="rm-chev">+</span>
           </summary>
@@ -1978,7 +1978,7 @@
           <summary>
             <span><span class="status-tag tag-todo">FAST-FOLLOW</span></span>
             <span><strong>Full Lead → Person → Deal model, remaining leaks &amp; automated triage:</strong> Stage-2 lead model, duplicate linking + credit rules, phone identity, drift → AI Fix PR loop, and email-only routing</span>
-            <span class="rm-window">Nov 12 – Dec 18</span>
+            <span class="rm-window">Nov 9 – Dec 10</span>
             <span class="rm-days">~22d</span>
             <span class="rm-chev">+</span>
           </summary>
@@ -2041,7 +2041,7 @@
           <summary>
             <span><span class="status-tag tag-todo">SCALE</span></span>
             <span><strong>Make future partners &amp; Clever pages cheap:</strong> upgraded standard API with consent, landing-page contract, config-based simple mappings, and partner payload validator</span>
-            <span class="rm-window">Jan – Feb</span>
+            <span class="rm-window">Dec – Jan</span>
             <span class="rm-days">~15d</span>
             <span class="rm-chev">+</span>
           </summary>
@@ -2081,7 +2081,7 @@
       </div>
 
       <p class="body-para" style="margin-top:14px;font-size:12px;color:var(--muted-lead);">
-        *<strong>Friday, Oct 16 Checkpoint:</strong> Anchored to Clever’s ~2-week typical build benchmark, Phase 1 + Harbrook runs ~27 eng-days at typical pace vs. 19 business days before Oct 29. If Harbrook’s bespoke work isn’t tracking cleanly by Oct 16, bring in a 2–3 week contractor or negotiate a short launch buffer—Day-1 opt-out, consent, and Stage-1 lead logging never slip.<button class="cite" data-cite="22">22</button>
+        *<strong>Friday, Oct 16 Checkpoint:</strong> Anchored to Clever’s ~2-week typical build benchmark, Phase 1 (~8d) + Harbrook (~14d) totals ~22 eng-days against 19 business days before Oct 29. If Harbrook’s bespoke work isn’t tracking cleanly by Oct 16, bring in a 2–3 week contractor or negotiate a short launch buffer—Day-1 opt-out, consent, and Stage-1 lead logging never slip.<button class="cite" data-cite="22">22</button>
       </p>
 
       <!-- Resources & Metrics -->
@@ -2473,7 +2473,7 @@
         "19": { title: "Harbrook Net Revenue per Conversion ($4,480)", body: "Gross per converted side ($3,882) × (1 + 33% buy+sell mix) minus one $150 flat referral fee = $986 net per referral, or ~$4,480 per converted referral (~$246k/month at 250 referrals).", meta: "Source: Proposal Appendix B", link: "#appendix", linkLabel: "Adjust Buy+Sell Mix in Simulator ↓" },
         "20": { title: "Why Human Review Queues Collapse (~840/mo vs. 8.7 Ops hrs)", body: "Phone-only matches (~3% ≈ 450/mo) plus cross-partner duplicates (~3% ≈ 390/mo) create ~840 manual decisions/month (~1,680 at 2× volume) against ~8.7 hours/month of Ops capacity. Pre-launch policy defaults are mandatory.", meta: "Source: Scrutiny audit · Decision #035 & #042" },
         "21": { title: "Clever’s Real Build-Time Benchmark (Q10)", body: "Clever confirmed a typical custom integration takes ‘a couple of weeks of mostly focused time’ (build, internal test, partner test), longer with bespoke work, and that new builds are intermittent with ‘the majority of the time’ spent on maintenance or unrelated work.", meta: "Source: Clever Q10 answer (#054)", link: "#appendix", linkLabel: "Read Entry #054 in Decision Log ↓" },
-        "22": { title: "Oct 16 Checkpoint & Pace Assumption", body: "There are 19 business days from Fri Oct 2 to Thu Oct 29 (~15–18 working days after ongoing incidents). Minimum Safe Harbrook (~10–12 eng-days AI-assisted) leaves healthy buffer; if pace tracks closer to typical (~27d), the Oct 16 checkpoint triggers a 2–3 week contractor or short buffer.", meta: "Source: Schedule math · Decision #031" },
+        "22": { title: "Oct 16 Checkpoint & Schedule Math", body: "There are 19 business days from Fri Oct 2 to Thu Oct 29. Phase 1 (~8 eng-days) + Harbrook (~14 eng-days) totals ~22 eng-days—tight enough that Friday Oct 16 serves as a clear checkpoint to add a 2–3 week contractor or negotiate a short buffer while keeping Day-1 opt-out and consent fixes non-negotiable.", meta: "Source: Schedule math · Decision #031" },
         "23": { title: "North Star & Team Operating Metrics", body: "North star: revenue from partner leads (raw lead count doubles regardless). Team metrics: (1) time to get a new partner live (baseline ~2 focused weeks per Clever), and (2) time to detect format drift & open a fix PR (baseline 3 days–3 weeks; prototype detects HomeBase on payload #1).", meta: "Source: Proposal §10 · Decision #040" },
         "24": { title: "Honest Answer to Engineering’s Standard-Endpoint Push", body: "Engineering is right that absorbing a partner’s format is still a custom translation. What changes: (1) we enforce the upgraded standard endpoint on everything we control + small partners, (2) translations land in one shared schema so downstream rules are built once, and (3) format drift alerts fire same day.", meta: "Source: Proposal §3.3 · Decision #038" },
         "25": { title: "1 in 5 Phone-Only Matches Is a Household Member", body: "Phone matching recovers ~3% more returning customers (~2× conversion), but 20% of phone-only matches are different household members sharing a number (e.g., Jen & Marcus Okafor). Auto-merging corrupts records irreversibly; link with explicit rules instead.", meta: "Source: Packet Matching Stats & Keyrock payload 02" },
