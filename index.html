@@ -1995,8 +1995,8 @@
                 <span class="rm-work-est">~5 eng-days</span>
               </div>
               <div class="rm-work-grid">
-                <div><span class="rm-work-lbl">What the work actually is</span>Monitor three signals per source (unexpected/missing fields vs. baseline shape, spikes in non-dialable leads, zero volume) into a daily Ops digest—and feed retained raw payloads to an AI coding agent that drafts a regression test and fix PR for mandatory human engineering review.</div>
-                <div><span class="rm-work-lbl">Problems it solves</span>Catches silent breaks like Sep 8 HomeBase (<code>phone</code> → <code>phone_number</code>, 3 days unnoticed) on payload #1 and keeps ongoing maintenance off our lone engineer’s plate as volume doubles.</div>
+                <div><span class="rm-work-lbl">What the work actually is</span>Monitor three signals per source (unexpected/missing fields vs. baseline shape, spikes in non-dialable leads, zero volume) into a daily Ops digest—and feed retained raw payloads to an AI coding agent that drafts a regression test and fix PR. <strong>Built-in safety guardrail:</strong> mandatory human engineering review on every AI-drafted PR, with hard repo/CI rules enforcing zero auto-merge on consent, opt-out, or billing logic.</div>
+                <div><span class="rm-work-lbl">Problems it solves</span>Catches silent breaks like Sep 8 HomeBase (<code>phone</code> → <code>phone_number</code>, 3 days unnoticed) on payload #1, prevents AI-drafted incident PRs from introducing compliance or billing bugs, and keeps routine maintenance off our lone engineer’s plate as volume doubles.</div>
               </div>
             </div>
             <div class="rm-work-item">
