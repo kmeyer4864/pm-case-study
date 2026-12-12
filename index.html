@@ -2930,9 +2930,10 @@
           ],
           math: "1. NestQuote: 340 leads ÷ 14d × 30.4d/mo = 738/mo\n   738 × $162/lead × 30% signal (est., 20–50%) × 90% capture = $32,293/mo ($22k–$54k)\n2. MoveMate: 112 leads ÷ 18d (mid-Aug→Sep 2) × 30.4d/mo = 189/mo\n   189 × $105/lead × 40% digital proxy (est.) × 90% capture = $7,150/mo\n3. HomeBase: 1,200/mo ÷ 30.4 × 3.3d (Sat Sep 5→Tue Sep 8) = 130.3 leads\n   130.3 × $264/lead × 60% late-email loss (est.) × 90% capture ÷ 3 mo = $6,190/mo\nTotal: $32.3k + $7.2k + $6.2k = $45,633/mo (~$45k/mo · ~$91k/mo at 2×)",
           assumptions: [
-            "Judgment calls explicitly flagged: 30% recoverable signal on NestQuote re-sends (pre-approved buyers likely convert above 9% average, making 30% conservative), 40% digital-only proxy on MoveMate, 60% late-email loss on HomeBase, and 90% capture rate.",
+            "Packet proof inside NestQuote’s 10 sample payloads (4 trip the 180-day dup rule): (1) Monica Reyes (nestquote_04) is a true false duplicate whose prior HomeBase deal was Lost 170 days ago (repeat leads convert ~2×); (2) Nina Castillo (nestquote_05, pre_approved 3 months after initial lead) & Tom Alvarez (nestquote_03, touring) are high-intent status updates disguised as lead.created; (3) Brian Tate (nestquote_09) is a true active cross-partner dup. That mix is why we count 30% (20–50% range), not 100% ($120k/mo).",
+            "Judgment calls explicitly flagged: 30% blended recoverable share on NestQuote dup-flagged leads, 40% digital-only proxy on MoveMate, 60% late-email loss on HomeBase, and 90% capture rate.",
             "MoveMate caveat: 189/mo (~10.5%) exceeds MoveMate’s reported 6% failure rate (108/mo), and 5 of 6 sample MoveMate leads lack a zip needed for digital concierge, so $7.2k/mo is an upper-end estimate.",
-            "Why we don’t quote the ~$332k/mo top-down ceiling: ~76% of NestQuote failures are status re-sends on active deals, and ~1 in 20 Keyrock leads are duplicates already being worked."
+            "Why we don’t quote the ~$332k/mo top-down ceiling: ~76% of NestQuote failures are duplicate-flagged re-sends/matches, and ~1 in 20 Keyrock leads are duplicates already being worked."
           ],
           meta: "Source: packet/5_incident_log.md · packet/6_numbers_and_current_state.md · incident-math.md",
           link: "#prototype", linkLabel: "Inspect Before vs. After in Prototype ↓"
