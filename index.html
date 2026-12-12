@@ -47,6 +47,84 @@
       color: #FDE68A;
     }
 
+    /* Hero Loom context badge + Bottom Back-to-Loom CTA */
+    .vid.studio .st-top {
+      right: 22px;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .vid.studio .st-pill {
+      white-space: nowrap;
+    }
+    .st-hint-pill {
+      font-family: 'Poppins', -apple-system, sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 4px 11px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+      white-space: nowrap;
+      transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
+    }
+    .st-hint-pill.is-ready {
+      background: rgba(0, 179, 115, 0.22);
+      border-color: rgba(0, 179, 115, 0.55);
+      color: #a7f3d0;
+    }
+    @media (max-width: 600px) {
+      .vid.studio .st-top { left: 12px; right: 12px; top: 10px; gap: 6px; }
+      .vid.studio .st-pill { font-size: 9px; padding: 3px 8px; letter-spacing: 0.08em; }
+      .st-hint-pill { font-size: 9.5px; padding: 3px 8px; }
+    }
+    .modal-box {
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    #resultsShell .loom-return-card {
+      margin-top: 44px;
+      background: radial-gradient(126% 128% at 80% -12%, #14406f 0%, #0c2039 48%, #070d15 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 26px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      box-shadow: 0 18px 42px rgba(8, 14, 22, 0.16);
+    }
+    #resultsShell .loom-return-card .eyebrow { color: #93c5fd; }
+    #resultsShell .loom-return-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 27px;
+      color: #ffffff;
+      margin: 8px 0 6px 0;
+    }
+    #resultsShell .loom-return-sub {
+      font-size: 12.5px;
+      line-height: 19px;
+      color: rgba(255, 255, 255, 0.78);
+      margin: 0;
+      max-width: 540px;
+    }
+    #resultsShell .loom-return-btn {
+      font-family: 'Poppins', -apple-system, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: #08150f;
+      background: #00b373;
+      padding: 11px 20px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: transform 140ms ease, opacity 140ms ease;
+    }
+    #resultsShell .loom-return-btn:hover { opacity: 0.94; transform: translateY(-1px); }
+
     /* ============================================================
        2. SCOPED CALM EDITORIAL CASE STUDY RESULTS (#resultsShell)
        100% faithful to our calm editorial design, isolated from site.css
@@ -1403,6 +1481,7 @@
       <div class="st-glow" aria-hidden="true"></div>
       <div class="st-top">
         <span class="st-pill"><span class="rec-dot"></span>Loom · K. Meyer</span>
+        <span class="st-hint-pill" data-loom-badge>Best watched after reading ↓</span>
       </div>
       <span class="play" aria-hidden="true">
         <svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></svg>
@@ -2243,6 +2322,16 @@
           <li><strong>2. Shift the lowest-value dialed leads off concierge plates:</strong> move the lowest expected-value leads currently being called onto (a) a <strong>prefilled digital path</strong>, (b) a <strong>text-to-confirm-call path</strong> so concierges only dial confirmed interest, and (c) a <strong>piloted AI voice assistant</strong> (on express-consent leads) that gets the consumer on the line and warm-transfers live connects to a home concierge.</li>
         </ul>
       </div>
+
+      <!-- Back to Top Loom Callout -->
+      <div class="loom-return-card" id="backToLoomCard">
+        <div>
+          <p class="eyebrow">FINISH WITH THE 3-MIN LOOM</p>
+          <h3 class="loom-return-title">Now that you’ve seen the plan: the call I’m least sure of</h3>
+          <p class="loom-return-sub">A 3-minute walkthrough on why I’d ship Harbrook + Day-1 compliance fixes inside 19 weekdays, where the risk still sits, and what would change my mind.</p>
+        </div>
+        <button type="button" class="loom-return-btn" id="backToLoomBtn">Back to Loom Video ↑</button>
+      </div>
     </section>
   </main>
 
@@ -2292,6 +2381,22 @@
   </div>
 </aside>
 
+<!-- ══════════════════════════ LOOM CONTEXT-GATE MODAL (SHOWN IF CLICKED BEFORE READING) ══════════════════════════ -->
+<div class="modal" id="loomGateModal" role="dialog" aria-modal="true" aria-labelledby="loomGateTitle">
+  <div class="modal-box">
+    <button type="button" class="modal-close" data-modal-close aria-label="Close">&times;</button>
+    <div class="ic" style="margin:0 auto 14px">
+      <svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg>
+    </div>
+    <h3 id="loomGateTitle" style="margin:0">Quick heads-up before you press play</h3>
+    <p style="margin-top:10px">This 3-minute Loom unpacks <strong>the decision I’m least sure of</strong> (Harbrook’s Oct 29 sequencing), so it’ll make a lot more sense once you’ve skimmed the problem and plan below. There’s a jump link right back up to this video at the end.</p>
+    <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;align-items:center;justify-content:center;">
+      <button type="button" class="btn" id="gateReadFirstBtn" style="margin-top:0">Read the Case Study First ↓</button>
+      <button type="button" class="btn ghost" id="gateWatchAnywayBtn" style="margin-top:0">Watch anyway →</button>
+    </div>
+  </div>
+</div>
+
 <!-- ══════════════════════════ LOOM OUTLINE MODAL ══════════════════════════ -->
 <div class="modal" id="loomModal" role="dialog" aria-modal="true" aria-labelledby="loomTitle">
   <div class="modal-box wide">
@@ -2337,6 +2442,30 @@
     const systemsState = document.getElementById("systemsCardState");
     const resultHashes = new Set(["#problem", "#plan", "#tradeoffs", "#prototype", "#valuationCalc", "#follow-on"]);
 
+    // Context-gated Loom unlock: unlocks once reader scrolls to #tradeoffs/#prototype/#follow-on, after 90s reading, or via bottom CTA
+    let readTimerStarted = false;
+    function armLoomReadUnlock() {
+      if (readTimerStarted) return;
+      readTimerStarted = true;
+      setTimeout(() => {
+        if (window.KEEN && window.KEEN.unlockLoom) window.KEEN.unlockLoom(false);
+      }, 90000);
+      if ("IntersectionObserver" in window) {
+        const targets = ["#tradeoffs", "#prototype", "#follow-on"]
+          .map((sel) => document.querySelector(sel))
+          .filter(Boolean);
+        if (targets.length) {
+          const io = new IntersectionObserver((entries) => {
+            if (entries.some((e) => e.isIntersecting)) {
+              if (window.KEEN && window.KEEN.unlockLoom) window.KEEN.unlockLoom(false);
+              io.disconnect();
+            }
+          }, { threshold: 0.15 });
+          targets.forEach((el) => io.observe(el));
+        }
+      }
+    }
+
     function openResultsAndScroll(targetHash) {
       const wasOpen = resultsShell.classList.contains("is-open");
       if (!wasOpen) {
@@ -2348,6 +2477,7 @@
         }
         if (systemsState) systemsState.textContent = "Case study results open below ↓";
       }
+      armLoomReadUnlock();
       if (targetHash) {
         const targetEl = document.querySelector(targetHash);
         if (targetEl) {
@@ -2381,6 +2511,34 @@
         const modal = document.getElementById("loomModal");
         if (modal) modal.classList.remove("open");
         openResultsAndScroll("#plan");
+      });
+    }
+
+    const gateReadFirstBtn = document.getElementById("gateReadFirstBtn");
+    if (gateReadFirstBtn) {
+      gateReadFirstBtn.addEventListener("click", () => {
+        const gate = document.getElementById("loomGateModal");
+        if (gate) gate.classList.remove("open");
+        openResultsAndScroll("#problem");
+      });
+    }
+    const gateWatchAnywayBtn = document.getElementById("gateWatchAnywayBtn");
+    if (gateWatchAnywayBtn) {
+      gateWatchAnywayBtn.addEventListener("click", () => {
+        const gate = document.getElementById("loomGateModal");
+        if (gate) gate.classList.remove("open");
+        if (window.KEEN && window.KEEN.unlockLoom) window.KEEN.unlockLoom(true);
+      });
+    }
+    const backToLoomBtn = document.getElementById("backToLoomBtn");
+    if (backToLoomBtn) {
+      backToLoomBtn.addEventListener("click", () => {
+        if (window.KEEN && window.KEEN.unlockLoom) window.KEEN.unlockLoom(false);
+        const hero = document.getElementById("welcome");
+        if (hero) hero.scrollIntoView({ behavior: "smooth", block: "start" });
+        setTimeout(() => {
+          if (window.KEEN && window.KEEN.unlockLoom) window.KEEN.unlockLoom(true);
+        }, 550);
       });
     }
 

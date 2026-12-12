@@ -42,24 +42,65 @@
     a.setAttribute('href', base + sep + 'name=' + encodeURIComponent(resolvedName) + hash);
   });
 
-  /* ---------- Loom slot hydration ---------- */
-  document.querySelectorAll('[data-loom-slot]').forEach(function (slot) {
+  /* ---------- Loom slot hydration (context-gated until reader scrolls the case study) ---------- */
+  var loomUnlocked = false;
+
+  function launchLoomDirectly() {
     if (LOOM_EMBED_URL) {
-      slot.classList.add('live');
-      slot.innerHTML = '<iframe class="loom-frame" src="' + LOOM_EMBED_URL + '" allowfullscreen allow="autoplay; fullscreen; picture-in-picture" title="3-minute Loom walkthrough"></iframe>';
-    } else {
-      slot.addEventListener('click', function () {
-        var modal = document.getElementById('loomModal');
-        if (modal) modal.classList.add('open');
+      document.querySelectorAll('[data-loom-slot]').forEach(function (slot) {
+        if (!slot.classList.contains('live')) {
+          slot.classList.add('live');
+          slot.innerHTML = '<iframe class="loom-frame" src="' + LOOM_EMBED_URL + '" allowfullscreen allow="autoplay; fullscreen; picture-in-picture" title="3-minute Loom walkthrough"></iframe>';
+        }
       });
-      slot.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          var modal = document.getElementById('loomModal');
-          if (modal) modal.classList.add('open');
+    } else {
+      var modal = document.getElementById('loomModal');
+      if (modal) modal.classList.add('open');
+    }
+  }
+
+  function unlockLoom(autoLaunch) {
+    loomUnlocked = true;
+    document.querySelectorAll('[data-loom-badge]').forEach(function (el) {
+      el.textContent = '✓ Ready to watch';
+      el.classList.add('is-ready');
+    });
+    if (LOOM_EMBED_URL) {
+      document.querySelectorAll('[data-loom-slot]').forEach(function (slot) {
+        if (!slot.classList.contains('live')) {
+          slot.classList.add('live');
+          slot.innerHTML = '<iframe class="loom-frame" src="' + LOOM_EMBED_URL + '" allowfullscreen allow="autoplay; fullscreen; picture-in-picture" title="3-minute Loom walkthrough"></iframe>';
         }
       });
     }
+    if (autoLaunch) launchLoomDirectly();
+  }
+
+  window.KEEN.unlockLoom = unlockLoom;
+  window.KEEN.isLoomUnlocked = function () { return loomUnlocked; };
+
+  function handleLoomClick() {
+    if (loomUnlocked) {
+      launchLoomDirectly();
+    } else {
+      var gate = document.getElementById('loomGateModal');
+      if (gate) gate.classList.add('open');
+      else unlockLoom(true);
+    }
+  }
+
+  document.querySelectorAll('[data-loom-slot]').forEach(function (slot) {
+    slot.addEventListener('click', function () {
+      if (slot.classList.contains('live')) return;
+      handleLoomClick();
+    });
+    slot.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        if (slot.classList.contains('live')) return;
+        e.preventDefault();
+        handleLoomClick();
+      }
+    });
   });
 
   /* Modal close handlers */
