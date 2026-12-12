@@ -952,100 +952,79 @@
     #resultsShell .tri-red { color: var(--red); font-size: 9px; line-height: 19px; flex-shrink: 0; }
     #resultsShell .tri-green { color: var(--accent-green); font-size: 9px; line-height: 19px; flex-shrink: 0; }
 
-    /* 4. Working Prototype Section */
-    #resultsShell .proto-layout {
-      margin-top: 34px;
+    /* 4. Working Prototype Section (Clean 2-Col Before Cards + Dark Terminal Runner Bar) */
+    #resultsShell .proto-before-grid {
+      margin-top: 26px;
       display: grid;
-      grid-template-columns: 370px 1fr;
-      gap: 24px;
-      align-items: start;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
     }
-    #resultsShell .proto-sidebar {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    #resultsShell .proto-side-block {
+    #resultsShell .proto-box {
       background: var(--bg-subtle);
       border: 1px solid var(--border-light);
-      border-radius: 10px;
+      border-radius: 14px;
       padding: 20px 22px;
       box-shadow: var(--shadow-card);
     }
-    #resultsShell .proto-side-title {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--ink-primary);
-      margin: 0 0 8px 0;
+    #resultsShell .proto-box.before-bad {
+      background: #fff9f9;
+      border-color: #f3d6d8;
     }
-    #resultsShell .proto-side-sub {
+    #resultsShell .proto-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+    #resultsShell .proto-box.before-bad .proto-kicker { color: var(--red); }
+    #resultsShell .proto-box p {
       margin: 0;
+      font-size: 13.5px;
+      line-height: 21px;
+      color: var(--ink-body);
+    }
+    #resultsShell .proto-box p strong { color: var(--ink-primary); font-weight: 600; }
+    #resultsShell .proto-box ul {
+      margin: 0;
+      padding-left: 18px;
       font-size: 13px;
       line-height: 20px;
       color: var(--ink-body);
-    }
-    #resultsShell .proto-risk-list {
-      list-style: none;
-      margin: 12px 0 0 0;
-      padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
-    #resultsShell .proto-risk-list li {
+    #resultsShell .proto-box ul strong { color: var(--ink-primary); font-weight: 600; }
+
+    /* Sleek Dark Terminal Runner Bar */
+    #resultsShell .runner-shell {
+      margin-top: 20px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-light);
       background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: 7px;
-      padding: 10px 12px;
-      font-size: 12.5px;
-      line-height: 18px;
-      color: var(--ink-body);
-    }
-    #resultsShell .proto-risk-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-    #resultsShell .proto-risk-head strong { color: var(--ink-primary); font-weight: 600; font-size: 12.5px; }
-    #resultsShell .risk-badge-red {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: var(--red);
-      background: var(--red-soft);
-      padding: 2px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    #resultsShell .proto-panel {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-light);
-      border-radius: 10px;
-      padding: 22px;
       box-shadow: var(--shadow-card);
     }
-    #resultsShell .proto-queue-bar {
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: 8px;
-      padding: 14px 18px;
+    #resultsShell .runner-bar {
+      background: #161e26;
+      color: #ffffff;
+      padding: 15px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
       flex-wrap: wrap;
+      gap: 12px;
     }
-    #resultsShell .proto-queue-left { display: flex; align-items: baseline; gap: 10px; }
-    #resultsShell .proto-queue-count { font-size: 22px; font-weight: 700; color: var(--ink-primary); }
-    #resultsShell .proto-queue-label { font-size: 13.5px; color: var(--ink-body); }
-    #resultsShell .proto-queue-status {
+    #resultsShell .runner-cmd {
       font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--ink-muted);
-      display: inline-flex;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.9);
+      display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 9px;
     }
     #resultsShell .runner-dot {
       width: 7px;
@@ -1054,78 +1033,63 @@
       background: var(--accent-green);
       display: inline-block;
     }
-    #resultsShell .run-btn {
-      margin-top: 14px;
-      width: 100%;
-      height: 50px;
-      padding: 0 20px;
-      border-radius: 7px;
-      background: var(--accent-blue);
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: background-color 160ms ease, transform 120ms ease;
-    }
-    #resultsShell .run-btn:hover { background: #0062c7; }
-    #resultsShell .run-btn:active { transform: scale(0.99); }
-    #resultsShell .run-btn.secondary {
-      margin-top: 0;
-      width: auto;
-      height: 34px;
-      padding: 0 12px;
-      background: #ffffff;
-      color: var(--ink-body);
-      border: 1px solid var(--border-light);
-      font-size: 12px;
-      font-weight: 500;
-    }
-    #resultsShell .run-btn.secondary:hover {
-      border-color: var(--ink-primary);
-      color: var(--ink-primary);
-      background: #ffffff;
-    }
-    #resultsShell .runner-sub-actions {
-      margin-top: 12px;
+    #resultsShell .runner-actions {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
+    #resultsShell .run-btn {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: var(--accent-green);
+      color: #08150f;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 140ms ease, transform 120ms ease;
+    }
+    #resultsShell .run-btn:hover { opacity: 0.92; }
+    #resultsShell .run-btn:active { transform: scale(0.98); }
+    #resultsShell .run-btn.secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+    #resultsShell .run-btn.secondary:hover { background: rgba(255, 255, 255, 0.2); }
     #resultsShell .runner-term {
       display: none;
-      margin-top: 14px;
-      background: #161e26;
-      color: #e5e7eb;
-      border-radius: 8px;
-      padding: 14px 16px;
+      background: #10151b;
+      color: #d6dde5;
+      padding: 16px 20px;
       font-family: var(--font-mono);
       font-size: 11.5px;
       line-height: 18px;
       white-space: pre-wrap;
       max-height: 220px;
       overflow-y: auto;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
     #resultsShell .runner-term.open { display: block; }
-    #resultsShell .runner-term .ok { color: #34d399; }
-    #resultsShell .runner-term .warn { color: #fbbf24; }
-    #resultsShell .runner-term .dim { color: #94a3b8; }
+    #resultsShell .term-ok { color: #34d399; }
+    #resultsShell .term-warn { color: #fbbf24; }
+    #resultsShell .term-crit { color: #f87171; }
+    #resultsShell .term-dim { color: #8b95a5; }
 
     #resultsShell .proto-gate {
-      margin-top: 14px;
-      padding: 14px 16px;
-      background: #ffffff;
+      margin-top: 16px;
+      padding: 20px 24px;
+      background: var(--bg-subtle);
       border: 1px dashed var(--border-frame);
-      border-radius: 8px;
-      font-size: 12.5px;
-      line-height: 19px;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 20px;
       color: var(--ink-body);
       text-align: center;
     }
+    #resultsShell .proto-gate strong { color: var(--ink-primary); }
     #resultsShell .proto-gate.hidden { display: none; }
     #resultsShell .proto-results-wrap {
       display: none;
@@ -1138,23 +1102,21 @@
     #resultsShell .after-banner {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
+      gap: 16px;
+      background: #f4fbf8;
+      border: 1px solid #cceee0;
+      border-radius: 14px;
+      padding: 18px 22px;
       margin-bottom: 18px;
-    }
-    #resultsShell .after-banner > div {
-      background: #ffffff;
-      border: 1px solid rgba(0, 179, 115, 0.35);
-      border-radius: 9px;
-      padding: 15px 16px;
     }
     #resultsShell .after-stat-num {
       font-family: var(--font-serif);
       font-size: 24px;
       line-height: 28px;
-      color: var(--green-text);
+      color: var(--ink-primary);
     }
     #resultsShell .after-stat-lbl {
-      margin-top: 6px;
+      margin-top: 5px;
       font-size: 12px;
       line-height: 17.5px;
       color: var(--ink-body);
@@ -1162,26 +1124,28 @@
 
     /* Tabs, Filter Chips & Tables */
     #resultsShell .pace-toggle {
-      display: flex;
-      gap: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg-card);
+      padding: 4px;
+      border-radius: 999px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
     #resultsShell .pace-btn {
-      padding: 8px 14px;
-      border-radius: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
       font-size: 12.5px;
       font-weight: 500;
       color: var(--ink-body);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-light);
+      background: transparent;
       transition: all 140ms ease;
     }
-    #resultsShell .pace-btn:hover { color: var(--ink-primary); border-color: var(--border-frame); }
+    #resultsShell .pace-btn:hover { color: var(--ink-primary); }
     #resultsShell .pace-btn.active {
-      background: var(--blue-soft);
-      color: var(--accent-blue);
-      border-color: rgba(0, 117, 235, 0.25);
+      background: var(--ink-primary);
+      color: #ffffff;
     }
     #resultsShell .tab-panel { display: none; }
     #resultsShell .tab-panel.active { display: block; }
@@ -1502,91 +1466,73 @@
     }
     #resultsShell .calc-tiers-ref strong { color: var(--ink-primary); font-weight: 600; }
 
-    /* 5. Follow-On Box & Centered Dark Finish Banner */
+    /* 5. Follow-On Box & Studio-Gradient Return Banner (matches Hero Loom Card) */
     #resultsShell .followon-box {
-      margin-top: 28px;
-      background: var(--bg-card);
+      margin-top: 24px;
+      background: var(--bg-subtle);
       border: 1px solid var(--border-light);
-      border-radius: 10px;
-      padding: 28px 30px;
+      border-radius: 18px;
+      padding: 26px 30px;
       box-shadow: var(--shadow-card);
     }
-    #resultsShell .follow-points {
-      margin-top: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    #resultsShell .follow-point {
-      display: grid;
-      grid-template-columns: 28px 1fr;
-      gap: 14px;
-      align-items: start;
-    }
-    #resultsShell .follow-num {
-      width: 26px;
-      height: 26px;
-      border-radius: 6px;
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--ink-primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 1px;
-    }
-    #resultsShell .follow-text {
+    #resultsShell .editorial-list {
+      margin: 14px 0 0 0;
+      padding-left: 20px;
       font-size: 14px;
       line-height: 22px;
       color: var(--ink-body);
-    }
-    #resultsShell .follow-text strong { color: var(--ink-primary); font-weight: 600; }
-
-    #resultsShell .loom-return-card {
-      margin-top: 48px;
-      margin-bottom: 64px;
-      background: #161e26;
-      color: #ffffff;
-      border-radius: 14px;
-      padding: 52px 40px;
-      text-align: center;
       display: flex;
       flex-direction: column;
+      gap: 10px;
+    }
+    #resultsShell .editorial-list strong { color: var(--ink-primary); font-weight: 600; }
+
+    #resultsShell .loom-return-card {
+      margin-top: 40px;
+      margin-bottom: 56px;
+      background: radial-gradient(126% 128% at 80% -12%, #14406f 0%, #0c2039 48%, #070d15 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 28px 32px;
+      display: flex;
       align-items: center;
-      gap: 18px;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      box-shadow: 0 18px 42px rgba(8, 14, 22, 0.16);
+    }
+    #resultsShell .loom-return-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: #93c5fd;
+      margin: 0;
     }
     #resultsShell .loom-return-title {
       font-family: var(--font-serif);
-      font-size: clamp(30px, 3.4vw, 44px);
-      line-height: 1.14;
+      font-size: 24px;
+      line-height: 31px;
       font-weight: 400;
-      letter-spacing: -1.2px;
-      margin: 0;
+      color: #ffffff;
+      margin: 8px 0 6px 0;
     }
-    #resultsShell .loom-return-title .line-light { display: block; color: #ffffff; }
-    #resultsShell .loom-return-title .line-muted { display: block; color: #94989e; }
     #resultsShell .loom-return-sub {
-      font-size: 13.5px;
-      line-height: 21px;
-      color: rgba(255, 255, 255, 0.72);
+      font-size: 13px;
+      line-height: 20px;
+      color: rgba(255, 255, 255, 0.78);
       margin: 0;
       max-width: 560px;
     }
     #resultsShell .loom-return-btn {
-      margin-top: 10px;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      height: 46px;
-      padding: 0 24px;
-      border-radius: 999px;
-      background: var(--accent-green);
-      color: #08150f;
-      font-family: var(--font-sans);
-      font-size: 13.5px;
+      font-family: 'Poppins', var(--font-sans);
+      font-size: 13px;
       font-weight: 600;
+      color: #08150f;
+      background: #00b373;
+      padding: 12px 22px;
+      border-radius: 999px;
+      white-space: nowrap;
       transition: background-color 150ms ease, transform 140ms ease;
     }
     #resultsShell .loom-return-btn:hover { background: #00c982; transform: translateY(-1px); }
@@ -1701,7 +1647,7 @@
       #resultsShell .arch-step-row,
       #resultsShell .metrics-hero-grid,
       #resultsShell .options-grid,
-      #resultsShell .proto-layout,
+      #resultsShell .proto-before-grid,
       #resultsShell .sandbox-grid { grid-template-columns: 1fr; }
       #resultsShell .comp-col:first-child { border-right: none; border-bottom: 1px solid var(--border-light); }
       #resultsShell .team-grid { grid-template-columns: repeat(2, 1fr); }
@@ -2041,7 +1987,7 @@
                 <div class="arch-step-title">Standardize what we control · translate high-value partners</div>
                 <ul class="arch-step-bullets">
                   <li>High-value partners (Keyrock, NestQuote, HomeBase, Harbrook) translated on our side.</li>
-                  <li>Under-$50k/mo partners &amp; Clever landing pages use an upgraded standard API with consent required.</li>
+                  <li>Smaller partners (below our custom cutoff) &amp; Clever landing pages use an upgraded standard API with consent required.</li>
                 </ul>
               </div>
             </div>
@@ -2279,7 +2225,7 @@
               <a class="gh-id" href="https://github.com/kmeyer4864/pm-case-study/issues/13" target="_blank" rel="noopener">#13 ↗</a>
               <div>
                 <a class="rm-ticket-title" href="https://github.com/kmeyer4864/pm-case-study/issues/13" target="_blank" rel="noopener">Upgrade standard lead endpoint with consent &amp; enforce Clever landing-page contract</a>
-                <p class="rm-ticket-desc">Add per-channel consent &amp; events to the standard API (mandatory for &lt;$50k/mo partners) and block Clever web pages like <code>cash-offer-v3</code> from publishing without consent or email.</p>
+                <p class="rm-ticket-desc">Add per-channel consent &amp; events to the standard API (for smaller partners below our custom cutoff) and block Clever web pages like <code>cash-offer-v3</code> from publishing without consent or email.</p>
               </div>
               <span class="rm-work-est">~6d</span>
             </div>
@@ -2343,8 +2289,8 @@
         </div>
         <div class="metric-card">
           <div class="metric-kicker">Team Capacity Proof</div>
-          <div class="metric-big">Every partner ≥ $50k/mo shipped on the same team</div>
-          <p class="metric-desc">Measured by the share of engineering time spent shipping high-value custom integrations vs. firefighting bugs, protected by our <a href="#valuationCalc" style="color:var(--accent-blue);text-decoration:underline;">valuation calculator ↓</a></p>
+          <div class="metric-big">Objective partner prioritization on the same team</div>
+          <p class="metric-desc">Use a shared valuation framework so Partnerships and Engineering can decide objectively who earns a custom build and who goes first, rather than debating each partner ad hoc, while growing the share of eng time spent on custom builds vs. firefighting. See the <a href="#valuationCalc" style="color:var(--accent-blue);text-decoration:underline;">valuation calculator ↓</a></p>
         </div>
         <div class="metric-card auto">
           <div class="metric-kicker">Automation &amp; Guardrails</div>
@@ -2430,62 +2376,46 @@
         Rather than leaving the rules on paper, a standard-library Python prototype (20/20 automated tests passing) runs the full packet through our proposed shared intake layer. Review the test population and what breaks today below, then hit <strong>Run Pipeline</strong> to see every fixed outcome.<button class="cite" data-cite="08">08</button>
       </p>
 
-      <!-- Before-Run Overview + Runner Control Panel -->
-      <div class="proto-layout">
-        <div class="proto-sidebar">
-          <div class="proto-side-block">
-            <h3 class="proto-side-title">Input Population · 44 Payloads</h3>
-            <p class="proto-side-sub">
-              <strong>41 real payloads from Clever’s packet</strong> across all 5 active partners (Keyrock, NestQuote, Brightside, HomeBase v1/v2, MoveMate), Clever web pages (<code>cash-offer-v3</code>, <code>agent-match</code>), and Harbrook’s 3-referral test batch, plus <strong>3 labeled synthetic Harbrook retry/event payloads</strong>, checked against Clever’s live customer &amp; opt-out table.
-            </p>
+      <!-- Step 1: Input Population & Before Fixes -->
+      <div class="proto-before-grid">
+        <div class="proto-box">
+          <div class="proto-kicker">Input Population · 44 Payloads</div>
+          <p>
+            <strong>41 real payloads from Clever’s packet</strong> across all 5 active partners (Keyrock, NestQuote, Brightside, HomeBase v1/v2, MoveMate), Clever web pages (<code>cash-offer-v3</code>, <code>agent-match</code>), and Harbrook’s 3-referral test batch, plus <strong>3 labeled synthetic Harbrook retry/event payloads</strong>, checked against Clever’s live customer &amp; opt-out table.
+          </p>
+        </div>
+        <div class="proto-box before-bad">
+          <div class="proto-kicker">What Happens Today (Before Our Fixes)</div>
+          <ul>
+            <li><strong>2 TCPA breaches:</strong> Owen Pruitt called &amp; texted despite opt-out; Keisha Grant texted over Clever text opt-out.</li>
+            <li><strong>Silent drops:</strong> HomeBase <code>phone_number</code> rename fails silently; MoveMate no-phone leads &amp; Monica Reyes (lost-deal dup) dropped; NestQuote updates suppressed.</li>
+            <li><strong>Duplicate calls &amp; fees:</strong> Ruth Abernathy (196-day active deal) called &amp; paid twice; Derek Mills double-submitted; Iris Chen called twice in 1 min; loan officer risked being dialed.</li>
+            <li><strong>0 alerts fired:</strong> every failure above goes unnoticed until someone spots it manually.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Step 2: Interactive Pipeline Runner Bar -->
+      <div class="runner-shell">
+        <div class="runner-bar">
+          <div class="runner-cmd">
+            <span class="runner-dot"></span>
+            <span id="runnerCmdText">$ python3 -I run.py ../packet</span>
           </div>
-          <div class="proto-side-block">
-            <h3 class="proto-side-title">What Happens Today (Before Fixes)</h3>
-            <ul class="proto-risk-list">
-              <li>
-                <div class="proto-risk-head"><strong>TCPA breaches</strong><span class="risk-badge-red">2 breaches</span></div>
-                Owen Pruitt called &amp; texted despite opt-out; Keisha Grant texted over Clever text opt-out.
-              </li>
-              <li>
-                <div class="proto-risk-head"><strong>Silent drops</strong><span class="risk-badge-red">4 sources</span></div>
-                HomeBase <code>phone_number</code> rename fails silently; MoveMate no-phone leads &amp; Monica Reyes dropped; NestQuote updates suppressed.
-              </li>
-              <li>
-                <div class="proto-risk-head"><strong>Duplicate calls &amp; fees</strong><span class="risk-badge-red">3+ dupes</span></div>
-                Ruth Abernathy (196-day active deal) called &amp; paid twice; Derek Mills double-submitted; Iris Chen called twice in 1 min; loan officer risked being dialed.
-              </li>
-              <li>
-                <div class="proto-risk-head"><strong>Blind outages</strong><span class="risk-badge-red">0 alerts</span></div>
-                Every failure above goes unnoticed until someone spots it manually.
-              </li>
-            </ul>
+          <div class="runner-actions">
+            <button type="button" class="run-btn" id="runAllBtn">▶ Run Pipeline on These 44 Leads</button>
+            <button type="button" class="run-btn secondary" id="runTestsBtn">✓ Run 20 Tests</button>
+            <a class="run-btn secondary" href="https://github.com/kmeyer4864/pm-case-study/tree/main/prototype" target="_blank" rel="noopener">View Python Source ↗</a>
           </div>
         </div>
+        <div class="runner-term" id="runnerTerm" aria-live="polite"></div>
+      </div>
 
-        <div class="proto-panel">
-          <div class="proto-queue-bar">
-            <div class="proto-queue-left">
-              <span class="proto-queue-count">44</span>
-              <span class="proto-queue-label">payloads queued across 7 sources</span>
-            </div>
-            <span class="proto-queue-status"><span class="runner-dot"></span><span id="runnerCmdText">$ python3 -I run.py ../packet</span></span>
-          </div>
-
-          <button type="button" class="run-btn" id="runAllBtn">▶ Run Pipeline on These 44 Leads</button>
-
-          <div class="runner-sub-actions">
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="run-btn secondary" id="runTestsBtn">✓ Run 20 Tests</button>
-              <a class="run-btn secondary" href="https://github.com/kmeyer4864/pm-case-study/tree/main/prototype" target="_blank" rel="noopener">View Python Source ↗</a>
-            </div>
-            <button type="button" id="revealProtoDirect" style="font-size:12px;color:var(--ink-muted);text-decoration:underline;">Skip animation &amp; view results ↓</button>
-          </div>
-
-          <div class="runner-term" id="runnerTerm" aria-live="polite"></div>
-
-          <div class="proto-gate" id="protoGate">
-            Hit <strong>▶ Run Pipeline on These 44 Leads</strong> above to execute the proposed rules and reveal the fixed results, all 45 auditable decisions, 9 live monitor alerts, and the editable payload sandbox.
-          </div>
+      <!-- Step 3: Gate before running, revealed cleanly once Run is clicked -->
+      <div class="proto-gate" id="protoGate">
+        Click <strong>▶ Run Pipeline on These 44 Leads</strong> above to execute the proposed rules and reveal the fixed results, all 45 auditable decisions, 9 live monitor alerts, and the editable payload sandbox.
+        <div style="margin-top:8px;">
+          <button type="button" id="revealProtoDirect" style="font-size:12px;color:var(--ink-muted);text-decoration:underline;">or skip animation and inspect results now ↓</button>
         </div>
       </div>
 
@@ -2655,7 +2585,7 @@
       <div class="calculator-frame" id="valuationCalc">
         <span class="calc-badge">Interactive Calculator · Try Editing Any Field</span>
         <h3 class="calc-title">Partner Valuation &amp; Prioritization Calculator</h3>
-        <p class="calc-sub">Use this tool to decide <strong>whether a new partner earns a custom integration</strong> and <strong>which partner goes first</strong> when multiple partnerships compete for our one engineer. Click a real partner preset below or type your own numbers.<button class="cite" data-cite="09">09</button></p>
+        <p class="calc-sub">Use this shared framework so Partnerships and Engineering can decide objectively <strong>whether a new partner earns a custom integration</strong> and <strong>which partner goes first</strong> when requests compete for our one engineer. The dollar cutoffs below are illustrative starting thresholds to calibrate jointly with Partnerships and Finance.<button class="cite" data-cite="09">09</button></p>
 
         <div class="calc-grid">
           <div class="calc-col">
@@ -2714,7 +2644,7 @@
         </div>
 
         <div class="calc-tiers-ref">
-          <strong>Why the $50k/mo floor &amp; $150k/mo priority line (backed by Clever’s own partners):</strong> Today’s smallest custom-integrated partner is <strong>HomeBase ($317k/mo)</strong>, smallest named partner is <strong>MoveMate ($189k/mo)</strong>, and <em>all</em> unidentified small partners combined total only <strong>$72k/mo</strong> (~$10k–$20k/mo each). A 10-day custom build (~$8k–$10k loaded cost) pays back in ~1 week at <strong>$50k/mo ($600k/yr)</strong>, so <strong>≥ $150k/mo = Tier 1 Priority Custom</strong>, <strong>$50k–$149k/mo = Tier 2 Queue-Eligible Custom</strong> (ranked by net rev/eng-day behind higher-ROI work), and <strong>&lt; $50k/mo = Standard Endpoint Only</strong>.
+          <strong>Why this framework matters (and illustrative starting cutoffs):</strong> The exact dollar cutoff should be calibrated jointly with Partnerships, Engineering, and Finance. The real win is replacing ad-hoc pushback with one objective rule ranked by <strong>monthly net rev per eng-day</strong>. For context from Clever’s own partners: today’s smallest custom-integrated partner is <strong>HomeBase ($317k/mo)</strong>, smallest named partner is <strong>MoveMate ($189k/mo)</strong>, and <em>all</em> unidentified small partners combined total <strong>$72k/mo</strong> (~$10k–$20k/mo each). As an illustrative starting point, a <strong>$50k/mo floor</strong> pays back a ~10-day build (~$8k–$10k loaded cost) in ~1 week, with <strong>≥ $150k/mo = Tier 1 Priority Custom</strong>, <strong>$50k–$149k/mo = Tier 2 Queue-Eligible Custom</strong>, and <strong>&lt; $50k/mo = Standard Endpoint Only</strong>.
         </div>
       </div>
     </section>
@@ -2731,25 +2661,19 @@
         <p class="body-para" style="margin-top:0;">
           Brightside leads are among Clever’s most valuable (~$420/lead), and ~90 arrive each business day while manual-dial capacity is ~60/day. This follow-on opportunity assumes <strong>neither Brightside nor TCPA/FCC law changes</strong>, and that <strong>taking lower-value dials (auto or manual) off home concierges’ plates frees capacity to work all 90 Brightside leads per day manually</strong>.
         </p>
-        <div class="follow-points">
-          <div class="follow-point">
-            <span class="follow-num">1</span>
-            <div class="follow-text"><strong>Reserve human manual-dial capacity for Brightside:</strong> prioritize manual-dial slots so concierges can work all ~90 Brightside leads/day inside the 5-minute window instead of losing ~30/day to overflow.</div>
-          </div>
-          <div class="follow-point">
-            <span class="follow-num">2</span>
-            <div class="follow-text"><strong>Shift the lowest-value dialed leads off concierge plates:</strong> move the lowest expected-value leads currently being called onto (a) a <strong>prefilled digital path</strong>, (b) a <strong>text-to-confirm-call path</strong> so concierges only dial confirmed interest, and (c) a <strong>piloted AI voice assistant</strong> (on express-consent leads) that gets the consumer on the line and warm-transfers live connects to a home concierge.</div>
-          </div>
-        </div>
+        <ul class="editorial-list">
+          <li><strong>1. Reserve human manual-dial capacity for Brightside:</strong> prioritize manual-dial slots so concierges can work all ~90 Brightside leads/day inside the 5-minute window instead of losing ~30/day to overflow.</li>
+          <li><strong>2. Shift the lowest-value dialed leads off concierge plates:</strong> move the lowest expected-value leads currently being called onto (a) a <strong>prefilled digital path</strong>, (b) a <strong>text-to-confirm-call path</strong> so concierges only dial confirmed interest, and (c) a <strong>piloted AI voice assistant</strong> (on express-consent leads) that gets the consumer on the line and warm-transfers live connects to a home concierge.</li>
+        </ul>
       </div>
 
-      <!-- Centered Dark Finish CTA Back to Loom -->
+      <!-- Back to Top Loom Callout -->
       <div class="loom-return-card" id="backToLoomCard">
-        <h3 class="loom-return-title">
-          <span class="line-light">Now that you’ve seen the plan:</span>
-          <span class="line-muted">the call I’m least sure of</span>
-        </h3>
-        <p class="loom-return-sub">A 3-minute walkthrough on why I’d ship Harbrook + Day-1 compliance fixes inside 19 weekdays, where the risk still sits, and what would change my mind.</p>
+        <div>
+          <p class="loom-return-eyebrow">FINISH WITH THE 3-MIN LOOM</p>
+          <h3 class="loom-return-title">Now that you’ve seen the plan: the call I’m least sure of</h3>
+          <p class="loom-return-sub">A 3-minute walkthrough on why I’d ship Harbrook + Day-1 compliance fixes inside 19 weekdays, where the risk still sits, and what would change my mind.</p>
+        </div>
         <button type="button" class="loom-return-btn" id="backToLoomBtn">Back to Loom Video ↑</button>
       </div>
     </section>
@@ -3068,8 +2992,8 @@
           meta: "Source: prototype/README.md · prototype/out/decisions.json"
         },
         "09": {
-          title: "Partner Economics & $50k / $150k Cutoff Proof",
-          body: "NestQuote sends 2.25× Keyrock’s lead volume yet produces ~half the revenue. Gating custom builds on monthly net revenue ($50k/mo floor, ≥ $150k/mo priority custom, ranked by net rev per eng-day) keeps engineering focused on highest-ROI partners.",
+          title: "Partner Economics & Objective Prioritization Framework",
+          body: "NestQuote sends 2.25× Keyrock’s lead volume yet produces ~half the revenue. Using an objective monthly net revenue and net rev per eng-day model (with illustrative $50k / $150k starting thresholds to calibrate with Partnerships and Finance) keeps engineering focused on highest-ROI partners without ad-hoc debates.",
           bars: [
             { label: "Harbrook (est. 250/mo · $986/ref)", val: "$986 / ref", pct: 100, cls: "orange" },
             { label: "Keyrock (2,400/mo · 22% × $3,200)", val: "$704 / lead", pct: 71, cls: "green" },
