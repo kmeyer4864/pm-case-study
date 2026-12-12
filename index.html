@@ -464,14 +464,22 @@
       border-color: rgba(0, 117, 235, 0.16);
     }
     #resultsShell .exhibit-chip.is-blue:hover { background: var(--accent-blue); color: #ffffff; }
-    #resultsShell .cost-figure-wrap { margin-top: 24px; }
+    #resultsShell .cost-figure-wrap { margin-top: 0; }
     #resultsShell .cost-figure {
       font-family: var(--font-serif);
-      font-size: clamp(32px, 3vw, 42px);
+      font-size: clamp(32px, 3vw, 40px);
       line-height: 1.12;
       font-weight: 400;
       letter-spacing: -1px;
       color: var(--ink-primary);
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    #resultsShell .cost-figure .cite {
+      margin-top: 4px;
+      vertical-align: top;
     }
     #resultsShell .cost-figure.is-red { color: var(--red); }
     #resultsShell .cost-caption {
@@ -1920,26 +1928,23 @@
       </div>
 
       <h3 class="sub-heading">What these four problems cost Clever today</h3>
-      <p class="body-para">Quantified bottom-up from the 90-day incident log and packet figures. Click any exhibit pill to inspect the full math, assumptions, and charts.</p>
+      <p class="body-para">Quantified bottom-up from the 90-day incident log and packet figures. Click any blue citation to inspect the full math, assumptions, and charts.</p>
       <div class="cost-grid">
         <div class="cost-card">
-          <button type="button" class="exhibit-chip cite" data-cite="03">03 · EXHIBIT</button>
           <div class="cost-figure-wrap">
-            <div class="cost-figure is-red">~$45k / mo</div>
+            <div class="cost-figure is-red">~$45k / mo <button type="button" class="cite" data-cite="03">03</button></div>
             <div class="cost-caption">Recoverable revenue lost to intake bugs today (~$90k/mo at 2× volume).</div>
           </div>
         </div>
         <div class="cost-card">
-          <button type="button" class="exhibit-chip cite" data-cite="04">04 · EXHIBIT</button>
           <div class="cost-figure-wrap">
-            <div class="cost-figure">2 TCPA breaches</div>
+            <div class="cost-figure">2 TCPA breaches <button type="button" class="cite" data-cite="04">04</button></div>
             <div class="cost-caption">Logged in 90 days (opted-out customer texted; implied-consent leads autodialed), carrying per-message statutory legal exposure that scales with volume.</div>
           </div>
         </div>
         <div class="cost-card">
-          <button type="button" class="exhibit-chip is-blue cite" data-cite="05">05 · EXHIBIT</button>
           <div class="cost-figure-wrap">
-            <div class="cost-figure">3 days – 3 weeks</div>
+            <div class="cost-figure">3 days – 3 weeks <button type="button" class="cite" data-cite="05">05</button></div>
             <div class="cost-caption">How long silent intake outages ran unnoticed before being spotted by hand (HomeBase ~3.3 days / ~130 leads; MoveMate ~18 days / 112 leads).</div>
           </div>
         </div>
