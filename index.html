@@ -1879,7 +1879,7 @@
         </div>
         <div class="team-card">
           <div class="team-name">Operations</div>
-          <p class="team-win">Replaces ~840/mo manual review queues and 3-week surprise backlogs with explicit defaults and a single daily digest that stays inside Tasha’s ~2 hrs/wk.</p>
+          <p class="team-win">Replaces ~840/mo manual review queues<button class="cite" data-cite="07">07</button> and 3-week surprise backlogs with explicit defaults and a single daily digest that stays inside Tasha’s ~2 hrs/wk.</p>
         </div>
         <div class="team-card">
           <div class="team-name">Concierge &amp; Mktg</div>
@@ -1908,10 +1908,10 @@
       </div>
     </section>
 
-    <!-- ══════════════════ 4. TRADE-OFFS & RISKS ══════════════════ -->
+    <!-- ══════════════════ 4. TRADE-OFFS ══════════════════ -->
     <section id="tradeoffs" class="editorial-section" data-sect>
-      <p class="eyebrow">TRADE-OFFS &amp; RISKS</p>
-      <h2 class="section-heading">Why this sequence wins, and the hardest calls behind it</h2>
+      <p class="eyebrow">TRADE-OFFS</p>
+      <h2 class="section-heading">Why this sequence wins over the two alternatives</h2>
 
       <!-- The Sequencing Trade-Off (only place this appears) -->
       <div class="scenarios-grid" style="margin-top:22px;gap:16px;">
@@ -1929,26 +1929,6 @@
           <div class="scenario-kicker" style="color:#b91c1c;">Rejected · Misses Launch</div>
           <h4 class="scenario-title" style="margin-bottom:6px;">Fix Everything Before Harbrook</h4>
           <p class="scenario-body" style="color:var(--muted-lead);">Rebuilding every rule, duplicate engine, and monitoring loop before starting Harbrook takes ~50+ eng-days, guaranteed to blow past Oct 29 and stall ~$246k/mo.</p>
-        </div>
-      </div>
-
-      <!-- Focused 2-Column Non-Obvious Calls & Top Risks -->
-      <div class="ba-grid" style="margin-top:22px;gap:16px;">
-        <div class="tradeoff-card">
-          <div class="scenario-kicker">Hard Trade-Offs We’re Making</div>
-          <ul class="seq-mini-list" style="margin-top:10px;gap:9px;">
-            <li><strong>Written policy defaults over manual Ops review:</strong> Flagging ambiguous phone matches and cross-partner dupes (~840 cases/mo) would crush Ops’s ~8.7 hrs/mo budget.<button class="cite" data-cite="07">07</button> Partnerships and Compliance must sign off on clear defaults by Oct 16.</li>
-            <li><strong>Shared rules before config mappings:</strong> Field renames are cheap to patch; downstream opt-out, consent, and duplicate gaps are what actually cost money and legal exposure.</li>
-            <li><strong>Daily digest over 24/7 paging:</strong> For a 1-engineer team, one actionable daily alert digest beats noisy real-time pages that quickly get ignored.</li>
-          </ul>
-        </div>
-        <div class="tradeoff-card">
-          <div class="scenario-kicker">Top Risks &amp; Protections</div>
-          <ul class="seq-mini-list" style="margin-top:10px;gap:9px;">
-            <li><strong>Harbrook sandbox arrives late:</strong> Request access on Day 1 and validate immediately against the spec’s real test batch (as our prototype already does).</li>
-            <li><strong>Overwritten phone history hides old opt-outs:</strong> Stop overwriting phones on Day 1 and backfill from Clever’s retained 30-day raw payloads.</li>
-            <li><strong>AI-drafted incident PRs introduce regressions:</strong> Mandatory human review on every PR, with hard CI rules blocking auto-merge on consent, opt-out, or billing logic.</li>
-          </ul>
         </div>
       </div>
     </section>
