@@ -8,7 +8,7 @@
   <meta name="robots" content="noindex,nofollow" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Poppins:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@400;500;600;700;800&family=STIX+Two+Text:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/site.css" />
   <link rel="stylesheet" href="assets/annotations.css" />
   <style>
@@ -83,89 +83,53 @@
       max-height: 90vh;
       overflow-y: auto;
     }
-    #resultsShell .loom-return-card {
-      margin-top: 44px;
-      background: radial-gradient(126% 128% at 80% -12%, #14406f 0%, #0c2039 48%, #070d15 100%);
-      color: #ffffff;
-      border-radius: 22px;
-      padding: 26px 30px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
-      box-shadow: 0 18px 42px rgba(8, 14, 22, 0.16);
-    }
-    #resultsShell .loom-return-card .eyebrow { color: #93c5fd; }
-    #resultsShell .loom-return-title {
-      font-family: var(--font-serif);
-      font-size: 20px;
-      font-weight: 400;
-      line-height: 27px;
-      color: #ffffff;
-      margin: 8px 0 6px 0;
-    }
-    #resultsShell .loom-return-sub {
-      font-size: 12.5px;
-      line-height: 19px;
-      color: rgba(255, 255, 255, 0.78);
-      margin: 0;
-      max-width: 540px;
-    }
-    #resultsShell .loom-return-btn {
-      font-family: 'Poppins', -apple-system, sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      color: #08150f;
-      background: #00b373;
-      padding: 11px 20px;
-      border-radius: 999px;
-      white-space: nowrap;
-      transition: transform 140ms ease, opacity 140ms ease;
-    }
-    #resultsShell .loom-return-btn:hover { opacity: 0.94; transform: translateY(-1px); }
-
     /* ============================================================
-       2. SCOPED CALM EDITORIAL CASE STUDY RESULTS (#resultsShell)
-       100% faithful to our calm editorial design, isolated from site.css
+       2. JUICE DESIGN SYSTEM FOR CASE STUDY RESULTS (#resultsShell)
+       STIX Two Text display serif + Inter sans + JetBrains Mono
+       Crisp grounds (#FFFFFF / #FAFAFA / #F6F6F6) & semantic pastel accents
        ============================================================ */
     #resultsShell {
-      --bg-paper: #ffffff;
-      --bg-footer: #f8f7f9;
-      --bg-panel: #f8f6f8;
-      --bg-matrix: #fbfafb;
-      --bg-quadrant: #faf8fa;
+      --bg-page: #ffffff;
+      --bg-subtle: #fafafa;
+      --bg-card: #f6f6f6;
+      --bg-team: #f8f8f8;
+      --bg-flow: #faf9fb;
+      --bg-input: #f5f4f6;
       --ink-primary: #161e26;
-      --ink-byline: #16272c;
-      --ink-node: #181b1d;
-      --ink-chart: #111111;
-      --muted-nav: #777777;
-      --muted-placeholder: #999999;
-      --muted-lead: #6d6c6e;
-      --muted-cite: #858585;
-      --muted-calc-note: #aaaaaa;
-      --rule-section: #eeeeee;
-      --rule-header: #f0f0f0;
-      --rule-node: #dedde0;
-      --rule-calc: #efefef;
-      --rule-table: #f1f1f1;
-      --rule-leak: #f1eff2;
-      --rule-evidence: #f3f3f3;
+      --ink-body: #4a5561;
+      --ink-muted: #94989e;
+      --border-light: #e5e5e5;
+      --border-frame: #d3d4d7;
       --accent-blue: #0075eb;
+      --blue-soft: #eaf3ff;
       --accent-green: #00b373;
-      --accent-orange: #ff8a00;
-      --accent-purple: #9457df;
-      --font-serif: 'Libre Baskerville', Georgia, serif;
-      --font-sans: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'Roboto Mono', monospace;
+      --green-soft: #e6f8ef;
+      --green-text: #1f8a50;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --amber: #f59e0b;
+      --amber-soft: #fffbeb;
+      --amber-text: #b45309;
+      --violet: #7c3aed;
+      --violet-soft: #f5f3ff;
+      --muted-nav: #94989e;
+      --muted-lead: #4a5561;
+      --rule-table: #e5e5e5;
+      --font-serif: 'STIX Two Text', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --shadow-card: 0 1px 3px rgba(22, 30, 38, 0.03);
+      --shadow-calc: 0 4px 16px rgba(22, 30, 38, 0.04);
 
       display: none;
-      background: #ffffff;
+      background: var(--bg-page);
       color: var(--ink-primary);
       font-family: var(--font-sans);
-      font-size: 13px;
-      line-height: 20px;
-      border-top: 1px solid var(--rule-section);
+      font-size: 14px;
+      line-height: 22px;
+      letter-spacing: -0.01em;
+      border-top: 1px solid var(--border-light);
+      -webkit-font-smoothing: antialiased;
     }
     #resultsShell.is-open {
       display: block;
@@ -175,7 +139,6 @@
       from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
     }
-
     #resultsShell button {
       font-family: inherit;
       cursor: pointer;
@@ -187,998 +150,902 @@
     #resultsShell code {
       font-family: var(--font-mono);
       font-size: 11.5px;
-      background: var(--bg-panel);
+      background: var(--bg-input);
+      border: 1px solid var(--border-light);
       padding: 1px 5px;
       border-radius: 4px;
+      color: var(--ink-primary);
     }
     #resultsShell .column {
-      width: 1050px;
-      max-width: calc(100% - 48px);
+      width: 1140px;
+      max-width: calc(100% - 64px);
       margin: 0 auto;
     }
 
+    /* Chapters & Two-Tone Display Headlines */
     #resultsShell .editorial-section {
-      border-top: 1px solid var(--rule-section);
-      padding-top: 20px;
-      margin-top: 64px;
-      scroll-margin-top: 84px;
+      border-top: 1px solid var(--border-light);
+      padding-top: 32px;
+      margin-top: 92px;
+      scroll-margin-top: 88px;
     }
     #resultsShell .editorial-section:first-child {
       border-top: none;
       margin-top: 0;
-      padding-top: 56px;
+      padding-top: 68px;
     }
-
-    #resultsShell .eyebrow {
-      font-family: var(--font-sans);
+    #resultsShell .chapter-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
       font-size: 11px;
-      font-weight: 700;
+      line-height: 16px;
+      letter-spacing: 0.9px;
       text-transform: uppercase;
-      letter-spacing: 0.85px;
-      color: var(--muted-nav);
-      margin: 0;
+      color: var(--ink-body);
+      margin: 0 0 22px 0;
+    }
+    #resultsShell .chapter-tag .ch-dot {
+      font-size: 8px;
+      color: var(--ink-muted);
     }
     #resultsShell .section-heading {
       font-family: var(--font-serif);
-      font-size: 27px;
+      font-size: clamp(32px, 3.6vw, 48px);
+      line-height: 1.12;
       font-weight: 400;
-      line-height: 35px;
-      letter-spacing: -0.35px;
+      letter-spacing: -1.35px;
       color: var(--ink-primary);
-      margin: 12px 0 0 0;
+      margin: 0;
+      max-width: 980px;
     }
-    #resultsShell .sub-heading {
-      font-family: var(--font-serif);
-      font-size: 19px;
-      font-weight: 400;
-      line-height: 26px;
-      letter-spacing: -0.2px;
+    #resultsShell .section-heading .line-dark {
+      display: block;
       color: var(--ink-primary);
-      margin: 44px 0 0 0;
+    }
+    #resultsShell .section-heading .line-muted {
+      display: block;
+      color: var(--ink-muted);
     }
     #resultsShell .lead-para {
+      margin: 18px 0 0 0;
+      max-width: 720px;
+      font-size: 15px;
+      line-height: 24px;
+      color: var(--ink-body);
+    }
+    #resultsShell .sub-heading {
       font-family: var(--font-sans);
-      font-size: 14px;
+      font-size: 15.5px;
+      font-weight: 600;
       line-height: 22px;
-      color: var(--muted-lead);
-      text-indent: 35px;
-      margin: 20px 0 0 0;
-      max-width: 880px;
+      letter-spacing: -0.2px;
+      color: var(--ink-primary);
+      margin: 56px 0 0 0;
     }
     #resultsShell .body-para {
-      font-family: var(--font-sans);
-      font-size: 13px;
-      line-height: 20.5px;
+      margin: 8px 0 0 0;
+      font-size: 14px;
+      line-height: 22px;
+      color: var(--ink-body);
+    }
+    #resultsShell .body-para strong {
       color: var(--ink-primary);
-      margin: 20px 0 0 0;
-      max-width: 880px;
-    }
-    #resultsShell .editorial-list {
-      margin: 20px 0 0 0;
-      padding-left: 24px;
-      list-style-type: disc;
-      max-width: 880px;
-    }
-    #resultsShell .editorial-list li {
-      font-size: 13px;
-      line-height: 20px;
-      color: var(--ink-primary);
-      margin-bottom: 16px;
-    }
-    #resultsShell .editorial-list li:last-child { margin-bottom: 0; }
-
-    /* Stat strip */
-    #resultsShell .stat-strip {
-      margin-top: 32px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-      border-top: 1px solid var(--rule-calc);
-      border-bottom: 1px solid var(--rule-calc);
-      padding: 20px 0;
-    }
-    #resultsShell .stat-num {
-      font-family: var(--font-serif);
-      font-size: 24px;
-      font-weight: 400;
-      color: var(--ink-primary);
-      letter-spacing: -0.3px;
-      line-height: 1.2;
-    }
-    #resultsShell .stat-label {
-      margin-top: 6px;
-      font-size: 12px;
-      line-height: 18px;
-      color: var(--muted-lead);
+      font-weight: 600;
     }
 
-    /* Compact clickable blue superscript citations */
+    /* Inline Blue Citations */
     #resultsShell .cite {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-family: var(--font-mono);
-      font-size: 8.5px;
-      font-weight: 600;
+      font-size: 10px;
+      font-weight: 500;
       line-height: 1;
       color: var(--accent-blue);
-      vertical-align: super;
-      margin-left: 1px;
-      padding: 1px 4px;
-      border-radius: 999px;
-      background: rgba(0, 117, 235, 0.06);
-      border: none;
-      cursor: pointer;
-      transition: background-color 140ms ease, color 140ms ease;
+      background: var(--blue-soft);
+      border: 1px solid rgba(0, 117, 235, 0.22);
+      border-radius: 4px;
+      padding: 2.5px 5.5px;
+      margin: 0 2px;
+      vertical-align: 1.5px;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
     }
-    #resultsShell .cite:hover {
-      color: #ffffff;
-      background: var(--accent-blue);
-    }
+    #resultsShell .cite:hover,
+    #resultsShell .cite:focus-visible,
     #resultsShell .cite.active-ring {
+      background: var(--accent-blue);
       color: #ffffff;
-      background: #161e26;
+      border-color: var(--accent-blue);
+      outline: none;
     }
 
-    /* Problem Matrix (4-Group Holistic Audit) */
-    #resultsShell .leak-matrix-frame {
-      margin-top: 32px;
-      background: var(--bg-matrix);
-      border-radius: 24px;
-      padding: 20px;
+    /* 1. Problem & Reframe Split Panel */
+    #resultsShell .comparison-panel {
+      margin-top: 38px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
     }
-    #resultsShell .quadrant {
-      background: var(--bg-paper);
-      border: 1px solid var(--rule-leak);
-      border-radius: 18px;
-      padding: 18px 20px;
+    #resultsShell .comp-col {
+      padding: 28px 34px;
     }
-    #resultsShell .quadrant-header {
+    #resultsShell .comp-col:first-child {
+      border-right: 1px solid var(--border-light);
+    }
+    #resultsShell .comp-head {
       display: flex;
       align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 20px;
+    }
+    #resultsShell .comp-col.is-clever .comp-head { color: var(--ink-body); }
+    #resultsShell .comp-col.is-reframe .comp-head { color: var(--ink-primary); }
+    #resultsShell .comp-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ink-muted);
+      flex-shrink: 0;
+    }
+    #resultsShell .comp-dot.is-green { background: var(--accent-green); }
+    #resultsShell .comp-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    #resultsShell .comp-item {
+      display: grid;
+      grid-template-columns: 20px 1fr;
+      gap: 10px;
+      font-size: 13.5px;
+      line-height: 21px;
+    }
+    #resultsShell .comp-col.is-clever .comp-item { color: #64707d; }
+    #resultsShell .comp-col.is-clever .comp-item strong { color: var(--ink-body); font-weight: 600; }
+    #resultsShell .comp-col.is-reframe .comp-item { color: var(--ink-primary); }
+    #resultsShell .comp-col.is-reframe .comp-item strong { color: var(--ink-primary); font-weight: 600; }
+    #resultsShell .comp-num {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      padding-top: 2px;
+    }
+    #resultsShell .comp-col.is-reframe .comp-num { color: var(--accent-green); font-weight: 500; }
+
+    /* 2x2 Root Problems Cards */
+    #resultsShell .root-grid {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    #resultsShell .root-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
       justify-content: space-between;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--rule-table);
+      overflow: hidden;
+    }
+    #resultsShell .root-card-body {
+      padding: 26px 26px 22px;
+    }
+    #resultsShell .root-tag {
+      display: inline-block;
       font-family: var(--font-mono);
       font-size: 10.5px;
-      font-weight: 500;
+      line-height: 16px;
+      letter-spacing: 0.9px;
       text-transform: uppercase;
-      letter-spacing: 0.45px;
-      color: var(--ink-primary);
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      font-weight: 500;
     }
-    #resultsShell .quadrant-count {
-      color: var(--muted-nav);
+    #resultsShell .root-tag.is-red { background: var(--red-soft); color: var(--red); }
+    #resultsShell .root-tag.is-amber { background: var(--amber-soft); color: var(--amber-text); }
+    #resultsShell .root-tag.is-violet { background: var(--violet-soft); color: var(--violet); }
+    #resultsShell .root-tag.is-blue { background: var(--blue-soft); color: var(--accent-blue); }
+    #resultsShell .root-title {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      line-height: 30px;
       font-weight: 400;
-    }
-    #resultsShell .quadrant-desc {
-      font-size: 13px;
-      line-height: 19.5px;
+      letter-spacing: -0.4px;
       color: var(--ink-primary);
       margin: 0;
     }
+    #resultsShell .root-copy {
+      margin: 10px 0 0 0;
+      font-size: 13.5px;
+      line-height: 21px;
+      color: var(--ink-body);
+    }
     #resultsShell details.quadrant-ex {
-      margin-top: 12px;
-      border-top: 1px solid var(--rule-table);
-      padding-top: 10px;
+      border-top: 1px solid var(--border-light);
+      background: transparent;
     }
     #resultsShell details.quadrant-ex summary {
       list-style: none;
       cursor: pointer;
-      display: inline-flex;
+      height: 44px;
+      padding: 0 26px;
+      display: flex;
       align-items: center;
-      gap: 6px;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      color: var(--accent-blue);
+      justify-content: space-between;
+      font-size: 12.5px;
       font-weight: 500;
+      color: var(--ink-primary);
+      transition: background-color 150ms ease;
     }
     #resultsShell details.quadrant-ex summary::-webkit-details-marker { display: none; }
-    #resultsShell details.quadrant-ex summary::before {
-      content: "▸";
-      display: inline-block;
-      transition: transform 140ms ease;
+    #resultsShell details.quadrant-ex summary:hover { background: rgba(22, 30, 38, 0.03); }
+    #resultsShell details.quadrant-ex summary::after {
+      content: "↗";
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-body);
+      transition: transform 160ms ease;
     }
-    #resultsShell details.quadrant-ex[open] summary::before { transform: rotate(90deg); }
+    #resultsShell details.quadrant-ex[open] summary {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-light);
+    }
+    #resultsShell details.quadrant-ex[open] summary::after {
+      content: "↓";
+      color: var(--accent-blue);
+    }
     #resultsShell .quadrant-list {
-      margin: 10px 0 0 0;
-      padding-left: 16px;
+      margin: 0;
+      padding: 16px 26px 20px 42px;
+      background: #ffffff;
+      font-size: 12.5px;
+      line-height: 19.5px;
+      color: var(--ink-body);
       display: flex;
       flex-direction: column;
-      gap: 7px;
-    }
-    #resultsShell .quadrant-list li {
-      font-size: 12px;
-      line-height: 18px;
-      color: var(--muted-lead);
-    }
-    #resultsShell .quadrant-list li strong { color: var(--ink-primary); }
-
-    /* Highlighted Two-Stage Rollout Strip */
-    #resultsShell .rollout-callout {
-      margin-top: 16px;
-      background: #f4fbf8;
-      border: 1px solid #c9ebd9;
-      border-left: 3px solid var(--accent-green);
-      border-radius: 14px;
-      padding: 14px 18px;
-      font-size: 12.5px;
-      line-height: 19px;
-      color: var(--ink-primary);
-    }
-
-    /* Compact Sequencing Cards */
-    #resultsShell .seq-card {
-      background: var(--bg-panel);
-      border: 1px solid var(--rule-section);
-      border-radius: 16px;
-      padding: 16px 18px;
-    }
-    #resultsShell .seq-card.chosen {
-      background: var(--bg-paper);
-      border-color: var(--ink-primary);
-    }
-    #resultsShell .seq-mini-list {
-      margin: 8px 0 0 0;
-      padding-left: 16px;
-      font-size: 12px;
-      line-height: 18px;
-      color: var(--muted-lead);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    #resultsShell .seq-mini-list strong { color: var(--ink-primary); }
-
-    /* Compact GitHub Ticket Rows Inside Expandable Roadmap */
-    #resultsShell .rm-ticket {
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr) auto;
-      gap: 8px 12px;
-      align-items: start;
-      padding: 10px 14px;
-      background: var(--bg-paper);
-      border: 1px solid var(--rule-leak);
-      border-radius: 10px;
-      transition: border-color 140ms ease;
-    }
-    #resultsShell .rm-ticket:hover { border-color: #cbd5e1; }
-    #resultsShell .gh-id {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 600;
-      color: var(--accent-blue);
-      background: rgba(0, 117, 235, 0.08);
-      border: 1px solid rgba(0, 117, 235, 0.2);
-      border-radius: 6px;
-      padding: 2px 7px;
-      text-decoration: none;
-      white-space: nowrap;
-      line-height: 16px;
-      margin-top: 1px;
-    }
-    #resultsShell .gh-id:hover { background: var(--accent-blue); color: #ffffff; }
-    #resultsShell .rm-ticket-title {
-      font-size: 12.5px;
-      font-weight: 600;
-      line-height: 18px;
-      color: var(--ink-primary);
-      text-decoration: none;
-      display: inline-block;
-    }
-    #resultsShell .rm-ticket-title:hover { color: var(--accent-blue); text-decoration: underline; }
-    #resultsShell .rm-ticket-desc {
-      margin: 2px 0 0 0;
-      font-size: 11.5px;
-      line-height: 17px;
-      color: var(--muted-lead);
-    }
-    #resultsShell .gh-all-link {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--accent-blue);
-      text-decoration: none;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: rgba(0, 117, 235, 0.08);
-      border: 1px solid rgba(0, 117, 235, 0.2);
-      white-space: nowrap;
-    }
-    #resultsShell .gh-all-link:hover { background: var(--accent-blue); color: #fff; }
-
-    /* Interactive Calculator Visual Upgrade */
-    #resultsShell .calc-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--accent-blue);
-      background: rgba(0, 117, 235, 0.08);
-      border: 1px solid rgba(0, 117, 235, 0.2);
-      border-radius: 999px;
-      padding: 3px 10px;
-      margin-bottom: 10px;
-    }
-    #resultsShell .calc-formula-bar {
-      margin-top: 14px;
-      padding: 8px 12px;
-      background: var(--bg-panel);
-      border: 1px solid var(--rule-leak);
-      border-radius: 10px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--muted-lead);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
       gap: 8px;
     }
-    #resultsShell .calc-formula-bar strong { color: var(--ink-primary); }
-    #resultsShell .calc-input-box {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--bg-panel);
-      border: 1px solid var(--rule-node);
+    #resultsShell .quadrant-list strong { color: var(--ink-primary); font-weight: 600; }
+
+    /* 3 Impact Cost Exhibit Cards */
+    #resultsShell .cost-grid {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    #resultsShell .cost-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
       border-radius: 10px;
-      padding: 5px 10px;
-      transition: border-color 140ms ease, background 140ms ease;
-    }
-    #resultsShell .calc-input-box:focus-within {
-      border-color: var(--accent-blue);
-      background: #ffffff;
-      box-shadow: 0 0 0 3px rgba(0, 117, 235, 0.1);
-    }
-    #resultsShell .calc-unit {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--muted-nav);
-    }
-    #resultsShell .calc-tiers-ref {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--rule-table);
-      font-size: 11.5px;
-      line-height: 17px;
-      color: var(--muted-lead);
-    }
-
-    /* Prominent Success Metrics & Digestible Trade-off Cards */
-    #resultsShell .metrics-hero-grid {
-      margin-top: 18px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-    #resultsShell .metric-card {
-      background: var(--bg-paper);
-      border: 1px solid var(--rule-section);
-      border-top: 2.5px solid var(--ink-primary);
-      border-radius: 14px;
-      padding: 18px 20px;
-    }
-    #resultsShell .metric-card.north { border-top-color: var(--accent-green); background: #f9fdfb; }
-    #resultsShell .metric-card.auto { border-top-color: var(--accent-blue); }
-    #resultsShell .metric-big {
-      font-family: var(--font-serif);
-      font-size: 18px;
-      line-height: 24px;
-      color: var(--ink-primary);
-      margin: 6px 0 8px 0;
-    }
-    #resultsShell .metric-desc {
-      font-size: 12px;
-      line-height: 18px;
-      color: var(--muted-lead);
-      margin: 0;
-    }
-    #resultsShell .tradeoff-card {
-      background: var(--bg-panel);
-      border: 1px solid var(--rule-section);
-      border-radius: 16px;
-      padding: 18px 20px;
-    }
-    #resultsShell .tradeoff-card.chosen {
-      background: #f9fdfb;
-      border-color: #bce5d2;
-    }
-    #resultsShell details.collapsed-ref {
-      margin-top: 20px;
-      border: 1px solid var(--rule-section);
-      border-radius: 16px;
-      background: var(--bg-paper);
-      overflow: hidden;
-    }
-    #resultsShell details.collapsed-ref summary {
-      list-style: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 20px;
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--ink-primary);
-    }
-    #resultsShell details.collapsed-ref summary::-webkit-details-marker { display: none; }
-    #resultsShell details.collapsed-ref summary:hover { background: var(--bg-panel); }
-    #resultsShell details.collapsed-ref .collapsed-ref-body {
-      padding: 0 20px 18px 20px;
-      border-top: 1px solid var(--rule-table);
-    }
-
-    /* Problem Framing Callout (Original Brief vs. Core Reframe) */
-    #resultsShell .reframe-grid {
-      margin-top: 26px;
-      display: grid;
-      grid-template-columns: 0.92fr 1.08fr;
-      gap: 18px;
-    }
-    #resultsShell .reframe-card {
-      background: var(--bg-panel);
-      border: 1px solid var(--rule-section);
-      border-radius: 20px;
-      padding: 20px 24px;
-    }
-    #resultsShell .reframe-card.thesis {
-      background: var(--bg-paper);
-      border-color: var(--ink-primary);
-    }
-
-    /* Before vs After System Comparison */
-    #resultsShell .ba-grid {
-      margin-top: 28px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-    #resultsShell .ba-card {
-      background: #fdf8f8;
-      border: 1px solid #efd8d8;
-      border-top: 2.5px solid #dc2626;
-      border-radius: 20px;
-      padding: 22px 24px;
+      padding: 26px 26px 24px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      justify-content: flex-start;
+      box-shadow: var(--shadow-card);
     }
-    #resultsShell .ba-card.after {
-      background: #f5fbf8;
-      border: 1px solid #cbe8da;
-      border-top: 2.5px solid var(--accent-green);
-    }
-    #resultsShell .ba-step {
-      background: #ffffff;
-      border: 1px solid var(--rule-leak);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 12px;
-      line-height: 18px;
-    }
-    #resultsShell .ba-step ul {
-      margin: 4px 0 0 0;
-      padding-left: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    #resultsShell .ba-step-lbl {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 9.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--muted-nav);
-      margin-bottom: 4px;
-    }
-    #resultsShell .ba-arrow {
-      text-align: center;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--muted-nav);
-      line-height: 1;
-      margin: -6px 0;
-    }
-    #resultsShell .ba-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 6px;
-    }
-
-    /* Balanced Team Impact Strip */
-    #resultsShell .team-grid {
-      margin-top: 22px;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 14px;
-    }
-    #resultsShell .team-card {
-      border-top: 1px solid var(--rule-node);
-      padding-top: 12px;
-    }
-    #resultsShell .team-name {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.45px;
-      color: var(--ink-primary);
-      margin-bottom: 6px;
-    }
-    #resultsShell .team-win {
-      font-size: 12px;
-      line-height: 18px;
-      color: var(--muted-lead);
-      margin: 0;
-    }
-
-    /* 3-Column Hairline Grid */
-    #resultsShell .scenarios-grid {
-      margin-top: 32px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-    }
-    #resultsShell .scenario-col { padding-top: 16px; border-top: 1px solid var(--rule-section); }
-    #resultsShell .scenario-col.chosen { border-top: 2px solid var(--ink-primary); }
-    #resultsShell .scenario-kicker {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: var(--muted-nav);
-      margin-bottom: 8px;
-    }
-    #resultsShell .scenario-col.chosen .scenario-kicker { color: var(--accent-green); }
-    #resultsShell .scenario-title {
-      font-family: var(--font-serif);
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 23px;
-      color: var(--ink-primary);
-      margin: 0 0 10px 0;
-    }
-    #resultsShell .scenario-body { font-size: 13px; line-height: 20px; color: var(--ink-primary); margin: 0; }
-    #resultsShell .scenario-bullets { margin: 10px 0 0 0; padding-left: 18px; }
-    #resultsShell .scenario-bullets li {
-      font-size: 12.5px;
-      line-height: 19px;
-      color: var(--ink-primary);
-      margin-bottom: 8px;
-    }
-    #resultsShell .scenario-bullets li:last-child { margin-bottom: 0; }
-
-    /* Calculator */
-    #resultsShell .calculator-frame {
-      margin-top: 44px;
-      background: var(--bg-paper);
-      border: 1px solid var(--rule-section);
-      border-radius: 26px;
-      padding: 24px 30px;
-    }
-    #resultsShell .calc-title {
-      font-family: var(--font-serif);
-      font-size: 19px;
-      font-weight: 400;
-      color: var(--ink-primary);
-      margin: 0;
-    }
-    #resultsShell .calc-sub { margin: 6px 0 0 0; font-size: 12.5px; color: var(--muted-lead); }
-    #resultsShell .calc-grid {
-      margin-top: 20px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-      border-top: 1px solid var(--rule-calc);
-      border-bottom: 1px solid var(--rule-calc);
-      padding: 14px 0;
-    }
-    #resultsShell .calc-col { display: flex; flex-direction: column; gap: 6px; }
-    #resultsShell .calc-label {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: var(--muted-nav);
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-    #resultsShell .calc-input-row { display: flex; align-items: baseline; gap: 4px; }
-    #resultsShell .calc-input {
-      font-family: var(--font-sans);
-      font-size: 18px;
-      font-weight: 500;
-      color: var(--ink-primary);
-      border: none;
-      border-bottom: 1px solid transparent;
-      outline: none;
-      width: 105px;
-      background: transparent;
-      padding: 2px 0;
-    }
-    #resultsShell .calc-input:focus { border-bottom-color: var(--accent-blue); }
-    #resultsShell .calc-note { font-size: 11px; color: var(--muted-calc-note); }
-    #resultsShell .calc-output-row {
-      margin-top: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      transition: opacity 180ms ease;
-    }
-    #resultsShell .calc-output-row.fading { opacity: 0.3; }
-    #resultsShell .calc-metrics { font-size: 11.5px; color: var(--ink-primary); font-family: var(--font-mono); }
-    #resultsShell .verdict-tag {
-      display: inline-block;
-      padding: 5px 10px;
-      border-radius: 5px;
-      font-size: 10.5px;
-      font-weight: 500;
-      letter-spacing: 0.3px;
-      background: var(--ink-primary);
-      color: #ffffff;
-    }
-    #resultsShell .verdict-tag.tier2 { background: var(--accent-blue); }
-    #resultsShell .verdict-tag.pass { background: var(--muted-nav); }
-    #resultsShell .calc-presets {
-      margin-top: 18px;
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-    #resultsShell .preset-btn {
-      font-size: 10.5px;
-      font-family: var(--font-mono);
-      color: var(--ink-primary);
-      transition: opacity 150ms ease;
-    }
-    #resultsShell .preset-btn:hover { opacity: 0.65; }
-    #resultsShell .preset-btn.clear { color: var(--muted-placeholder); }
-    #resultsShell .preset-btn.harbrook { color: var(--accent-orange); }
-
-    /* Hairline Tables */
-    #resultsShell .table-scroll { width: 100%; overflow-x: auto; }
-    #resultsShell .data-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 18px;
-      font-size: 12.5px;
-    }
-    #resultsShell .data-table th {
-      text-align: left;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--muted-nav);
-      padding: 10px 8px;
-      border-bottom: 1px solid var(--rule-section);
-      white-space: nowrap;
-    }
-    #resultsShell .data-table th:first-child { padding-left: 0; }
-    #resultsShell .data-table th:last-child { padding-right: 0; text-align: right; }
-    #resultsShell .data-table tr { border-bottom: 1px solid var(--rule-table); }
-    #resultsShell .data-table td { padding: 13px 8px; vertical-align: top; line-height: 18.5px; }
-    #resultsShell .data-table td:first-child { padding-left: 0; }
-    #resultsShell .data-table td:last-child { padding-right: 0; text-align: right; white-space: nowrap; }
-    #resultsShell .data-table td.left-last { text-align: left; white-space: normal; }
-
-    #resultsShell .status-tag {
+    #resultsShell .exhibit-chip {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      padding: 3px 7px;
-      border-radius: 5px;
+      align-self: flex-start;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      line-height: 16px;
+      letter-spacing: 0.9px;
       text-transform: uppercase;
-      white-space: nowrap;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1px solid rgba(220, 38, 38, 0.14);
+      transition: background-color 140ms ease, color 140ms ease;
     }
-    #resultsShell .tag-progress { background: rgba(0, 179, 115, 0.1); color: var(--accent-green); }
-    #resultsShell .tag-todo { background: rgba(0, 117, 235, 0.1); color: var(--accent-blue); }
-    #resultsShell .tag-hold { background: rgba(255, 138, 0, 0.1); color: var(--accent-orange); }
-    #resultsShell .tag-decision { background: rgba(148, 87, 223, 0.12); color: var(--accent-purple); }
-    #resultsShell .tag-crit { background: rgba(220, 38, 38, 0.1); color: #dc2626; }
-    #resultsShell .tag-muted { background: #f2f2f4; color: var(--muted-nav); }
+    #resultsShell .exhibit-chip:hover { background: var(--red); color: #ffffff; }
+    #resultsShell .exhibit-chip.is-blue {
+      background: var(--blue-soft);
+      color: var(--accent-blue);
+      border-color: rgba(0, 117, 235, 0.16);
+    }
+    #resultsShell .exhibit-chip.is-blue:hover { background: var(--accent-blue); color: #ffffff; }
+    #resultsShell .cost-figure-wrap { margin-top: 24px; }
+    #resultsShell .cost-figure {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 3vw, 42px);
+      line-height: 1.12;
+      font-weight: 400;
+      letter-spacing: -1px;
+      color: var(--ink-primary);
+    }
+    #resultsShell .cost-figure.is-red { color: var(--red); }
+    #resultsShell .cost-caption {
+      margin-top: 10px;
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--ink-body);
+    }
 
-    /* Expandable Roadmap (Clean Editorial Cards) */
-    #resultsShell .roadmap-head-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
+    /* 2. Before vs After Paired Architecture Panel */
+    #resultsShell .arch-panel {
       margin-top: 38px;
+      background: var(--bg-flow);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 28px 30px;
+      box-shadow: var(--shadow-card);
     }
-    #resultsShell #roadmapAccordion {
-      margin-top: 16px;
+    #resultsShell .arch-headers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 22px;
+    }
+    #resultsShell .arch-col-title {
+      font-size: 15.5px;
+      line-height: 22px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0;
+    }
+    #resultsShell .arch-col-title.is-before { color: var(--ink-muted); }
+    #resultsShell .arch-col-title.is-after { color: var(--accent-green); }
+    #resultsShell .arch-col-sub {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--ink-body);
+      margin-top: 3px;
+    }
+    #resultsShell .arch-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    #resultsShell .arch-step-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    #resultsShell .arch-step-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: 26px 1fr;
+      gap: 14px;
+    }
+    #resultsShell .arch-step-card.is-after {
+      border-color: rgba(0, 179, 115, 0.32);
+      box-shadow: 0 2px 10px rgba(0, 179, 115, 0.04);
+    }
+    #resultsShell .arch-step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--bg-card);
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    #resultsShell .arch-step-card.is-after .arch-step-num {
+      background: var(--green-soft);
+      color: var(--green-text);
+      font-weight: 500;
+    }
+    #resultsShell .arch-step-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 19px;
+      margin-bottom: 6px;
+    }
+    #resultsShell .arch-step-bullets {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    #resultsShell .arch-step-bullets li {
+      font-size: 12.5px;
+      line-height: 19px;
+      color: var(--ink-body);
+      position: relative;
+      padding-left: 13px;
+    }
+    #resultsShell .arch-step-bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7.5px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--ink-muted);
+    }
+    #resultsShell .arch-step-card.is-after .arch-step-bullets li::before { background: var(--accent-green); }
+    #resultsShell .arch-step-bullets strong { color: var(--ink-primary); font-weight: 600; }
+
+    /* Roadmap & Collapsible Engineering Tickets */
+    #resultsShell .roadmap-head-row {
+      margin-top: 60px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    #resultsShell .gh-all-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--accent-blue);
+      background: var(--blue-soft);
+      border: 1px solid rgba(0, 117, 235, 0.2);
+      padding: 7px 13px;
+      border-radius: 6px;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+    #resultsShell .gh-all-link:hover { background: var(--accent-blue); color: #ffffff; }
+    #resultsShell .roadmap-shell {
+      margin-top: 18px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 14px;
+      box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
     #resultsShell details.roadmap-phase {
-      border: 1px solid var(--rule-section);
-      border-radius: 16px;
-      background: var(--bg-paper);
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
       overflow: hidden;
       transition: border-color 150ms ease;
     }
     #resultsShell details.roadmap-phase[open] {
-      border-color: var(--rule-node);
+      border-color: var(--border-frame);
+      box-shadow: 0 4px 14px rgba(22, 30, 38, 0.04);
     }
     #resultsShell details.roadmap-phase summary {
       list-style: none;
       cursor: pointer;
-      display: grid;
-      grid-template-columns: 116px minmax(0, 1fr) auto 28px;
-      gap: 14px;
-      align-items: center;
       padding: 16px 20px;
-      color: var(--ink-primary);
-      transition: background-color 140ms ease;
+      display: grid;
+      grid-template-columns: 126px 1fr auto 22px;
+      align-items: center;
+      gap: 16px;
     }
     #resultsShell details.roadmap-phase summary::-webkit-details-marker { display: none; }
-    #resultsShell details.roadmap-phase summary:hover { background: var(--bg-panel); }
-    #resultsShell .rm-title-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      min-width: 0;
-    }
+    #resultsShell details.roadmap-phase summary:hover { background: var(--bg-subtle); }
+    #resultsShell .rm-title-wrap { display: flex; flex-direction: column; gap: 3px; }
     #resultsShell .rm-phase-title {
-      font-family: var(--font-sans);
       font-size: 14px;
-      font-weight: 500;
-      line-height: 20px;
+      font-weight: 600;
       color: var(--ink-primary);
+      line-height: 20px;
     }
     #resultsShell .rm-phase-sub {
-      font-size: 12px;
-      line-height: 17px;
-      color: var(--muted-lead);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 18px;
     }
     #resultsShell .rm-meta {
       display: flex;
       flex-direction: column;
       align-items: flex-end;
       gap: 2px;
+      font-family: var(--font-mono);
       white-space: nowrap;
     }
-    #resultsShell .rm-window { font-size: 11.5px; color: var(--muted-lead); }
-    #resultsShell .rm-days { font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; color: var(--ink-primary); }
+    #resultsShell .rm-days {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+    #resultsShell .rm-window {
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
     #resultsShell .rm-chev {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 1px solid var(--rule-node);
+      font-family: var(--font-mono);
+      font-size: 16px;
+      color: var(--ink-muted);
+      text-align: center;
+      transition: transform 160ms ease, color 160ms ease;
+    }
+    #resultsShell details.roadmap-phase[open] .rm-chev {
+      transform: rotate(45deg);
+      color: var(--ink-primary);
+    }
+    #resultsShell .rm-body {
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      padding: 12px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    #resultsShell .rm-ticket {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 13px 16px;
+      display: grid;
+      grid-template-columns: 54px 1fr auto;
+      gap: 14px;
+      align-items: start;
+    }
+    #resultsShell .gh-id {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--muted-nav);
-      line-height: 1;
-      transition: transform 180ms ease, color 140ms ease, border-color 140ms ease;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--accent-blue);
+      background: var(--blue-soft);
+      border: 1px solid rgba(0, 117, 235, 0.18);
+      border-radius: 5px;
+      padding: 3px 7px;
+      white-space: nowrap;
     }
-    #resultsShell details.roadmap-phase[open] .rm-chev {
-      color: var(--ink-primary);
-      border-color: var(--ink-primary);
-      transform: rotate(45deg);
-    }
-    #resultsShell .rm-body {
-      padding: 4px 20px 20px 20px;
-      border-top: 1px solid var(--rule-table);
-      background: #fcfbfc;
-      display: grid;
-      gap: 12px;
-      padding-top: 16px;
-    }
-    #resultsShell .rm-work-item {
-      padding: 14px 16px;
-      background: var(--bg-paper);
-      border: 1px solid var(--rule-leak);
-      border-radius: 12px;
-    }
-    #resultsShell .rm-work-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
-    #resultsShell .rm-work-title { font-size: 13px; font-weight: 500; color: var(--ink-primary); }
-    #resultsShell .rm-work-est { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted-nav); white-space: nowrap; }
-    #resultsShell .rm-work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 8px; font-size: 12px; line-height: 18px; color: var(--ink-primary); }
-    #resultsShell .rm-work-lbl {
+    #resultsShell .gh-id:hover { background: var(--accent-blue); color: #ffffff; }
+    #resultsShell .rm-ticket-title {
       display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 19px;
+    }
+    #resultsShell .rm-ticket-title:hover { color: var(--accent-blue); text-decoration: underline; }
+    #resultsShell .rm-ticket-desc {
+      margin: 4px 0 0 0;
+      font-size: 12.5px;
+      line-height: 18.5px;
+      color: var(--ink-body);
+    }
+    #resultsShell .rm-work-est {
       font-family: var(--font-mono);
-      font-size: 9.5px;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: var(--muted-nav);
-      margin-bottom: 3px;
-    }
-
-    /* Prototype Before / After Reveal */
-    #resultsShell .proto-before-grid {
-      margin-top: 24px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-    #resultsShell .proto-box {
-      background: var(--bg-panel);
-      border: 1px solid var(--rule-section);
-      border-radius: 18px;
-      padding: 18px 20px;
-    }
-    #resultsShell .proto-box.before-bad {
-      background: #fff9f9;
-      border-color: #f3d6d8;
-    }
-    #resultsShell .proto-gate {
-      margin-top: 18px;
-      padding: 22px 24px;
-      border: 1px dashed var(--rule-node);
-      border-radius: 16px;
-      background: var(--bg-panel);
-      text-align: center;
-      font-size: 13px;
-      color: var(--muted-lead);
-    }
-    #resultsShell .proto-gate.hidden { display: none; }
-    #resultsShell .proto-results-wrap { display: none; margin-top: 20px; }
-    #resultsShell .proto-results-wrap.revealed {
-      display: block;
-      animation: resultsReveal 340ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    #resultsShell .after-banner {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      background: #f4fbf8;
-      border: 1px solid #cceee0;
-      border-radius: 16px;
-      padding: 16px 20px;
-    }
-    #resultsShell .after-stat-num {
-      font-family: var(--font-serif);
-      font-size: 20px;
-      color: var(--ink-primary);
-      line-height: 1.2;
-    }
-    #resultsShell .after-stat-lbl {
-      margin-top: 4px;
       font-size: 11.5px;
-      line-height: 16px;
-      color: var(--muted-lead);
+      color: var(--ink-body);
+      background: var(--bg-card);
+      padding: 3px 8px;
+      border-radius: 5px;
+      white-space: nowrap;
     }
 
-    /* Follow-On Box, Tabs, Filters, Simulator, Decision Log */
-    #resultsShell .followon-box {
-      margin-top: 44px;
-      background: var(--bg-panel);
-      border: 1px solid var(--rule-section);
-      border-radius: 24px;
-      padding: 26px 30px;
-    }
-    #resultsShell .pace-toggle {
-      margin-top: 24px;
+    /* Semantic Status Tags (Roadmap + Prototype Tables) */
+    #resultsShell .status-tag {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      background: var(--bg-footer);
-      padding: 4px;
-      border-radius: 25px;
-      flex-wrap: wrap;
-    }
-    #resultsShell .pace-btn {
-      font-size: 12px;
-      padding: 6px 14px;
-      border-radius: 20px;
-      color: var(--muted-nav);
-      transition: background-color 150ms ease, color 150ms ease;
-    }
-    #resultsShell .pace-btn.active { background: var(--ink-primary); color: #ffffff; }
-    #resultsShell .tab-panel { display: none; margin-top: 22px; }
-    #resultsShell .tab-panel.active { display: block; }
-    #resultsShell .filter-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
-    #resultsShell .filter-chip {
+      justify-content: center;
       font-family: var(--font-mono);
       font-size: 10.5px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--rule-node);
-      color: var(--muted-nav);
-      background: var(--bg-paper);
+      font-weight: 500;
+      letter-spacing: 0.55px;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
     }
-    #resultsShell .filter-chip.active { background: var(--ink-primary); color: #ffffff; border-color: var(--ink-primary); }
-    #resultsShell .inline-search {
-      border: 1px solid var(--rule-node);
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-family: var(--font-sans);
-      font-size: 12px;
-      width: 260px;
-      max-width: 100%;
-      outline: none;
+    #resultsShell .tag-p0 { background: var(--red-soft); color: var(--red); }
+    #resultsShell .tag-p1, #resultsShell .tag-hold { background: var(--amber-soft); color: var(--amber-text); }
+    #resultsShell .tag-p2, #resultsShell .tag-progress { background: var(--green-soft); color: var(--green-text); }
+    #resultsShell .tag-p3, #resultsShell .tag-todo { background: var(--blue-soft); color: var(--accent-blue); }
+    #resultsShell .tag-decision { background: var(--violet-soft); color: var(--violet); }
+    #resultsShell .tag-crit { background: var(--red-soft); color: var(--red); }
+    #resultsShell .tag-muted { background: var(--bg-card); color: var(--ink-body); }
+
+    /* Unified 5-Column Team Impact Bar */
+    #resultsShell .team-grid {
+      margin-top: 18px;
+      background: var(--bg-team);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 26px 28px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 22px;
+      box-shadow: var(--shadow-card);
+    }
+    #resultsShell .team-card {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    #resultsShell .team-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-primary);
+      margin-bottom: 4px;
+    }
+    #resultsShell .team-icon svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    #resultsShell .team-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 20px;
+    }
+    #resultsShell .team-win {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 19px;
+      color: var(--ink-body);
+    }
+
+    /* 3-Card Success Scorecard */
+    #resultsShell .metrics-hero-grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    #resultsShell .metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 26px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    #resultsShell .metric-card.north {
+      background: #ffffff;
+      border-color: rgba(0, 179, 115, 0.45);
+    }
+    #resultsShell .metric-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    #resultsShell .metric-card.north .metric-kicker { color: var(--green-text); }
+    #resultsShell .metric-card.auto .metric-kicker { color: var(--accent-blue); }
+    #resultsShell .metric-big {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      line-height: 30px;
+      font-weight: 400;
+      letter-spacing: -0.4px;
       color: var(--ink-primary);
     }
-    #resultsShell .bounded-scroll {
-      max-height: 460px;
-      overflow-y: auto;
-      border-top: 1px solid var(--rule-section);
-      border-bottom: 1px solid var(--rule-section);
-      margin-top: 14px;
-      padding-right: 6px;
+    #resultsShell .metric-desc {
+      margin: 2px 0 0 0;
+      font-size: 12.5px;
+      line-height: 19px;
+      color: var(--ink-body);
     }
-    #resultsShell .sim-panel {
-      background: var(--bg-paper);
-      border: 1px solid var(--rule-section);
-      border-radius: 22px;
-      padding: 22px 26px;
+
+    /* 3. Trade-Offs 3-Card Comparison */
+    #resultsShell .options-grid {
+      margin-top: 36px;
       display: grid;
-      grid-template-columns: 1fr 1fr 0.85fr;
-      gap: 24px;
-      align-items: center;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
     }
-    #resultsShell .sim-control label {
+    #resultsShell .option-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 26px;
       display: flex;
+      flex-direction: column;
       justify-content: space-between;
+      gap: 20px;
+      box-shadow: var(--shadow-card);
+    }
+    #resultsShell .option-card.is-recommended {
+      background: #ffffff;
+      border: 1.5px solid var(--accent-green);
+      box-shadow: 0 4px 20px rgba(0, 179, 115, 0.09);
+    }
+    #resultsShell .option-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    #resultsShell .status-pill {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      line-height: 16px;
+      letter-spacing: 0.85px;
+      text-transform: uppercase;
+      padding: 3.5px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+    #resultsShell .status-pill.is-rejected { background: var(--red-soft); color: var(--red); }
+    #resultsShell .status-pill.is-recommended { background: var(--green-soft); color: var(--green-text); }
+    #resultsShell .option-date {
       font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--muted-nav);
-      margin-bottom: 8px;
+      color: var(--ink-muted);
     }
-    #resultsShell .sim-control label strong { color: var(--ink-primary); }
-    #resultsShell .sim-control input[type="range"] { width: 100%; accent-color: var(--ink-primary); }
-    #resultsShell .sim-result { text-align: right; }
-    #resultsShell .sim-result-num { font-family: var(--font-serif); font-size: 26px; color: var(--ink-primary); line-height: 1.15; }
-    #resultsShell .sim-result-sub { margin-top: 4px; font-family: var(--font-mono); font-size: 10.5px; color: var(--muted-nav); }
-    #resultsShell details.log-item { border-bottom: 1px solid var(--rule-table); padding: 12px 0; }
-    #resultsShell details.log-item summary {
-      list-style: none;
-      cursor: pointer;
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 13px;
+    #resultsShell .option-title {
+      margin: 18px 0 0 0;
+      font-family: var(--font-sans);
+      font-size: 19px;
+      line-height: 25px;
+      font-weight: 600;
+      letter-spacing: -0.3px;
       color: var(--ink-primary);
     }
-    #resultsShell details.log-item summary::-webkit-details-marker { display: none; }
-    #resultsShell .log-meta { font-family: var(--font-mono); font-size: 10px; color: var(--muted-nav); white-space: nowrap; flex-shrink: 0; }
-    #resultsShell .log-body { margin-top: 10px; padding-left: 16px; border-left: 2px solid var(--rule-section); font-size: 12.5px; line-height: 19px; color: var(--muted-lead); }
-
-    /* Interactive Pipeline Runner & Live JSON Payload Sandbox */
-    #resultsShell .runner-shell {
-      margin-top: 26px;
-      border-radius: 22px;
-      overflow: hidden;
-      border: 1px solid var(--rule-section);
-      background: var(--bg-paper);
+    #resultsShell .option-copy {
+      margin: 12px 0 0 0;
+      font-size: 13.5px;
+      line-height: 20.5px;
+      color: var(--ink-body);
     }
-    #resultsShell .runner-bar {
-      background: #181b1d;
-      color: #ffffff;
-      padding: 14px 20px;
+    #resultsShell .option-reason-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 8px;
+    }
+    #resultsShell .option-points {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    #resultsShell .option-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12.5px;
+      line-height: 18.5px;
+      color: var(--ink-body);
+    }
+    #resultsShell .tri-red { color: var(--red); font-size: 9px; line-height: 19px; flex-shrink: 0; }
+    #resultsShell .tri-green { color: var(--accent-green); font-size: 9px; line-height: 19px; flex-shrink: 0; }
+
+    /* 4. Working Prototype Section */
+    #resultsShell .proto-layout {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    #resultsShell .proto-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    #resultsShell .proto-side-block {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-card);
+    }
+    #resultsShell .proto-side-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin: 0 0 8px 0;
+    }
+    #resultsShell .proto-side-sub {
+      margin: 0;
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--ink-body);
+    }
+    #resultsShell .proto-risk-list {
+      list-style: none;
+      margin: 12px 0 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    #resultsShell .proto-risk-list li {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 7px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 18px;
+      color: var(--ink-body);
+    }
+    #resultsShell .proto-risk-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
+      gap: 8px;
+      margin-bottom: 4px;
     }
-    #resultsShell .runner-cmd {
+    #resultsShell .proto-risk-head strong { color: var(--ink-primary); font-weight: 600; font-size: 12.5px; }
+    #resultsShell .risk-badge-red {
       font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: rgba(255, 255, 255, 0.9);
+      font-size: 10px;
+      color: var(--red);
+      background: var(--red-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    #resultsShell .proto-panel {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+    }
+    #resultsShell .proto-queue-bar {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 14px 18px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    #resultsShell .proto-queue-left { display: flex; align-items: baseline; gap: 10px; }
+    #resultsShell .proto-queue-count { font-size: 22px; font-weight: 700; color: var(--ink-primary); }
+    #resultsShell .proto-queue-label { font-size: 13.5px; color: var(--ink-body); }
+    #resultsShell .proto-queue-status {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
     }
     #resultsShell .runner-dot {
       width: 7px;
@@ -1187,126 +1054,548 @@
       background: var(--accent-green);
       display: inline-block;
     }
-    #resultsShell .runner-actions {
+    #resultsShell .run-btn {
+      margin-top: 14px;
+      width: 100%;
+      height: 50px;
+      padding: 0 20px;
+      border-radius: 7px;
+      background: var(--accent-blue);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 160ms ease, transform 120ms ease;
+    }
+    #resultsShell .run-btn:hover { background: #0062c7; }
+    #resultsShell .run-btn:active { transform: scale(0.99); }
+    #resultsShell .run-btn.secondary {
+      margin-top: 0;
+      width: auto;
+      height: 34px;
+      padding: 0 12px;
+      background: #ffffff;
+      color: var(--ink-body);
+      border: 1px solid var(--border-light);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    #resultsShell .run-btn.secondary:hover {
+      border-color: var(--ink-primary);
+      color: var(--ink-primary);
+      background: #ffffff;
+    }
+    #resultsShell .runner-sub-actions {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    #resultsShell .runner-term {
+      display: none;
+      margin-top: 14px;
+      background: #161e26;
+      color: #e5e7eb;
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 18px;
+      white-space: pre-wrap;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    #resultsShell .runner-term.open { display: block; }
+    #resultsShell .runner-term .ok { color: #34d399; }
+    #resultsShell .runner-term .warn { color: #fbbf24; }
+    #resultsShell .runner-term .dim { color: #94a3b8; }
+
+    #resultsShell .proto-gate {
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: #ffffff;
+      border: 1px dashed var(--border-frame);
+      border-radius: 8px;
+      font-size: 12.5px;
+      line-height: 19px;
+      color: var(--ink-body);
+      text-align: center;
+    }
+    #resultsShell .proto-gate.hidden { display: none; }
+    #resultsShell .proto-results-wrap {
+      display: none;
+      margin-top: 22px;
+    }
+    #resultsShell .proto-results-wrap.revealed {
+      display: block;
+      animation: resultsReveal 300ms ease;
+    }
+    #resultsShell .after-banner {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    #resultsShell .after-banner > div {
+      background: #ffffff;
+      border: 1px solid rgba(0, 179, 115, 0.35);
+      border-radius: 9px;
+      padding: 15px 16px;
+    }
+    #resultsShell .after-stat-num {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      line-height: 28px;
+      color: var(--green-text);
+    }
+    #resultsShell .after-stat-lbl {
+      margin-top: 6px;
+      font-size: 12px;
+      line-height: 17.5px;
+      color: var(--ink-body);
+    }
+
+    /* Tabs, Filter Chips & Tables */
+    #resultsShell .pace-toggle {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    #resultsShell .pace-btn {
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-body);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      transition: all 140ms ease;
+    }
+    #resultsShell .pace-btn:hover { color: var(--ink-primary); border-color: var(--border-frame); }
+    #resultsShell .pace-btn.active {
+      background: var(--blue-soft);
+      color: var(--accent-blue);
+      border-color: rgba(0, 117, 235, 0.25);
+    }
+    #resultsShell .tab-panel { display: none; }
+    #resultsShell .tab-panel.active { display: block; }
+    #resultsShell .table-scroll, #resultsShell .bounded-scroll {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+    #resultsShell .bounded-scroll { max-height: 440px; overflow-y: auto; }
+    #resultsShell .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    #resultsShell .data-table th {
+      text-align: left;
+      padding: 11px 16px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--ink-muted);
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-light);
+      white-space: nowrap;
+    }
+    #resultsShell .data-table td {
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border-light);
+      color: var(--ink-body);
+      vertical-align: top;
+      line-height: 19px;
+    }
+    #resultsShell .data-table tr:last-child td { border-bottom: none; }
+    #resultsShell .data-table strong { color: var(--ink-primary); font-weight: 600; }
+
+    #resultsShell .filter-row {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+      margin-bottom: 12px;
     }
-    #resultsShell .run-btn {
-      font-family: var(--font-mono);
-      font-size: 11px;
+    #resultsShell .inline-search {
+      flex: 1 1 200px;
+      min-width: 180px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-light);
+      background: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: var(--ink-primary);
+    }
+    #resultsShell .filter-chip {
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
       font-weight: 500;
-      padding: 6px 13px;
-      border-radius: 999px;
-      background: var(--accent-green);
-      color: #08150f;
-      transition: opacity 140ms ease, transform 120ms ease;
+      color: var(--ink-body);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
     }
-    #resultsShell .run-btn:hover { opacity: 0.92; }
-    #resultsShell .run-btn:active { transform: scale(0.98); }
-    #resultsShell .run-btn.secondary {
-      background: rgba(255, 255, 255, 0.12);
+    #resultsShell .filter-chip.active {
+      background: var(--ink-primary);
       color: #ffffff;
+      border-color: var(--ink-primary);
     }
-    #resultsShell .run-btn.secondary:hover { background: rgba(255, 255, 255, 0.2); }
-    #resultsShell .runner-term {
-      background: #111417;
-      color: #d6dde5;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      line-height: 18px;
-      padding: 16px 20px;
-      max-height: 220px;
-      overflow-y: auto;
-      white-space: pre-wrap;
-      display: none;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    #resultsShell .runner-term.open { display: block; }
-    #resultsShell .term-ok { color: #34d399; }
-    #resultsShell .term-warn { color: #fbbf24; }
-    #resultsShell .term-crit { color: #f87171; }
-    #resultsShell .term-dim { color: #8b95a5; }
 
-    /* Live Editable Payload Sandbox */
+    /* Live JSON Sandbox */
     #resultsShell .sandbox-grid {
-      margin-top: 16px;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 18px;
-      align-items: stretch;
+      gap: 16px;
     }
     #resultsShell .sandbox-pane {
-      background: var(--bg-panel);
-      border: 1px solid var(--rule-section);
-      border-radius: 18px;
-      padding: 16px 18px;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
+      gap: 10px;
     }
     #resultsShell .sandbox-hdr {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 10px;
       font-family: var(--font-mono);
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--muted-nav);
+      font-size: 10.5px;
+      letter-spacing: 0.6px;
+      color: var(--ink-muted);
+    }
+    #resultsShell .sandbox-hdr .run-btn {
+      margin-top: 0;
+      width: auto;
+      height: 30px;
+      padding: 0 12px;
+      font-size: 11.5px;
     }
     #resultsShell .sandbox-editor {
       width: 100%;
-      min-height: 290px;
-      flex: 1;
-      border: 1px solid var(--rule-node);
-      border-radius: 12px;
-      padding: 12px 14px;
+      min-height: 230px;
+      padding: 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-input);
       font-family: var(--font-mono);
-      font-size: 11px;
-      line-height: 17px;
+      font-size: 11.5px;
+      line-height: 17.5px;
       color: var(--ink-primary);
-      background: #ffffff;
       resize: vertical;
-      outline: none;
     }
-    #resultsShell .sandbox-editor:focus { border-color: var(--accent-blue); }
+    #resultsShell .sandbox-hint { font-size: 11.5px; line-height: 17px; color: var(--ink-muted); }
     #resultsShell .sandbox-out-card {
-      background: #ffffff;
-      border: 1px solid var(--rule-leak);
-      border-radius: 14px;
-      padding: 13px 15px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      line-height: 18.5px;
       margin-bottom: 10px;
-      font-size: 12px;
-      line-height: 18px;
-    }
-    #resultsShell .sandbox-out-card:last-child { margin-bottom: 0; }
-    #resultsShell .sandbox-out-card.today {
-      background: #fff8f8;
-      border-color: #f8d7da;
     }
     #resultsShell .sandbox-out-card.alert {
-      background: #fffbf2;
-      border-color: #fde68a;
+      background: var(--amber-soft);
+      border-color: rgba(245, 158, 11, 0.3);
+      color: var(--ink-primary);
     }
-    #resultsShell .sandbox-flags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 8px 0;
-    }
-    #resultsShell .sandbox-hint {
-      margin-top: 8px;
-      font-size: 11.5px;
-      color: var(--muted-lead);
-    }
+    #resultsShell .sandbox-flags { display: flex; gap: 6px; flex-wrap: wrap; margin: 7px 0; }
 
+    /* Interactive Partner Valuation Calculator (Juice Card System) */
+    #resultsShell .calculator-frame {
+      margin-top: 56px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 34px 36px;
+      box-shadow: var(--shadow-calc);
+      scroll-margin-top: 88px;
+    }
+    #resultsShell .calc-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      background: var(--blue-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+    #resultsShell .calc-title {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 400;
+      letter-spacing: -0.5px;
+      color: var(--ink-primary);
+      margin: 0;
+    }
+    #resultsShell .calc-sub {
+      margin: 8px 0 0 0;
+      font-size: 13.5px;
+      line-height: 21px;
+      color: var(--ink-body);
+      max-width: 760px;
+    }
+    #resultsShell .calc-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    #resultsShell .calc-col {
+      background: var(--bg-input);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+    #resultsShell .calc-col:focus-within {
+      border-color: var(--accent-blue);
+      background: #ffffff;
+    }
+    #resultsShell .calc-label {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-body);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    #resultsShell .calc-input-box {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    #resultsShell .calc-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: var(--font-sans);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      outline: none;
+      min-width: 0;
+    }
+    #resultsShell .calc-unit {
+      font-size: 12px;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+    #resultsShell .calc-note {
+      font-size: 11px;
+      color: var(--ink-muted);
+      line-height: 15px;
+    }
+    #resultsShell .calc-output-row {
+      margin-top: 22px;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 22px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      transition: opacity 150ms ease;
+    }
+    #resultsShell .calc-output-row.fading { opacity: 0.45; }
+    #resultsShell .calc-out-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    #resultsShell .calc-monthly-big {
+      font-family: var(--font-serif);
+      font-size: 34px;
+      line-height: 40px;
+      font-weight: 400;
+      letter-spacing: -0.7px;
+      color: var(--ink-primary);
+    }
+    #resultsShell .calc-monthly-big .unit {
+      font-size: 20px;
+      color: var(--ink-muted);
+    }
+    #resultsShell .calc-out-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      text-align: right;
+    }
+    #resultsShell .calc-metrics {
+      font-size: 13.5px;
+      color: var(--ink-body);
+    }
+    #resultsShell .verdict-tag {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green-text);
+      font-weight: 500;
+    }
+    #resultsShell .verdict-tag.tier2 { background: var(--blue-soft); color: var(--accent-blue); }
+    #resultsShell .verdict-tag.pass { background: var(--bg-card); color: var(--ink-body); }
+    #resultsShell .calc-presets {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    #resultsShell .preset-btn {
+      height: 36px;
+      padding: 0 13px;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-body);
+      transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+    }
+    #resultsShell .preset-btn:hover,
+    #resultsShell .preset-btn.is-active {
+      border-color: var(--ink-primary);
+      color: var(--ink-primary);
+      background: #ffffff;
+    }
+    #resultsShell .calc-tiers-ref {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+      font-size: 12px;
+      line-height: 19px;
+      color: var(--ink-body);
+    }
+    #resultsShell .calc-tiers-ref strong { color: var(--ink-primary); font-weight: 600; }
+
+    /* 5. Follow-On Box & Centered Dark Finish Banner */
+    #resultsShell .followon-box {
+      margin-top: 28px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 28px 30px;
+      box-shadow: var(--shadow-card);
+    }
+    #resultsShell .follow-points {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    #resultsShell .follow-point {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    #resultsShell .follow-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    #resultsShell .follow-text {
+      font-size: 14px;
+      line-height: 22px;
+      color: var(--ink-body);
+    }
+    #resultsShell .follow-text strong { color: var(--ink-primary); font-weight: 600; }
+
+    #resultsShell .loom-return-card {
+      margin-top: 48px;
+      margin-bottom: 64px;
+      background: #161e26;
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 52px 40px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+    #resultsShell .loom-return-title {
+      font-family: var(--font-serif);
+      font-size: clamp(30px, 3.4vw, 44px);
+      line-height: 1.14;
+      font-weight: 400;
+      letter-spacing: -1.2px;
+      margin: 0;
+    }
+    #resultsShell .loom-return-title .line-light { display: block; color: #ffffff; }
+    #resultsShell .loom-return-title .line-muted { display: block; color: #94989e; }
+    #resultsShell .loom-return-sub {
+      font-size: 13.5px;
+      line-height: 21px;
+      color: rgba(255, 255, 255, 0.72);
+      margin: 0;
+      max-width: 560px;
+    }
+    #resultsShell .loom-return-btn {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      height: 46px;
+      padding: 0 24px;
+      border-radius: 999px;
+      background: var(--accent-green);
+      color: #08150f;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background-color 150ms ease, transform 140ms ease;
+    }
+    #resultsShell .loom-return-btn:hover { background: #00c982; transform: translateY(-1px); }
+
+    /* Footer */
     #resultsShell .ed-footer {
-      margin-top: 96px;
-      background: var(--bg-footer);
-      padding: 44px 0 38px 0;
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      padding: 40px 0 36px 0;
     }
     #resultsShell .ed-footer-row {
       display: flex;
@@ -1314,43 +1603,43 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 18px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--rule-section);
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-light);
     }
-    #resultsShell .ed-footer-brand { font-family: var(--font-serif); font-size: 20px; color: var(--ink-primary); }
-    #resultsShell .ed-footer-nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted-nav); }
+    #resultsShell .ed-footer-brand { font-family: var(--font-sans); font-weight: 700; font-size: 20px; letter-spacing: -0.6px; color: var(--accent-green); }
+    #resultsShell .ed-footer-nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-body); }
     #resultsShell .ed-footer-nav a:hover, #resultsShell .ed-footer-nav button:hover { color: var(--ink-primary); }
-    #resultsShell .colophon { margin-top: 18px; font-size: 11px; color: var(--muted-nav); }
+    #resultsShell .colophon { margin-top: 16px; font-size: 11.5px; color: var(--ink-muted); }
 
     /* Hover Preview Popover & Slide-Over Evidence Drawer */
     .cite-popover {
       position: fixed;
       z-index: 260;
-      max-width: 310px;
+      max-width: 316px;
       background: #ffffff;
-      border: 1px solid #dedde0;
+      border: 1px solid #d3d4d7;
       border-radius: 10px;
-      padding: 12px 14px;
-      box-shadow: 0 10px 28px rgba(22, 30, 38, 0.08);
+      padding: 13px 15px;
+      box-shadow: 0 12px 28px rgba(22, 30, 38, 0.1);
       pointer-events: none;
       opacity: 0;
       transform: translateY(4px);
       transition: opacity 140ms ease, transform 140ms ease;
-      font-family: 'Roboto', sans-serif;
+      font-family: 'Inter', -apple-system, sans-serif;
     }
     .cite-popover.visible { opacity: 1; transform: translateY(0); }
-    .cite-popover-eyebrow { font-family: 'Roboto Mono', monospace; font-size: 9.5px; letter-spacing: 0.06em; color: #777; text-transform: uppercase; margin-bottom: 4px; }
-    .cite-popover-title { font-family: 'Libre Baskerville', Georgia, serif; font-size: 13px; line-height: 18px; color: #161e26; margin: 0 0 5px 0; }
-    .cite-popover-body { font-size: 11.5px; line-height: 16px; color: #6d6c6e; margin: 0 0 6px 0; }
-    .cite-popover-hint { font-family: 'Roboto Mono', monospace; font-size: 9.5px; color: #0075eb; }
+    .cite-popover-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.7px; color: #0075eb; text-transform: uppercase; margin-bottom: 5px; }
+    .cite-popover-title { font-family: 'STIX Two Text', Georgia, serif; font-size: 15px; line-height: 20px; color: #161e26; margin: 0 0 5px 0; }
+    .cite-popover-body { font-size: 12px; line-height: 17px; color: #4a5561; margin: 0 0 7px 0; }
+    .cite-popover-hint { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #0075eb; }
 
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(22, 30, 38, 0.16);
+      background: rgba(22, 30, 38, 0.3);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 240ms ease;
+      transition: opacity 220ms ease;
       z-index: 280;
     }
     .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
@@ -1358,76 +1647,78 @@
       position: fixed;
       top: 0;
       right: 0;
-      width: 470px;
+      width: 460px;
       max-width: 94vw;
       height: 100vh;
       background: #ffffff;
-      border-top-left-radius: 18px;
-      border-bottom-left-radius: 18px;
-      border-left: 1px solid #eeeeee;
-      padding: 26px 28px;
+      border-left: 1px solid #e5e5e5;
+      padding: 24px 26px;
       display: flex;
       flex-direction: column;
       transform: translateX(100%);
-      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 290;
       overflow-y: auto;
-      font-family: 'Roboto', sans-serif;
+      box-shadow: -8px 0 32px rgba(22, 30, 38, 0.08);
+      font-family: 'Inter', -apple-system, sans-serif;
     }
     .evidence-drawer.open { transform: translateX(0); }
-    .drawer-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid #f3f3f3; }
-    .drawer-eyebrow { font-family: 'Roboto Mono', monospace; font-size: 10.5px; color: #0075eb; font-weight: 500; text-transform: uppercase; }
-    .drawer-close { font-size: 12px; color: #777; padding: 4px 8px; border: none; background: none; cursor: pointer; }
-    .drawer-close:hover { color: #161e26; }
-    .drawer-title { font-family: 'Libre Baskerville', Georgia, serif; font-size: 19px; font-weight: 400; line-height: 26px; color: #161e26; margin: 18px 0 10px 0; }
-    .drawer-body { font-size: 13px; line-height: 20px; color: #161e26; margin: 0 0 14px 0; }
+    .drawer-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid #e5e5e5; }
+    .drawer-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.8px; color: #0075eb; background: #eaf3ff; padding: 4px 10px; border-radius: 999px; font-weight: 500; text-transform: uppercase; }
+    .drawer-close { font-size: 12px; color: #4a5561; padding: 6px 10px; border-radius: 6px; border: none; background: #fafafa; cursor: pointer; font-weight: 500; }
+    .drawer-close:hover { background: #e5e5e5; color: #161e26; }
+    .drawer-title { font-family: 'STIX Two Text', Georgia, serif; font-size: 24px; font-weight: 400; line-height: 30px; color: #161e26; margin: 18px 0 10px 0; }
+    .drawer-body { font-size: 13.5px; line-height: 21px; color: #4a5561; margin: 0 0 16px 0; }
     .drawer-rich { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
-    .dr-card { background: #f8f6f8; border: 1px solid #eceaef; border-radius: 12px; padding: 12px 14px; }
-    .dr-lbl { font-family: 'Roboto Mono', monospace; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.55px; color: #6d6c6e; margin-bottom: 8px; display: block; }
-    .dr-math { font-family: 'Roboto Mono', monospace; font-size: 11px; line-height: 17px; color: #161e26; margin: 0; white-space: pre-line; }
-    .dr-bars { display: flex; flex-direction: column; gap: 8px; }
-    .dr-bar-row { display: flex; flex-direction: column; gap: 3px; }
-    .dr-bar-head { display: flex; justify-content: space-between; font-size: 11.5px; color: #161e26; gap: 8px; }
-    .dr-bar-val { font-family: 'Roboto Mono', monospace; font-size: 11px; font-weight: 500; white-space: nowrap; }
-    .dr-bar-track { height: 7px; background: #e8e6eb; border-radius: 999px; overflow: hidden; }
+    .dr-card { background: #fafafa; border: 1px solid #e5e5e5; border-radius: 8px; padding: 13px 15px; }
+    .dr-lbl { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.7px; color: #94989e; margin-bottom: 8px; display: block; }
+    .dr-math { font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 17.5px; color: #161e26; margin: 0; white-space: pre-line; }
+    .dr-bars { display: flex; flex-direction: column; gap: 9px; }
+    .dr-bar-row { display: flex; flex-direction: column; gap: 4px; }
+    .dr-bar-head { display: flex; justify-content: space-between; font-size: 12px; color: #161e26; gap: 8px; }
+    .dr-bar-val { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; white-space: nowrap; }
+    .dr-bar-track { height: 7px; background: #e5e5e5; border-radius: 999px; overflow: hidden; }
     .dr-bar-fill { height: 100%; border-radius: 999px; background: #0075eb; }
     .dr-bar-fill.green { background: #00b373; }
-    .dr-bar-fill.orange { background: #ff8a00; }
+    .dr-bar-fill.orange { background: #f59e0b; }
     .dr-bar-fill.red { background: #dc2626; }
-    .dr-list { margin: 0; padding-left: 16px; font-size: 12px; line-height: 18px; color: #161e26; display: flex; flex-direction: column; gap: 6px; }
-    .dr-quote { border-left: 2.5px solid #0075eb; padding-left: 11px; font-size: 12px; line-height: 18px; color: #3a4450; font-style: italic; margin: 0; }
+    .dr-list { margin: 0; padding-left: 16px; font-size: 12.5px; line-height: 19px; color: #161e26; display: flex; flex-direction: column; gap: 6px; }
+    .dr-quote { border-left: 2.5px solid #0075eb; padding-left: 11px; font-size: 12.5px; line-height: 19px; color: #4a5561; font-style: italic; margin: 0; }
     .dr-quote + .dr-quote { margin-top: 8px; }
     .dr-quote strong { font-style: normal; color: #161e26; }
-    .drawer-meta { padding: 12px 0; border-top: 1px solid #f3f3f3; border-bottom: 1px solid #f3f3f3; font-size: 11.5px; color: #6d6c6e; line-height: 17px; }
-    .drawer-link { display: inline-block; margin-top: 14px; font-family: 'Roboto Mono', monospace; font-size: 11px; color: #0075eb; }
+    .drawer-meta { padding: 12px 0; border-top: 1px solid #e5e5e5; border-bottom: 1px solid #e5e5e5; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #94989e; line-height: 17px; }
+    .drawer-link { display: inline-block; margin-top: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #0075eb; }
     .drawer-link:hover { text-decoration: underline; }
-    .drawer-nav { margin-top: auto; padding-top: 18px; display: flex; justify-content: space-between; font-size: 12px; color: #777; }
-    .drawer-nav button { border: none; background: none; color: inherit; cursor: pointer; font-family: inherit; }
+    .drawer-nav { margin-top: auto; padding-top: 18px; display: flex; justify-content: space-between; font-size: 12.5px; color: #4a5561; }
+    .drawer-nav button { border: none; background: none; color: inherit; cursor: pointer; font-family: inherit; font-weight: 500; }
     .drawer-nav button:hover { color: #161e26; }
 
-    @media (max-width: 980px) {
-      #resultsShell .leak-matrix-frame,
-      #resultsShell .reframe-grid,
-      #resultsShell .ba-grid,
-      #resultsShell .proto-before-grid,
-      #resultsShell .scenarios-grid,
+    @media (max-width: 1020px) {
+      #resultsShell .comparison-panel,
+      #resultsShell .root-grid,
+      #resultsShell .cost-grid,
+      #resultsShell .arch-headers,
+      #resultsShell .arch-step-row,
       #resultsShell .metrics-hero-grid,
-      #resultsShell .stat-strip,
-      #resultsShell .rm-work-grid,
+      #resultsShell .options-grid,
+      #resultsShell .proto-layout,
       #resultsShell .sandbox-grid { grid-template-columns: 1fr; }
+      #resultsShell .comp-col:first-child { border-right: none; border-bottom: 1px solid var(--border-light); }
       #resultsShell .team-grid { grid-template-columns: repeat(2, 1fr); }
       #resultsShell .after-banner { grid-template-columns: repeat(2, 1fr); }
       #resultsShell .calc-grid { grid-template-columns: repeat(2, 1fr); }
       #resultsShell details.roadmap-phase summary { grid-template-columns: 1fr auto; gap: 8px 12px; padding: 14px 16px; }
       #resultsShell details.roadmap-phase summary .rm-meta { align-items: flex-start; flex-direction: row; gap: 10px; }
       #resultsShell .rm-ticket { grid-template-columns: auto 1fr; }
-      #resultsShell .rm-ticket .rm-work-est { grid-column: 2; }
+      #resultsShell .rm-ticket .rm-work-est { grid-column: 2; justify-self: start; }
+      #resultsShell .calc-out-right { align-items: flex-start; text-align: left; }
     }
-    @media (max-width: 760px) {
+    @media (max-width: 680px) {
       #resultsShell .column { max-width: calc(100% - 32px); }
-      #resultsShell .section-heading { font-size: 22px; line-height: 29px; }
-      #resultsShell .calculator-frame, #resultsShell .followon-box { padding: 20px; }
-      #resultsShell .leak-matrix-frame { padding: 16px; }
+      #resultsShell .comp-col { padding: 22px 20px; }
+      #resultsShell .arch-panel, #resultsShell .calculator-frame, #resultsShell .followon-box { padding: 20px; }
+      #resultsShell .team-grid, #resultsShell .calc-grid, #resultsShell .after-banner { grid-template-columns: 1fr; }
+      #resultsShell .loom-return-card { padding: 36px 22px; }
     }
   </style>
 </head>
@@ -1566,38 +1857,60 @@
 <!-- ══════════════════════════ EXPANDABLE CASE STUDY RESULTS (CALM EDITORIAL FORMAT) ══════════════════════════ -->
 <div id="resultsShell" aria-hidden="true">
   <main class="column">
-    <!-- ══════════════════ 2. THE PROBLEM ══════════════════ -->
+    <!-- ══════════════════ 01. THE PROBLEM & REFRAME ══════════════════ -->
     <section id="problem" class="editorial-section" data-sect>
-      <p class="eyebrow">THE PROBLEM &amp; REFRAME</p>
-      <h2 class="section-heading">Double the leads, same ingestion team, and why standardizing partners isn’t the answer</h2>
+      <p class="chapter-tag">01 · THE PROBLEM &amp; REFRAME <span class="ch-dot">▲</span></p>
+      <h2 class="section-heading">
+        <span class="line-dark">Double the leads, same ingestion team,</span>
+        <span class="line-muted">and why standardizing partners isn’t the answer</span>
+      </h2>
 
-      <div class="reframe-grid">
-        <div class="reframe-card">
-          <div class="scenario-kicker">What Clever Gave Us · The Original Problem</div>
-          <ul class="seq-mini-list" style="margin-top:10px;gap:8px;color:var(--ink-primary);">
-            <li><strong>Double the leads, same team:</strong> Volume is projected to roughly double next year on 1 engineer and ~2 hrs/week of Ops.<button class="cite" data-cite="01">01</button></li>
-            <li><strong>Tight launch deadline:</strong> Harbrook Home Loans is signed to go live by <strong>October 29</strong>, with two more lenders and a referral network right behind them.</li>
-            <li><strong>Internal disagreement:</strong> Engineering asked whether partners should conform to a standard endpoint instead of custom one-offs, while Partnerships warned Harbrook sends one format to 30+ partners and won’t change quickly.<button class="cite" data-cite="02">02</button></li>
-          </ul>
+      <div class="comparison-panel">
+        <div class="comp-col is-clever">
+          <div class="comp-head"><span class="comp-dot"></span>What Clever Gave Us · The Original Problem</div>
+          <ol class="comp-list">
+            <li class="comp-item">
+              <span class="comp-num">1</span>
+              <span><strong>Double the leads, same team:</strong> Volume is projected to roughly double next year on 1 engineer and ~2 hrs/week of Ops.<button class="cite" data-cite="01">01</button></span>
+            </li>
+            <li class="comp-item">
+              <span class="comp-num">2</span>
+              <span><strong>Tight launch deadline:</strong> Harbrook Home Loans is signed to go live by <strong>October 29</strong>, with two more lenders and a referral network right behind them.</span>
+            </li>
+            <li class="comp-item">
+              <span class="comp-num">3</span>
+              <span><strong>Internal disagreement:</strong> Engineering asked whether partners should conform to a standard endpoint instead of custom one-offs, while Partnerships warned Harbrook sends one format to 30+ partners and won’t change quickly.<button class="cite" data-cite="02">02</button></span>
+            </li>
+          </ol>
         </div>
-        <div class="reframe-card thesis">
-          <div class="scenario-kicker" style="color:var(--accent-green);">The Reframe · Core Position</div>
-          <ul class="seq-mini-list" style="margin-top:10px;gap:8px;color:var(--ink-primary);">
-            <li><strong>Drop the "everyone uses one endpoint" idea:</strong> High-value partners like Harbrook won’t rebuild for 1 of 30 partners, and we never want to be beholden to another company’s roadmap.</li>
-            <li><strong>Custom builds for high-value partners are worth it:</strong> Prioritizing high-converting partners is a great use of engineering time, as long as we have a clear framework to decide who qualifies and who goes first.</li>
-            <li><strong>Fix the real bottleneck:</strong> Broken shared handling after leads arrive and silent maintenance bugs are what actually steal engineering capacity.</li>
-          </ul>
+
+        <div class="comp-col is-reframe">
+          <div class="comp-head"><span class="comp-dot is-green"></span>My Core Position · The Reframe</div>
+          <ol class="comp-list">
+            <li class="comp-item">
+              <span class="comp-num">1</span>
+              <span><strong>Drop the “everyone uses one endpoint” idea:</strong> High-value partners like Harbrook won’t rebuild for 1 of 30 partners, and we never want to be beholden to another company’s roadmap.</span>
+            </li>
+            <li class="comp-item">
+              <span class="comp-num">2</span>
+              <span><strong>Custom builds for high-value partners are worth it:</strong> Prioritizing high-converting partners is a great use of engineering time, as long as we have a clear framework to decide who qualifies and who goes first.</span>
+            </li>
+            <li class="comp-item">
+              <span class="comp-num">3</span>
+              <span><strong>Fix the real bottleneck:</strong> Broken shared handling after leads arrive and silent maintenance bugs are what actually steal engineering capacity.</span>
+            </li>
+          </ol>
         </div>
       </div>
 
-      <h3 class="sub-heading" style="margin-top:36px;">Four root problems behind Clever’s intake failures</h3>
-      <div class="leak-matrix-frame">
-        <div class="quadrant">
-          <div class="quadrant-header">
-            <span>1. Compliance &amp; Consent Exposure</span>
-            <span class="quadrant-count">Legal risk</span>
+      <h3 class="sub-heading">Four root problems behind Clever’s intake failures</h3>
+      <div class="root-grid">
+        <div class="root-card">
+          <div class="root-card-body">
+            <span class="root-tag is-red">Legal risk</span>
+            <h4 class="root-title">Compliance &amp; Consent Exposure</h4>
+            <p class="root-copy">Opt-outs are checked on email only, the standard JSON API has no consent field, and partner consent flags can override a customer’s existing Clever opt-out.</p>
           </div>
-          <p class="quadrant-desc">Opt-outs are checked on email only, the standard JSON API has no consent field, and partner consent flags can override a customer’s existing Clever opt-out.</p>
           <details class="quadrant-ex">
             <summary>View 4 packet examples</summary>
             <ul class="quadrant-list">
@@ -1609,12 +1922,12 @@
           </details>
         </div>
 
-        <div class="quadrant">
-          <div class="quadrant-header">
-            <span>2. Silent Drops &amp; Missed Revenue</span>
-            <span class="quadrant-count">~$45k/mo</span>
+        <div class="root-card">
+          <div class="root-card-body">
+            <span class="root-tag is-amber">~$45k/mo</span>
+            <h4 class="root-title">Silent Drops &amp; Missed Revenue</h4>
+            <p class="root-copy">Status updates get discarded as duplicates, email-only leads fall into a black hole, and partner field renames break ingestion silently for days or weeks.</p>
           </div>
-          <p class="quadrant-desc">Status updates get discarded as duplicates, email-only leads fall into a black hole, and partner field renames break ingestion silently for days or weeks.</p>
           <details class="quadrant-ex">
             <summary>View 4 packet examples</summary>
             <ul class="quadrant-list">
@@ -1626,12 +1939,12 @@
           </details>
         </div>
 
-        <div class="quadrant">
-          <div class="quadrant-header">
-            <span>3. Data Model &amp; Attribution Gaps</span>
-            <span class="quadrant-count">Structural</span>
+        <div class="root-card">
+          <div class="root-card-body">
+            <span class="root-tag is-violet">Structural</span>
+            <h4 class="root-title">Data Model &amp; Attribution Gaps</h4>
+            <p class="root-copy">There is no separate Lead record. Every submission overwrites one customer phone/email and spawns one deal, breaking multi-person referrals, 1-fee buy+sell deals, and partner credit.</p>
           </div>
-          <p class="quadrant-desc">There is no separate Lead record. Every submission overwrites one customer phone/email and spawns one deal, breaking multi-person referrals, 1-fee buy+sell deals, and partner credit.</p>
           <details class="quadrant-ex">
             <summary>View 4 packet examples</summary>
             <ul class="quadrant-list">
@@ -1643,12 +1956,12 @@
           </details>
         </div>
 
-        <div class="quadrant">
-          <div class="quadrant-header">
-            <span>4. Team &amp; Scaling Drag at 2× Volume</span>
-            <span class="quadrant-count">Capacity</span>
+        <div class="root-card">
+          <div class="root-card-body">
+            <span class="root-tag is-blue">Capacity</span>
+            <h4 class="root-title">Team &amp; Scaling Drag at 2× Volume</h4>
+            <p class="root-copy">With zero automated alerts and raw payloads retained for only 2 of 7 sources, manual firefighting steals engineering capacity while ~840/mo ambiguous matches crush Ops’s ~2 hrs/week budget.</p>
           </div>
-          <p class="quadrant-desc">With zero automated alerts and raw payloads retained for only 2 of 7 sources, manual firefighting steals engineering capacity while ~840/mo ambiguous matches crush Ops’s ~2 hrs/week budget.</p>
           <details class="quadrant-ex">
             <summary>View 3 packet examples</summary>
             <ul class="quadrant-list">
@@ -1660,88 +1973,124 @@
         </div>
       </div>
 
-      <h3 class="sub-heading" style="margin-top:38px;">What these four problems cost Clever today</h3>
-      <p class="body-para" style="margin-top:8px;color:var(--muted-lead);">
-        Quantified bottom-up from the 90-day incident log and packet figures. Click any blue citation to inspect the full math, assumptions, and charts.
-      </p>
-      <div class="stat-strip" style="margin-top:16px;">
-        <div>
-          <div class="stat-num">~$45k / mo <button class="cite" data-cite="03">03</button></div>
-          <div class="stat-label">Recoverable revenue lost to intake bugs today (~$90k/mo at 2× volume).</div>
+      <h3 class="sub-heading">What these four problems cost Clever today</h3>
+      <p class="body-para">Quantified bottom-up from the 90-day incident log and packet figures. Click any exhibit pill to inspect the full math, assumptions, and charts.</p>
+      <div class="cost-grid">
+        <div class="cost-card">
+          <button type="button" class="exhibit-chip cite" data-cite="03">03 · EXHIBIT</button>
+          <div class="cost-figure-wrap">
+            <div class="cost-figure is-red">~$45k / mo</div>
+            <div class="cost-caption">Recoverable revenue lost to intake bugs today (~$90k/mo at 2× volume).</div>
+          </div>
         </div>
-        <div>
-          <div class="stat-num">2 TCPA breaches <button class="cite" data-cite="04">04</button></div>
-          <div class="stat-label">Logged in 90 days (opted-out customer texted; implied-consent leads autodialed), carrying per-message statutory legal exposure that scales with volume.</div>
+        <div class="cost-card">
+          <button type="button" class="exhibit-chip cite" data-cite="04">04 · EXHIBIT</button>
+          <div class="cost-figure-wrap">
+            <div class="cost-figure">2 TCPA breaches</div>
+            <div class="cost-caption">Logged in 90 days (opted-out customer texted; implied-consent leads autodialed), carrying per-message statutory legal exposure that scales with volume.</div>
+          </div>
         </div>
-        <div>
-          <div class="stat-num">3 days – 3 weeks <button class="cite" data-cite="05">05</button></div>
-          <div class="stat-label">How long silent intake outages ran unnoticed before being spotted by hand (HomeBase ~3.3 days / ~130 leads; MoveMate ~18 days / 112 leads).</div>
+        <div class="cost-card">
+          <button type="button" class="exhibit-chip is-blue cite" data-cite="05">05 · EXHIBIT</button>
+          <div class="cost-figure-wrap">
+            <div class="cost-figure">3 days – 3 weeks</div>
+            <div class="cost-caption">How long silent intake outages ran unnoticed before being spotted by hand (HomeBase ~3.3 days / ~130 leads; MoveMate ~18 days / 112 leads).</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ══════════════════ 3. THE PLAN ══════════════════ -->
+    <!-- ══════════════════ 02. THE PLAN & ROADMAP ══════════════════ -->
     <section id="plan" class="editorial-section" data-sect>
-      <p class="eyebrow">THE PLAN &amp; ROADMAP</p>
-      <h2 class="section-heading">Standardize what we control. Translate high-value partners into one shared intake layer.</h2>
+      <p class="chapter-tag">02 · THE PLAN &amp; ROADMAP <span class="ch-dot">■</span></p>
+      <h2 class="section-heading">
+        <span class="line-dark">Standardize what we control.</span>
+        <span class="line-muted">Translate high-value partners into one shared intake layer.</span>
+      </h2>
       <p class="lead-para">
         Instead of trying to force major partners onto our schema or building fragile one-off glue code for each one, we separate <em>how leads arrive</em> from <em>how Clever handles them</em>. High-value partners (including Harbrook, Keyrock, NestQuote, and HomeBase) are translated on our side into one shared intake layer and staged <strong>Lead → People &amp; Roles → Deals</strong> model, while small partners and Clever’s own landing pages conform to an upgraded standard endpoint.
       </p>
 
-      <!-- Before vs. After Architecture & Data Model -->
-      <div class="ba-grid" id="archDiagram">
-        <div class="ba-card">
-          <div class="scenario-kicker" style="color:#b91c1c;">Before · Today’s Architecture</div>
-          <h3 class="scenario-title" style="margin:0;">Direct writes straight into Customer &amp; Deal tables</h3>
-          <div class="ba-step">
-            <span class="ba-step-lbl">1. Siloed entry points</span>
-            <ul>
-              <li>Per-partner scripts, a consent-less standard API, and ad-hoc Clever landing pages write straight to core tables.</li>
-            </ul>
+      <!-- Before vs. After Paired Architecture Flow -->
+      <div class="arch-panel" id="archDiagram">
+        <div class="arch-headers">
+          <div>
+            <h3 class="arch-col-title is-before"><span>■</span> Before · Today’s Architecture</h3>
+            <span class="arch-col-sub">Direct writes straight into Customer &amp; Deal tables</span>
           </div>
-          <div class="ba-arrow">↓</div>
-          <div class="ba-step">
-            <span class="ba-step-lbl">2. Collapsed model (1 Submission = 1 Customer + 1 Deal)</span>
-            <ul>
-              <li>No separate Lead record; new submissions overwrite 1 phone and 1 email.</li>
-              <li>Email-only lookup misses phone opt-outs; 180-day rule silently drops duplicates.</li>
-            </ul>
-          </div>
-          <div class="ba-arrow">↓</div>
-          <div class="ba-step">
-            <span class="ba-step-lbl">3. Unmonitored output</span>
-            <ul>
-              <li>No raw payload audit trail (5 of 7 sources), no per-channel eligibility flags, and zero schema-drift alerts.</li>
-            </ul>
+          <div>
+            <h3 class="arch-col-title is-after"><span>●</span> After · Proposed Architecture</h3>
+            <span class="arch-col-sub">Two clean entry paths into one shared Lead layer</span>
           </div>
         </div>
 
-        <div class="ba-card after">
-          <div class="scenario-kicker" style="color:var(--accent-green);">After · Proposed Architecture</div>
-          <h3 class="scenario-title" style="margin:0;">Two clean entry paths into one shared Lead layer</h3>
-          <div class="ba-step">
-            <span class="ba-step-lbl">1. Standardize what we control · translate high-value partners</span>
-            <ul>
-              <li>High-value partners (Keyrock, NestQuote, HomeBase, Harbrook) translated on our side.</li>
-              <li>Under-$50k/mo partners &amp; Clever landing pages use an upgraded standard API with consent required.</li>
-            </ul>
+        <div class="arch-steps">
+          <div class="arch-step-row">
+            <div class="arch-step-card">
+              <div class="arch-step-num">1</div>
+              <div>
+                <div class="arch-step-title">Siloed entry points</div>
+                <ul class="arch-step-bullets">
+                  <li>Per-partner scripts, a consent-less standard API, and ad-hoc Clever landing pages write straight to core tables.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="arch-step-card is-after">
+              <div class="arch-step-num">1</div>
+              <div>
+                <div class="arch-step-title">Standardize what we control · translate high-value partners</div>
+                <ul class="arch-step-bullets">
+                  <li>High-value partners (Keyrock, NestQuote, HomeBase, Harbrook) translated on our side.</li>
+                  <li>Under-$50k/mo partners &amp; Clever landing pages use an upgraded standard API with consent required.</li>
+                </ul>
+              </div>
+            </div>
           </div>
-          <div class="ba-arrow">↓</div>
-          <div class="ba-step">
-            <span class="ba-step-lbl">2. Shared Lead → People &amp; Roles → Deals model</span>
-            <ul>
-              <li><strong>Inbound Lead:</strong> immutable raw payload, retries, and full decision audit log.</li>
-              <li><strong>People &amp; Roles:</strong> borrower, co-borrower, loan officer; full contact history; Clever opt-out always wins.</li>
-              <li><strong>Deals:</strong> status updates, duplicate linking, and 1-fee multi-deal tracking.</li>
-            </ul>
+
+          <div class="arch-step-row">
+            <div class="arch-step-card">
+              <div class="arch-step-num">2</div>
+              <div>
+                <div class="arch-step-title">Collapsed model (1 Submission = 1 Customer + 1 Deal)</div>
+                <ul class="arch-step-bullets">
+                  <li>No separate Lead record; new submissions overwrite 1 phone and 1 email.</li>
+                  <li>Email-only lookup misses phone opt-outs; 180-day rule silently drops duplicates.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="arch-step-card is-after">
+              <div class="arch-step-num">2</div>
+              <div>
+                <div class="arch-step-title">Shared Lead → People &amp; Roles → Deals model</div>
+                <ul class="arch-step-bullets">
+                  <li><strong>Inbound Lead:</strong> immutable raw payload, retries, and full decision audit log.</li>
+                  <li><strong>People &amp; Roles:</strong> borrower, co-borrower, loan officer; full contact history; Clever opt-out always wins.</li>
+                  <li><strong>Deals:</strong> status updates, duplicate linking, and 1-fee multi-deal tracking.</li>
+                </ul>
+              </div>
+            </div>
           </div>
-          <div class="ba-arrow">↓</div>
-          <div class="ba-step">
-            <span class="ba-step-lbl">3. Clean routing &amp; automated safety net</span>
-            <ul>
-              <li>Express consent → Autodial; implied consent → Manual dial; no phone → Digital concierge.</li>
-              <li>Same-day drift alerts and AI-drafted fix PRs (always human-reviewed).</li>
-            </ul>
+
+          <div class="arch-step-row">
+            <div class="arch-step-card">
+              <div class="arch-step-num">3</div>
+              <div>
+                <div class="arch-step-title">Unmonitored output</div>
+                <ul class="arch-step-bullets">
+                  <li>No raw payload audit trail (5 of 7 sources), no per-channel eligibility flags, and zero schema-drift alerts.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="arch-step-card is-after">
+              <div class="arch-step-num">3</div>
+              <div>
+                <div class="arch-step-title">Clean routing &amp; automated safety net</div>
+                <ul class="arch-step-bullets">
+                  <li>Express consent → Autodial; implied consent → Manual dial; no phone → Digital concierge.</li>
+                  <li>Same-day drift alerts and AI-drafted fix PRs (always human-reviewed).</li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1750,28 +2099,28 @@
       <div class="roadmap-head-row">
         <div>
           <h3 class="sub-heading" style="margin:0;">Prioritized roadmap &amp; engineering tickets</h3>
-          <p class="body-para" style="margin-top:6px;color:var(--muted-lead);">
+          <p class="body-para">
             Sequenced to hit Harbrook’s Oct 29 launch safely on Day-1 blockers only, pull shared updates into any partner downtime, and fast-follow automation right after. Every ticket is an engineer-ready GitHub Issue grounded in Clever’s ~2-week build baseline.<button class="cite" data-cite="06">06</button>
           </p>
         </div>
-        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <a class="gh-all-link" href="https://github.com/kmeyer4864/pm-case-study/issues" target="_blank" rel="noopener">All 15 Tickets on GitHub ↗</a>
           <button type="button" class="preset-btn" id="toggleAllRoadmap">Expand all phases</button>
         </div>
       </div>
 
-      <div id="roadmapAccordion">
+      <div class="roadmap-shell" id="roadmapAccordion">
         <!-- Phase 1 -->
         <details class="roadmap-phase">
           <summary>
-            <span><span class="status-tag tag-progress">P0 · PRE-LAUNCH</span></span>
+            <span><span class="status-tag tag-p0">P0 · PRE-LAUNCH</span></span>
             <span class="rm-title-wrap">
               <span class="rm-phase-title">Harbrook Launch + True Day-1 Compliance &amp; Lead Log Blockers</span>
               <span class="rm-phase-sub">5 tickets (#1–#5) · Interleaved sprint targeting Thu Oct 29 go-live</span>
             </span>
             <span class="rm-meta">
-              <span class="rm-window">Oct 2 – Oct 28</span>
               <span class="rm-days">~16–17d</span>
+              <span class="rm-window">Oct 2 – Oct 28</span>
             </span>
             <span class="rm-chev">+</span>
           </summary>
@@ -1822,14 +2171,14 @@
         <!-- Phase 2 -->
         <details class="roadmap-phase">
           <summary>
-            <span><span class="status-tag tag-hold">P1 · IF WAITING</span></span>
+            <span><span class="status-tag tag-p1">P1 · IF WAITING</span></span>
             <span class="rm-title-wrap">
               <span class="rm-phase-title">Shared Status Updates for NestQuote &amp; Harbrook</span>
               <span class="rm-phase-sub">2 tickets (#6–#7) · Only pulled into October if we’re waiting on Harbrook sandbox/QA; otherwise Nov 2–6</span>
             </span>
             <span class="rm-meta">
-              <span class="rm-window">If downtime / Nov 2–6</span>
               <span class="rm-days">~5d</span>
+              <span class="rm-window">If downtime / Nov 2–6</span>
             </span>
             <span class="rm-chev">+</span>
           </summary>
@@ -1856,14 +2205,14 @@
         <!-- Phase 3 -->
         <details class="roadmap-phase">
           <summary>
-            <span><span class="status-tag tag-todo">P2 · FAST-FOLLOW</span></span>
+            <span><span class="status-tag tag-p2">P2 · FAST-FOLLOW</span></span>
             <span class="rm-title-wrap">
               <span class="rm-phase-title">Full Lead Model, Duplicate Linking &amp; Automated Incident Triage</span>
               <span class="rm-phase-sub">5 tickets (#8–#12) · Finish Stage-2 data model, close remaining leaks &amp; automate maintenance</span>
             </span>
             <span class="rm-meta">
-              <span class="rm-window">Nov 9 – Dec 10</span>
               <span class="rm-days">~22d</span>
+              <span class="rm-window">Nov 9 – Dec 10</span>
             </span>
             <span class="rm-chev">+</span>
           </summary>
@@ -1914,14 +2263,14 @@
         <!-- Phase 4 -->
         <details class="roadmap-phase">
           <summary>
-            <span><span class="status-tag tag-decision">P3 · SCALE</span></span>
+            <span><span class="status-tag tag-p3">P3 · SCALE</span></span>
             <span class="rm-title-wrap">
               <span class="rm-phase-title">Standardize What We Control &amp; Speed Up Future Onboarding</span>
               <span class="rm-phase-sub">3 tickets (#13–#15) · Upgraded standard API, landing-page contract, config adapters &amp; validator</span>
             </span>
             <span class="rm-meta">
-              <span class="rm-window">Dec – Jan</span>
               <span class="rm-days">~15d</span>
+              <span class="rm-window">Dec – Jan</span>
             </span>
             <span class="rm-chev">+</span>
           </summary>
@@ -1958,124 +2307,189 @@
       <h3 class="sub-heading">Why this is a balanced plan for every team involved</h3>
       <div class="team-grid">
         <div class="team-card">
+          <div class="team-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
           <div class="team-name">Engineering</div>
           <p class="team-win">Stops spending most of the week chasing silent breaks; automated alerts + guarded AI PRs free time for high-value partner builds, and small partners use one standard endpoint.</p>
         </div>
         <div class="team-card">
+          <div class="team-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
           <div class="team-name">Partnerships</div>
           <p class="team-win">Harbrook launches Oct 29 without asking partners to change formats; clear revenue cutoffs decide who earns a custom build; written credit rules end Keyrock’s ~5% payout disputes.</p>
         </div>
         <div class="team-card">
+          <div class="team-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
           <div class="team-name">Compliance</div>
           <p class="team-win">Phone + email opt-outs, per-channel consent where Clever’s opt-out always wins, and a full raw-payload audit trail close both TCPA holes before Harbrook goes live.</p>
         </div>
         <div class="team-card">
+          <div class="team-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="14" y2="13"/></svg></div>
           <div class="team-name">Operations</div>
           <p class="team-win">Replaces ~840/mo manual review queues<button class="cite" data-cite="07">07</button> and 3-week surprise backlogs with explicit defaults and a single daily digest that stays inside Tasha’s ~2 hrs/wk.</p>
         </div>
         <div class="team-card">
+          <div class="team-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
           <div class="team-name">Concierge &amp; Mktg</div>
           <p class="team-win">Concierges stop double-calling active deals or dialing loan officers and get high-intent NestQuote alerts; Marketing gets a clean consent-ready landing page contract.</p>
         </div>
       </div>
 
-      <!-- How We Measure Success (moved right into #plan) -->
+      <!-- How We Measure Success -->
       <h3 class="sub-heading">How we measure success</h3>
       <div class="metrics-hero-grid">
         <div class="metric-card north">
-          <div class="scenario-kicker" style="color:var(--accent-green);">North Star</div>
+          <div class="metric-kicker">North Star</div>
           <div class="metric-big">Revenue from partner leads</div>
           <p class="metric-desc">Raw lead volume will double either way; partner revenue tracks whether we onboard the highest-converting sources and stop losing hot leads to silent bugs.</p>
         </div>
         <div class="metric-card">
-          <div class="scenario-kicker">Team Capacity Proof</div>
+          <div class="metric-kicker">Team Capacity Proof</div>
           <div class="metric-big">Every partner ≥ $50k/mo shipped on the same team</div>
           <p class="metric-desc">Measured by the share of engineering time spent shipping high-value custom integrations vs. firefighting bugs, protected by our <a href="#valuationCalc" style="color:var(--accent-blue);text-decoration:underline;">valuation calculator ↓</a></p>
         </div>
         <div class="metric-card auto">
-          <div class="scenario-kicker" style="color:var(--accent-blue);">Automation &amp; Guardrails</div>
+          <div class="metric-kicker">Automation &amp; Guardrails</div>
           <div class="metric-big">Incident count &amp; resolution velocity</div>
           <p class="metric-desc">Track total intake incidents per month and how fast they are detected and resolved (same-day detection + AI-drafted fix PRs vs. 3 days–3 weeks today), with 0 opt-out breaches and Ops within ~2 hrs/wk.</p>
         </div>
       </div>
     </section>
 
-    <!-- ══════════════════ 4. TRADE-OFFS ══════════════════ -->
+    <!-- ══════════════════ 03. TRADE-OFFS & SEQUENCING ══════════════════ -->
     <section id="tradeoffs" class="editorial-section" data-sect>
-      <p class="eyebrow">TRADE-OFFS</p>
-      <h2 class="section-heading">Why this sequence wins over the two alternatives</h2>
+      <p class="chapter-tag">03 · TRADE-OFFS &amp; SEQUENCING <span class="ch-dot">❚❚</span></p>
+      <h2 class="section-heading">
+        <span class="line-dark">Why not ship pure Harbrook first,</span>
+        <span class="line-muted">or fix everything before launch?</span>
+      </h2>
 
-      <!-- The Sequencing Trade-Off (only place this appears) -->
-      <div class="scenarios-grid" style="margin-top:22px;gap:16px;">
-        <div class="tradeoff-card">
-          <div class="scenario-kicker" style="color:#b91c1c;">Rejected · Legal Exposure</div>
-          <h4 class="scenario-title" style="margin-bottom:6px;">Pure Harbrook First</h4>
-          <p class="scenario-body" style="color:var(--muted-lead);">Texts an opted-out co-borrower (Keisha Grant) on referral #2, risks dialing loan officers, and forces throwaway Harbrook-only hacks that fix nothing for existing partners.</p>
+      <div class="options-grid">
+        <div class="option-card">
+          <div>
+            <div class="option-top-row">
+              <span class="status-pill is-rejected">Rejected</span>
+              <span class="option-date">Legal Exposure</span>
+            </div>
+            <h3 class="option-title">Pure Harbrook First</h3>
+          </div>
+          <div>
+            <p class="option-copy">Build Harbrook directly onto today’s tables with zero shared compliance or data-model fixes first.</p>
+            <div class="option-reason-label">Why it fails:</div>
+            <ul class="option-points">
+              <li><span class="tri-red">▼</span><span>Texts an opted-out co-borrower (Keisha Grant) on referral #2 and risks dialing loan officers.</span></li>
+              <li><span class="tri-red">▼</span><span>Forces throwaway Harbrook-only hacks that fix nothing for existing partners.</span></li>
+            </ul>
+          </div>
         </div>
-        <div class="tradeoff-card chosen">
-          <div class="scenario-kicker" style="color:var(--accent-green);">Chosen · Hits Oct 29 Safely</div>
-          <h4 class="scenario-title" style="margin-bottom:6px;">Day-1 Blockers + Fast-Follow</h4>
-          <p class="scenario-body">Ships only what blocks a compliant Oct 29 launch (~16–17d inside 19 weekdays), uses any partner wait downtime for shared status updates, and fast-follows duplicate linking &amp; monitoring in November.</p>
+
+        <div class="option-card is-recommended">
+          <div>
+            <div class="option-top-row">
+              <span class="status-pill is-recommended">Recommended</span>
+              <span class="option-date">Live Thu, Oct 29</span>
+            </div>
+            <h3 class="option-title">Day-1 Blockers + Fast-Follow</h3>
+          </div>
+          <div>
+            <p class="option-copy">Ship only what blocks a compliant Oct 29 launch (~16–17d inside 19 weekdays), pull shared updates into any partner wait windows, and fast-follow automation in November.</p>
+            <div class="option-reason-label">Why it wins:</div>
+            <ul class="option-points">
+              <li><span class="tri-green">▲</span><span>Closes both TCPA opt-out holes before Harbrook’s first real referral arrives.</span></li>
+              <li><span class="tri-green">▲</span><span>Hits Oct 29 on time and leaves a clean shared layer for every future partner.</span></li>
+            </ul>
+          </div>
         </div>
-        <div class="tradeoff-card">
-          <div class="scenario-kicker" style="color:#b91c1c;">Rejected · Misses Launch</div>
-          <h4 class="scenario-title" style="margin-bottom:6px;">Fix Everything Before Harbrook</h4>
-          <p class="scenario-body" style="color:var(--muted-lead);">Rebuilding every rule, duplicate engine, and monitoring loop before starting Harbrook takes ~50+ eng-days, guaranteed to blow past Oct 29 and stall ~$246k/mo.</p>
+
+        <div class="option-card">
+          <div>
+            <div class="option-top-row">
+              <span class="status-pill is-rejected">Rejected</span>
+              <span class="option-date">Misses Launch</span>
+            </div>
+            <h3 class="option-title">Fix Everything Before Harbrook</h3>
+          </div>
+          <div>
+            <p class="option-copy">Rebuild every rule, duplicate engine, standard endpoint, and monitoring loop before starting Harbrook.</p>
+            <div class="option-reason-label">Why it fails:</div>
+            <ul class="option-points">
+              <li><span class="tri-red">▼</span><span>Takes ~50+ eng-days, guaranteed to blow well past the Oct 29 deadline.</span></li>
+              <li><span class="tri-red">▼</span><span>Stalls ~$246k/mo of signed partner revenue to fix lower-value bugs first.</span></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ══════════════════ 5. WORKING PROTOTYPE (OPTIONAL DEEP DIVE) ══════════════════ -->
+    <!-- ══════════════════ 04. WORKING PROTOTYPE & CALCULATOR ══════════════════ -->
     <section id="prototype" class="editorial-section" data-sect>
-      <p class="eyebrow">WORKING PROTOTYPE · LIVE PROOF</p>
-      <h2 class="section-heading">Run the proposed Python pipeline on all 44 real leads</h2>
+      <p class="chapter-tag">04 · WORKING PROTOTYPE <span class="ch-dot">●</span></p>
+      <h2 class="section-heading">
+        <span class="line-dark">Run the proposed Python pipeline</span>
+        <span class="line-muted">on all 44 real leads</span>
+      </h2>
       <p class="lead-para">
         Rather than leaving the rules on paper, a standard-library Python prototype (20/20 automated tests passing) runs the full packet through our proposed shared intake layer. Review the test population and what breaks today below, then hit <strong>Run Pipeline</strong> to see every fixed outcome.<button class="cite" data-cite="08">08</button>
       </p>
 
-      <!-- Step 1: Input Population & Before Fixes -->
-      <div class="proto-before-grid">
-        <div class="proto-box">
-          <div class="scenario-kicker">Input Population · 44 Payloads</div>
-          <p class="scenario-body" style="margin-top:6px;">
-            <strong>41 real payloads from Clever’s packet</strong> across all 5 active partners (Keyrock, NestQuote, Brightside, HomeBase v1/v2, MoveMate), Clever web pages (<code>cash-offer-v3</code>, <code>agent-match</code>), and Harbrook’s 3-referral test batch, plus <strong>3 labeled synthetic Harbrook retry/event payloads</strong>, checked against Clever’s live customer &amp; opt-out table.
-          </p>
-        </div>
-        <div class="proto-box before-bad">
-          <div class="scenario-kicker" style="color:#b91c1c;">What Happens Today (Before Our Fixes)</div>
-          <ul class="quadrant-list" style="margin-top:6px;">
-            <li><strong>2 TCPA breaches:</strong> Owen Pruitt called &amp; texted despite opt-out; Keisha Grant texted over Clever text opt-out.</li>
-            <li><strong>Silent drops:</strong> HomeBase <code>phone_number</code> rename fails silently; MoveMate no-phone leads &amp; Monica Reyes (lost-deal dup) dropped; NestQuote updates suppressed.</li>
-            <li><strong>Duplicate calls &amp; fees:</strong> Ruth Abernathy (196-day active deal) called &amp; paid twice; Derek Mills double-submitted; Iris Chen called twice in 1 min; loan officer risked being dialed.</li>
-            <li><strong>0 alerts fired:</strong> every failure above goes unnoticed until someone spots it manually.</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Step 2: Interactive Pipeline Runner Bar -->
-      <div class="runner-shell">
-        <div class="runner-bar">
-          <div class="runner-cmd">
-            <span class="runner-dot"></span>
-            <span id="runnerCmdText">$ python3 -I run.py ../packet</span>
+      <!-- Before-Run Overview + Runner Control Panel -->
+      <div class="proto-layout">
+        <div class="proto-sidebar">
+          <div class="proto-side-block">
+            <h3 class="proto-side-title">Input Population · 44 Payloads</h3>
+            <p class="proto-side-sub">
+              <strong>41 real payloads from Clever’s packet</strong> across all 5 active partners (Keyrock, NestQuote, Brightside, HomeBase v1/v2, MoveMate), Clever web pages (<code>cash-offer-v3</code>, <code>agent-match</code>), and Harbrook’s 3-referral test batch, plus <strong>3 labeled synthetic Harbrook retry/event payloads</strong>, checked against Clever’s live customer &amp; opt-out table.
+            </p>
           </div>
-          <div class="runner-actions">
-            <button type="button" class="run-btn" id="runAllBtn">▶ Run Pipeline on These 44 Leads</button>
-            <button type="button" class="run-btn secondary" id="runTestsBtn">✓ Run 20 Tests</button>
-            <a class="run-btn secondary" href="https://github.com/kmeyer4864/pm-case-study/tree/main/prototype" target="_blank" rel="noopener">View Python Source ↗</a>
+          <div class="proto-side-block">
+            <h3 class="proto-side-title">What Happens Today (Before Fixes)</h3>
+            <ul class="proto-risk-list">
+              <li>
+                <div class="proto-risk-head"><strong>TCPA breaches</strong><span class="risk-badge-red">2 breaches</span></div>
+                Owen Pruitt called &amp; texted despite opt-out; Keisha Grant texted over Clever text opt-out.
+              </li>
+              <li>
+                <div class="proto-risk-head"><strong>Silent drops</strong><span class="risk-badge-red">4 sources</span></div>
+                HomeBase <code>phone_number</code> rename fails silently; MoveMate no-phone leads &amp; Monica Reyes dropped; NestQuote updates suppressed.
+              </li>
+              <li>
+                <div class="proto-risk-head"><strong>Duplicate calls &amp; fees</strong><span class="risk-badge-red">3+ dupes</span></div>
+                Ruth Abernathy (196-day active deal) called &amp; paid twice; Derek Mills double-submitted; Iris Chen called twice in 1 min; loan officer risked being dialed.
+              </li>
+              <li>
+                <div class="proto-risk-head"><strong>Blind outages</strong><span class="risk-badge-red">0 alerts</span></div>
+                Every failure above goes unnoticed until someone spots it manually.
+              </li>
+            </ul>
           </div>
         </div>
-        <div class="runner-term" id="runnerTerm" aria-live="polite"></div>
-      </div>
 
-      <!-- Step 3: Gate before running, revealed cleanly once Run is clicked -->
-      <div class="proto-gate" id="protoGate">
-        Click <strong>▶ Run Pipeline on These 44 Leads</strong> above to execute the proposed rules and reveal the fixed results, all 45 auditable decisions, 9 live monitor alerts, and the editable payload sandbox.
-        <div style="margin-top:8px;">
-          <button type="button" class="preset-btn" id="revealProtoDirect" style="text-decoration:underline;color:var(--muted-nav);">or skip animation and inspect results now ↓</button>
+        <div class="proto-panel">
+          <div class="proto-queue-bar">
+            <div class="proto-queue-left">
+              <span class="proto-queue-count">44</span>
+              <span class="proto-queue-label">payloads queued across 7 sources</span>
+            </div>
+            <span class="proto-queue-status"><span class="runner-dot"></span><span id="runnerCmdText">$ python3 -I run.py ../packet</span></span>
+          </div>
+
+          <button type="button" class="run-btn" id="runAllBtn">▶ Run Pipeline on These 44 Leads</button>
+
+          <div class="runner-sub-actions">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="run-btn secondary" id="runTestsBtn">✓ Run 20 Tests</button>
+              <a class="run-btn secondary" href="https://github.com/kmeyer4864/pm-case-study/tree/main/prototype" target="_blank" rel="noopener">View Python Source ↗</a>
+            </div>
+            <button type="button" id="revealProtoDirect" style="font-size:12px;color:var(--ink-muted);text-decoration:underline;">Skip animation &amp; view results ↓</button>
+          </div>
+
+          <div class="runner-term" id="runnerTerm" aria-live="polite"></div>
+
+          <div class="proto-gate" id="protoGate">
+            Hit <strong>▶ Run Pipeline on These 44 Leads</strong> above to execute the proposed rules and reveal the fixed results, all 45 auditable decisions, 9 live monitor alerts, and the editable payload sandbox.
+          </div>
         </div>
       </div>
 
+      <!-- After-Run Full-Width Results Panel -->
       <div class="proto-results-wrap" id="protoResultsWrap" aria-hidden="true">
         <div class="after-banner">
           <div>
@@ -2103,7 +2517,7 @@
           <button type="button" class="pace-btn" data-ptab="alerts">9 Live Alerts</button>
         </div>
 
-        <!-- Tab 1: Before vs After (default active after clicking Run!) -->
+        <!-- Tab 1: Before vs After -->
         <div class="tab-panel active" id="ptab-compare">
           <div class="table-scroll">
             <table class="data-table">
@@ -2111,61 +2525,61 @@
                 <tr>
                   <th>Person / Case</th>
                   <th>What Happens Today</th>
-                  <th style="text-align:left;">With Proposed Shared Layer</th>
+                  <th>With Proposed Shared Layer</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Owen Pruitt</strong><br><span style="font-size:11px;color:var(--muted-nav);">Keyrock</span></td>
+                  <td><strong>Owen Pruitt</strong><br><span style="font-size:11px;color:var(--ink-muted);">Keyrock</span></td>
                   <td>New email bypasses opt-out → called &amp; texted, Keyrock paid</td>
-                  <td class="left-last"><span class="status-tag tag-crit">SUPPRESSED</span> Matched by phone; zero contact, zero deal, zero fee.</td>
+                  <td><span class="status-tag tag-crit">SUPPRESSED</span> Matched by phone; zero contact, zero deal, zero fee.</td>
                 </tr>
                 <tr>
-                  <td><strong>Keisha Grant</strong><br><span style="font-size:11px;color:var(--muted-nav);">Harbrook co-borrower</span></td>
+                  <td><strong>Keisha Grant</strong><br><span style="font-size:11px;color:var(--ink-muted);">Harbrook co-borrower</span></td>
                   <td>Partner <code>text: true</code> overrides her Clever text opt-out</td>
-                  <td class="left-last"><span class="status-tag tag-progress">OPT-OUT WINS</span> Eligible to call; texting blocked by Clever opt-out.</td>
+                  <td><span class="status-tag tag-progress">OPT-OUT WINS</span> Eligible to call; texting blocked by Clever opt-out.</td>
                 </tr>
                 <tr>
-                  <td><strong>Ruth Abernathy</strong><br><span style="font-size:11px;color:var(--muted-nav);">HomeBase</span></td>
+                  <td><strong>Ruth Abernathy</strong><br><span style="font-size:11px;color:var(--ink-muted);">HomeBase</span></td>
                   <td>196-day active Brightside deal clears 180-day rule → called &amp; paid twice</td>
-                  <td class="left-last"><span class="status-tag tag-todo">LINKED</span> Attached to active deal; owner notified; credit rule logged.</td>
+                  <td><span class="status-tag tag-todo">LINKED</span> Attached to active deal; owner notified; credit rule logged.</td>
                 </tr>
                 <tr>
-                  <td><strong>J. Pike</strong><br><span style="font-size:11px;color:var(--muted-nav);">Harbrook buy+sell</span></td>
+                  <td><strong>J. Pike</strong><br><span style="font-size:11px;color:var(--ink-muted);">Harbrook buy+sell</span></td>
                   <td>Different email creates a brand-new customer &amp; duplicate call</td>
-                  <td class="left-last"><span class="status-tag tag-todo">PHONE-LINKED</span> Linked to Jordan Pike’s active deal; 2 deals under 1 $150 fee.</td>
+                  <td><span class="status-tag tag-todo">PHONE-LINKED</span> Linked to Jordan Pike’s active deal; 2 deals under 1 $150 fee.</td>
                 </tr>
                 <tr>
-                  <td><strong>Monica Reyes</strong><br><span style="font-size:11px;color:var(--muted-nav);">NestQuote</span></td>
+                  <td><strong>Monica Reyes</strong><br><span style="font-size:11px;color:var(--ink-muted);">NestQuote</span></td>
                   <td>Lost deal 171 days ago → silently dropped as a duplicate</td>
-                  <td class="left-last"><span class="status-tag tag-progress">RE-OPENED</span> Linked &amp; routed to dialer (repeat customers convert ~2×).</td>
+                  <td><span class="status-tag tag-progress">RE-OPENED</span> Linked &amp; routed to dialer (repeat customers convert ~2×).</td>
                 </tr>
                 <tr>
-                  <td><strong>Derek Mills</strong><br><span style="font-size:11px;color:var(--muted-nav);">MoveMate</span></td>
+                  <td><strong>Derek Mills</strong><br><span style="font-size:11px;color:var(--ink-muted);">MoveMate</span></td>
                   <td>Submitted twice 11 minutes apart → 2 deals, risk of 2 calls</td>
-                  <td class="left-last"><span class="status-tag tag-todo">MERGED</span> Combined into one record with phone + consent; one call.</td>
+                  <td><span class="status-tag tag-todo">MERGED</span> Combined into one record with phone + consent; one call.</td>
                 </tr>
                 <tr>
-                  <td><strong>Iris Chen</strong><br><span style="font-size:11px;color:var(--muted-nav);">NestQuote</span></td>
+                  <td><strong>Iris Chen</strong><br><span style="font-size:11px;color:var(--ink-muted);">NestQuote</span></td>
                   <td>Sell + buy submitted 1 minute apart → 2 leads, 2 separate calls</td>
-                  <td class="left-last"><span class="status-tag tag-todo">ONE CALL</span> Two deals tracked cleanly; one combined concierge call.</td>
+                  <td><span class="status-tag tag-todo">ONE CALL</span> Two deals tracked cleanly; one combined concierge call.</td>
                 </tr>
                 <tr>
-                  <td><strong>Terrence Hall</strong><br><span style="font-size:11px;color:var(--muted-nav);">cash-offer-v3 page</span></td>
+                  <td><strong>Terrence Hall</strong><br><span style="font-size:11px;color:var(--ink-muted);">cash-offer-v3 page</span></td>
                   <td>No consent &amp; no email on ASAP form → uncontactable black hole</td>
-                  <td class="left-last"><span class="status-tag tag-hold">OPS EXCEPTION</span> Flagged immediately; landing page alerted for missing consent.</td>
+                  <td><span class="status-tag tag-hold">OPS EXCEPTION</span> Flagged immediately; landing page alerted for missing consent.</td>
                 </tr>
                 <tr>
-                  <td><strong>Harbrook Loan Officer</strong><br><span style="font-size:11px;color:var(--muted-nav);">Harbrook referral</span></td>
+                  <td><strong>Harbrook Loan Officer</strong><br><span style="font-size:11px;color:var(--ink-muted);">Harbrook referral</span></td>
                   <td>Could be ingested &amp; dialed as a consumer lead</td>
-                  <td class="left-last"><span class="status-tag tag-muted">PARTNER CONTACT</span> Stored as lender contact only; never enters dialer.</td>
+                  <td><span class="status-tag tag-muted">PARTNER CONTACT</span> Stored as lender contact only; never enters dialer.</td>
                 </tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        <!-- Tab 2: Interactive Live Payload Sandbox -->
+        <!-- Tab 2: Live Payload Sandbox -->
         <div class="tab-panel" id="ptab-sandbox">
           <div class="filter-row" id="sandboxPresets">
             <button type="button" class="filter-chip active" data-sb="owen">Owen Pruitt (Opted-out)</button>
@@ -2175,7 +2589,6 @@
             <button type="button" class="filter-chip" data-sb="cashoffer">cash-offer-v3 (No Consent)</button>
             <button type="button" class="filter-chip" data-sb="movemate">MoveMate (No Phone)</button>
           </div>
-
           <div class="sandbox-grid">
             <div class="sandbox-pane">
               <div class="sandbox-hdr">
@@ -2185,7 +2598,6 @@
               <textarea class="sandbox-editor" id="sandboxJson" spellcheck="false" aria-label="Editable raw JSON payload"></textarea>
               <div class="sandbox-hint">Try editing any field live (change <code>phone</code> to <code>phone_number</code>, flip <code>text</code> or <code>tcpa_consent</code>, remove a phone, or switch Harbrook’s <code>purpose</code> to <code>"purchase_and_sale"</code>), then hit <strong>Run Payload</strong>.</div>
             </div>
-
             <div class="sandbox-pane">
               <div class="sandbox-hdr">
                 <span>LIVE PIPELINE OUTPUT · TODAY VS. PROPOSED</span>
@@ -2196,7 +2608,7 @@
           </div>
         </div>
 
-        <!-- Tab 3: All 45 Decisions (hydrated from assets/data.js) -->
+        <!-- Tab 3: All 45 Decisions -->
         <div class="tab-panel" id="ptab-decisions">
           <div class="filter-row">
             <input type="text" class="inline-search" id="decFilterInput" placeholder="Filter by name, source, or route..." aria-label="Filter prototype decisions" />
@@ -2208,13 +2620,13 @@
             <button type="button" class="filter-chip" data-route="suppressed">Suppressed / Exception</button>
           </div>
           <div class="bounded-scroll">
-            <table class="data-table" style="margin-top:0;">
+            <table class="data-table">
               <thead>
                 <tr>
                   <th>Source</th>
                   <th>Person</th>
                   <th>Action / Route</th>
-                  <th style="text-align:left;">Plain-English Reason</th>
+                  <th>Plain-English Reason</th>
                 </tr>
               </thead>
               <tbody id="protoDecisionsBody"></tbody>
@@ -2222,15 +2634,15 @@
           </div>
         </div>
 
-        <!-- Tab 4: 9 Live Alerts (hydrated from assets/data.js) -->
+        <!-- Tab 4: 9 Live Alerts -->
         <div class="tab-panel" id="ptab-alerts">
           <div class="table-scroll">
-            <table class="data-table" style="margin-top:8px;">
+            <table class="data-table">
               <thead>
                 <tr>
                   <th>Severity</th>
                   <th>Source</th>
-                  <th style="text-align:left;">What the Monitor Caught</th>
+                  <th>What the Monitor Caught</th>
                 </tr>
               </thead>
               <tbody id="protoAlertsBody"></tbody>
@@ -2239,28 +2651,23 @@
         </div>
       </div>
 
-      <!-- Interactive Partner Valuation & Prioritization Calculator (placed cleanly below the Python run) -->
-      <div class="calculator-frame" id="valuationCalc" style="margin-top:44px;scroll-margin-top:84px;">
+      <!-- Interactive Partner Valuation & Prioritization Calculator -->
+      <div class="calculator-frame" id="valuationCalc">
         <span class="calc-badge">Interactive Calculator · Try Editing Any Field</span>
         <h3 class="calc-title">Partner Valuation &amp; Prioritization Calculator</h3>
         <p class="calc-sub">Use this tool to decide <strong>whether a new partner earns a custom integration</strong> and <strong>which partner goes first</strong> when multiple partnerships compete for our one engineer. Click a real partner preset below or type your own numbers.<button class="cite" data-cite="09">09</button></p>
 
-        <div class="calc-formula-bar">
-          <span>Formula: <strong>Monthly Leads × Conversion % × Net Rev/Conversion</strong> (after partner fees) = <strong>Monthly Net Rev</strong></span>
-          <span>Priority rank: <strong>Monthly Net Rev ÷ Eng-Days</strong></span>
-        </div>
-
         <div class="calc-grid">
           <div class="calc-col">
-            <label class="calc-label" for="calcLeads">01 Monthly leads</label>
+            <label class="calc-label" for="calcLeads"><span>Monthly leads</span><button class="cite" data-cite="10">10</button></label>
             <div class="calc-input-box">
               <input type="number" id="calcLeads" class="calc-input" value="250" min="0" />
-              <button class="cite" data-cite="10">10</button>
+              <span class="calc-unit">leads</span>
             </div>
             <span class="calc-note" id="noteLeads">Harbrook launch volume</span>
           </div>
           <div class="calc-col">
-            <label class="calc-label" for="calcConv">02 Conversion %</label>
+            <label class="calc-label" for="calcConv"><span>Conversion %</span></label>
             <div class="calc-input-box">
               <input type="number" id="calcConv" class="calc-input" value="22" min="0" max="100" step="0.5" />
               <span class="calc-unit">%</span>
@@ -2268,38 +2675,42 @@
             <span class="calc-note" id="noteConv">Pre-approved benchmark</span>
           </div>
           <div class="calc-col">
-            <label class="calc-label" for="calcRev">03 Net rev / conversion</label>
+            <label class="calc-label" for="calcRev"><span>Net rev / conv</span><button class="cite" data-cite="11">11</button></label>
             <div class="calc-input-box">
               <span class="calc-unit">$</span>
               <input type="number" id="calcRev" class="calc-input" value="4481" min="0" step="10" />
-              <button class="cite" data-cite="11">11</button>
             </div>
             <span class="calc-note" id="noteRev">After $150 fee + 33% dual mix</span>
           </div>
           <div class="calc-col">
-            <label class="calc-label" for="calcDays">04 Est. eng-days</label>
+            <label class="calc-label" for="calcDays"><span>Est. eng-days</span></label>
             <div class="calc-input-box">
               <input type="number" id="calcDays" class="calc-input" value="10" min="1" />
-              <span class="calc-unit">d</span>
+              <span class="calc-unit">days</span>
             </div>
             <span class="calc-note" id="noteDays">Custom build + testing</span>
           </div>
         </div>
 
         <div class="calc-output-row" id="calcOutputRow">
-          <div class="calc-metrics" id="calcMetrics">Monthly net rev $246,455 ($2.96M/yr) · $24,646 / eng-day</div>
-          <div class="verdict-tag" id="calcVerdict">TIER 1: PRIORITY CUSTOM (≥ $150k/mo)</div>
+          <div>
+            <div class="calc-out-kicker">Monthly Net Revenue</div>
+            <div class="calc-monthly-big" id="calcMonthlyBig">$246,455 <span class="unit">/mo</span></div>
+          </div>
+          <div class="calc-out-right">
+            <div class="calc-metrics" id="calcMetrics">$2.96M/yr · $24,646 / eng-day</div>
+            <div class="verdict-tag" id="calcVerdict">TIER 1: PRIORITY CUSTOM (≥ $150k/mo)</div>
+          </div>
         </div>
 
         <div class="calc-presets">
-          <span style="font-family:var(--font-mono);font-size:10px;color:var(--muted-nav);text-transform:uppercase;">Presets:</span>
-          <button type="button" class="preset-btn harbrook" data-preset="harbrook">Harbrook ($246k/mo)</button>
+          <button type="button" class="preset-btn is-active" data-preset="harbrook">Harbrook ($246k/mo)</button>
           <button type="button" class="preset-btn" data-preset="keyrock">Keyrock ($1.69M/mo)</button>
           <button type="button" class="preset-btn" data-preset="homebase">HomeBase ($317k/mo)</button>
           <button type="button" class="preset-btn" data-preset="movemate">MoveMate ($189k/mo)</button>
           <button type="button" class="preset-btn" data-preset="midtier">Mid-Tier ($79k/mo)</button>
           <button type="button" class="preset-btn" data-preset="small">Small Partner ($12k/mo)</button>
-          <button type="button" class="preset-btn clear" data-preset="clear">Reset</button>
+          <button type="button" class="preset-btn" data-preset="clear">Reset</button>
         </div>
 
         <div class="calc-tiers-ref">
@@ -2308,28 +2719,37 @@
       </div>
     </section>
 
-    <!-- ══════════════════ 6. FOLLOW-ON OPPORTUNITY ══════════════════ -->
+    <!-- ══════════════════ 05. FOLLOW-ON OPPORTUNITY ══════════════════ -->
     <section id="follow-on" class="editorial-section" data-sect>
-      <p class="eyebrow">FOLLOW-ON OPPORTUNITY · OUTSIDE CORE INGESTION SCOPE</p>
-      <h2 class="section-heading">Freeing manual-dial capacity for all 90 Brightside leads/day (~$84k–$168k/mo)<button class="cite" data-cite="12">12</button></h2>
+      <p class="chapter-tag">05 · FOLLOW-ON OPPORTUNITY · OUTSIDE CORE INGESTION SCOPE <span class="ch-dot">●</span></p>
+      <h2 class="section-heading">
+        <span class="line-dark">Freeing manual-dial capacity for all 90</span>
+        <span class="line-muted">Brightside leads/day (~$84k–$168k/mo)<button class="cite" data-cite="12" style="vertical-align:8px;margin-left:8px;">12</button></span>
+      </h2>
 
-      <div class="followon-box" style="margin-top:22px;">
+      <div class="followon-box">
         <p class="body-para" style="margin-top:0;">
           Brightside leads are among Clever’s most valuable (~$420/lead), and ~90 arrive each business day while manual-dial capacity is ~60/day. This follow-on opportunity assumes <strong>neither Brightside nor TCPA/FCC law changes</strong>, and that <strong>taking lower-value dials (auto or manual) off home concierges’ plates frees capacity to work all 90 Brightside leads per day manually</strong>.
         </p>
-        <ul class="editorial-list" style="margin-top:14px;">
-          <li><strong>1. Reserve human manual-dial capacity for Brightside:</strong> prioritize manual-dial slots so concierges can work all ~90 Brightside leads/day inside the 5-minute window instead of losing ~30/day to overflow.</li>
-          <li><strong>2. Shift the lowest-value dialed leads off concierge plates:</strong> move the lowest expected-value leads currently being called onto (a) a <strong>prefilled digital path</strong>, (b) a <strong>text-to-confirm-call path</strong> so concierges only dial confirmed interest, and (c) a <strong>piloted AI voice assistant</strong> (on express-consent leads) that gets the consumer on the line and warm-transfers live connects to a home concierge.</li>
-        </ul>
+        <div class="follow-points">
+          <div class="follow-point">
+            <span class="follow-num">1</span>
+            <div class="follow-text"><strong>Reserve human manual-dial capacity for Brightside:</strong> prioritize manual-dial slots so concierges can work all ~90 Brightside leads/day inside the 5-minute window instead of losing ~30/day to overflow.</div>
+          </div>
+          <div class="follow-point">
+            <span class="follow-num">2</span>
+            <div class="follow-text"><strong>Shift the lowest-value dialed leads off concierge plates:</strong> move the lowest expected-value leads currently being called onto (a) a <strong>prefilled digital path</strong>, (b) a <strong>text-to-confirm-call path</strong> so concierges only dial confirmed interest, and (c) a <strong>piloted AI voice assistant</strong> (on express-consent leads) that gets the consumer on the line and warm-transfers live connects to a home concierge.</div>
+          </div>
+        </div>
       </div>
 
-      <!-- Back to Top Loom Callout -->
+      <!-- Centered Dark Finish CTA Back to Loom -->
       <div class="loom-return-card" id="backToLoomCard">
-        <div>
-          <p class="eyebrow">FINISH WITH THE 3-MIN LOOM</p>
-          <h3 class="loom-return-title">Now that you’ve seen the plan: the call I’m least sure of</h3>
-          <p class="loom-return-sub">A 3-minute walkthrough on why I’d ship Harbrook + Day-1 compliance fixes inside 19 weekdays, where the risk still sits, and what would change my mind.</p>
-        </div>
+        <h3 class="loom-return-title">
+          <span class="line-light">Now that you’ve seen the plan:</span>
+          <span class="line-muted">the call I’m least sure of</span>
+        </h3>
+        <p class="loom-return-sub">A 3-minute walkthrough on why I’d ship Harbrook + Day-1 compliance fixes inside 19 weekdays, where the risk still sits, and what would change my mind.</p>
         <button type="button" class="loom-return-btn" id="backToLoomBtn">Back to Loom Video ↑</button>
       </div>
     </section>
@@ -2852,6 +3272,7 @@
         small: { leads: 60, conv: 10, rev: 2000, days: 8, notes: ["1 of ~6 small partners ($72k total)", "Small-partner avg conv", "After partner fees ($200/lead)", "Use Standard API instead"] }
       };
 
+      const monthlyBigEl = document.getElementById("calcMonthlyBig");
       function updateCalc() {
         const leads = Math.max(0, parseFloat(leadsIn.value) || 0);
         const conv = Math.max(0, parseFloat(convIn.value) || 0) / 100;
@@ -2861,7 +3282,8 @@
         const annualM = (monthly * 12) / 1000000;
         const annualStr = annualM >= 1 ? `$${annualM.toFixed(2)}M/yr` : `$${Math.round((monthly * 12) / 1000)}k/yr`;
         const perDay = Math.round(monthly / days);
-        metricsEl.textContent = `Monthly net rev $${monthly.toLocaleString()} (${annualStr}) · $${perDay.toLocaleString()} / eng-day`;
+        if (monthlyBigEl) monthlyBigEl.innerHTML = `$${monthly.toLocaleString()} <span class="unit">/mo</span>`;
+        metricsEl.textContent = `${annualStr} · $${perDay.toLocaleString()} / eng-day`;
         verdictEl.className = "verdict-tag";
         if (monthly >= 150000 && perDay >= 15000) {
           verdictEl.textContent = "TIER 1: PRIORITY CUSTOM (≥ $150k/mo)";
@@ -2873,12 +3295,17 @@
           verdictEl.classList.add("pass");
         }
       }
-      [leadsIn, convIn, revIn, daysIn].forEach((el) => el.addEventListener("input", updateCalc));
+      [leadsIn, convIn, revIn, daysIn].forEach((el) => el.addEventListener("input", () => {
+        document.querySelectorAll(".calc-presets .preset-btn").forEach((b) => b.classList.remove("is-active"));
+        updateCalc();
+      }));
       updateCalc();
-      document.querySelectorAll(".preset-btn").forEach((btn) => {
+      document.querySelectorAll(".calc-presets .preset-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           const p = presets[btn.dataset.preset];
           if (!p) return;
+          document.querySelectorAll(".calc-presets .preset-btn").forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
           outputRow.classList.add("fading");
           setTimeout(() => {
             leadsIn.value = p.leads; convIn.value = p.conv; revIn.value = p.rev; daysIn.value = p.days;
