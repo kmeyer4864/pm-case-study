@@ -559,32 +559,38 @@
     #resultsShell .ba-grid {
       margin-top: 28px;
       display: grid;
-      grid-template-columns: 1fr 1.15fr;
+      grid-template-columns: 1fr 1fr;
       gap: 20px;
     }
     #resultsShell .ba-card {
-      background: var(--bg-panel);
-      border: 1px solid var(--rule-section);
-      border-radius: 22px;
+      background: #fdf8f8;
+      border: 1px solid #efd8d8;
+      border-top: 2.5px solid #dc2626;
+      border-radius: 20px;
       padding: 22px 24px;
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
     #resultsShell .ba-card.after {
-      background: var(--bg-paper);
-      border: 1px solid var(--ink-primary);
+      background: #f5fbf8;
+      border: 1px solid #cbe8da;
+      border-top: 2.5px solid var(--accent-green);
     }
     #resultsShell .ba-step {
-      background: var(--bg-paper);
+      background: #ffffff;
       border: 1px solid var(--rule-leak);
       border-radius: 12px;
-      padding: 11px 14px;
+      padding: 12px 14px;
       font-size: 12px;
       line-height: 18px;
     }
-    #resultsShell .ba-card.after .ba-step {
-      background: var(--bg-panel);
+    #resultsShell .ba-step ul {
+      margin: 4px 0 0 0;
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
     #resultsShell .ba-step-lbl {
       display: block;
@@ -1603,54 +1609,62 @@
         Instead of trying to force major partners onto our schema or building fragile one-off glue code for each one, we separate <em>how leads arrive</em> from <em>how Clever handles them</em>. High-value partners (including Harbrook, Keyrock, NestQuote, and HomeBase) are translated on our side into one shared intake layer and staged <strong>Lead → People &amp; Roles → Deals</strong> model, while small partners and Clever’s own landing pages conform to an upgraded standard endpoint.
       </p>
 
-      <!-- Before vs. After Architecture & Data Model (Architectural Shift) -->
+      <!-- Before vs. After Architecture & Data Model -->
       <div class="ba-grid" id="archDiagram">
         <div class="ba-card">
           <div class="scenario-kicker" style="color:#b91c1c;">Before · Today’s Architecture</div>
           <h3 class="scenario-title" style="margin:0;">Direct writes straight into Customer &amp; Deal tables</h3>
           <div class="ba-step">
             <span class="ba-step-lbl">1. Siloed entry points</span>
-            Per-partner scripts, a consent-less standard API, and ad-hoc Clever landing pages write straight to core tables.
+            <ul>
+              <li>Per-partner scripts, a consent-less standard API, and ad-hoc Clever landing pages write straight to core tables.</li>
+            </ul>
           </div>
           <div class="ba-arrow">↓</div>
           <div class="ba-step">
             <span class="ba-step-lbl">2. Collapsed model (1 Submission = 1 Customer + 1 Deal)</span>
-            No Lead record, 1 overwritten phone/email, email-only lookup, and a single 180-day silent drop rule.
+            <ul>
+              <li>No separate Lead record; new submissions overwrite 1 phone and 1 email.</li>
+              <li>Email-only lookup misses phone opt-outs; 180-day rule silently drops duplicates.</li>
+            </ul>
           </div>
           <div class="ba-arrow">↓</div>
           <div class="ba-step">
             <span class="ba-step-lbl">3. Unmonitored output</span>
-            No raw payload audit trail (5 of 7 sources), no per-channel eligibility flags, and zero schema-drift alerts.
+            <ul>
+              <li>No raw payload audit trail (5 of 7 sources), no per-channel eligibility flags, and zero schema-drift alerts.</li>
+            </ul>
           </div>
         </div>
 
         <div class="ba-card after">
-          <div class="scenario-kicker" style="color:var(--accent-green);">After · Proposed Shared Layer &amp; Data Model</div>
-          <h3 class="scenario-title" style="margin:0;">Two clean entry paths → one shared rules &amp; Lead layer</h3>
+          <div class="scenario-kicker" style="color:var(--accent-green);">After · Proposed Architecture</div>
+          <h3 class="scenario-title" style="margin:0;">Two clean entry paths into one shared Lead layer</h3>
           <div class="ba-step">
             <span class="ba-step-lbl">1. Standardize what we control · translate high-value partners</span>
-            <strong>High-Value Adapters</strong> (Keyrock, NestQuote, HomeBase, Harbrook, translated on our side) + <strong>Upgraded Standard API &amp; Clever Pages</strong> (&lt;$50k/mo partners &amp; owned forms, consent required).
+            <ul>
+              <li>High-value partners (Keyrock, NestQuote, HomeBase, Harbrook) translated on our side.</li>
+              <li>Under-$50k/mo partners &amp; Clever landing pages use an upgraded standard API with consent required.</li>
+            </ul>
           </div>
           <div class="ba-arrow">↓</div>
           <div class="ba-step">
-            <span class="ba-step-lbl">2. Shared intake layer · Lead → People &amp; Roles → Deals</span>
-            <strong>Inbound Lead</strong> (raw payload, retries, audit log) → <strong>People &amp; Roles</strong> (borrower, co-borrower, loan officer; full phone/email history; Clever opt-out always wins) → <strong>Deals</strong> (status updates, duplicate linking, 1-fee multi-deal tracking).
+            <span class="ba-step-lbl">2. Shared Lead → People &amp; Roles → Deals model</span>
+            <ul>
+              <li><strong>Inbound Lead:</strong> immutable raw payload, retries, and full decision audit log.</li>
+              <li><strong>People &amp; Roles:</strong> borrower, co-borrower, loan officer; full contact history; Clever opt-out always wins.</li>
+              <li><strong>Deals:</strong> status updates, duplicate linking, and 1-fee multi-deal tracking.</li>
+            </ul>
           </div>
           <div class="ba-arrow">↓</div>
           <div class="ba-step">
-            <span class="ba-step-lbl">3. Deterministic routing &amp; automated safety net</span>
-            <div class="ba-pills">
-              <span class="status-tag tag-progress">Autodial (Express)</span>
-              <span class="status-tag tag-todo">Manual (Implied)</span>
-              <span class="status-tag tag-decision">Digital (No-Phone)</span>
-              <span class="status-tag tag-hold">Same-Day Drift Alerts + Guarded Fix PRs</span>
-            </div>
+            <span class="ba-step-lbl">3. Clean routing &amp; automated safety net</span>
+            <ul>
+              <li>Express consent → Autodial; implied consent → Manual dial; no phone → Digital concierge.</li>
+              <li>Same-day drift alerts and AI-drafted fix PRs (always human-reviewed).</li>
+            </ul>
           </div>
         </div>
-      </div>
-
-      <div class="rollout-callout">
-        <strong>Why we roll this data model out in two safe stages:</strong> We intentionally capture the highest-leverage compliance and audit benefits <em>before</em> Harbrook launches on Oct 29 by adding the append-only <code>Inbound Lead</code> log, person roles, and contact history alongside today’s tables with zero breaking migration risk. Right after launch, we complete the full <strong>Lead → People → Deals</strong> cutover across all existing sources as a fast follow.
       </div>
 
       <!-- Expandable Roadmap & Prioritized GitHub Engineering Tickets -->
@@ -1669,7 +1683,7 @@
 
       <div id="roadmapAccordion">
         <!-- Phase 1 -->
-        <details class="roadmap-phase" open>
+        <details class="roadmap-phase">
           <summary>
             <span><span class="status-tag tag-progress">P0 · PRE-LAUNCH</span></span>
             <span class="rm-title-wrap">
@@ -1678,7 +1692,7 @@
             </span>
             <span class="rm-meta">
               <span class="rm-window">Oct 2 – Oct 28</span>
-              <span class="rm-days">~18–19d</span>
+              <span class="rm-days">~16–17d</span>
             </span>
             <span class="rm-chev">+</span>
           </summary>
@@ -1689,7 +1703,7 @@
                 <a class="rm-ticket-title" href="https://github.com/kmeyer4864/pm-case-study/issues/1" target="_blank" rel="noopener">Wk 1 · Create additive Inbound Lead table &amp; raw payload audit log</a>
                 <p class="rm-ticket-desc">Append-only lead table storing raw payloads, retry IDs, and decision reasons alongside live tables (zero migration risk; unblocks Harbrook Day 1).</p>
               </div>
-              <span class="rm-work-est">~2.5d</span>
+              <span class="rm-work-est">~2d</span>
             </div>
             <div class="rm-ticket">
               <a class="gh-id" href="https://github.com/kmeyer4864/pm-case-study/issues/2" target="_blank" rel="noopener">#2 ↗</a>
@@ -1697,7 +1711,7 @@
                 <a class="rm-ticket-title" href="https://github.com/kmeyer4864/pm-case-study/issues/2" target="_blank" rel="noopener">Wk 1 · Build Harbrook async webhooks (&lt;10s SLA, 5× retry dedup &amp; parser)</a>
                 <p class="rm-ticket-desc">Host referral + event webhooks returning &lt;10s 2xx with retry dedup on <code>referral_id</code>/<code>event_id</code> so Harbrook connects sandbox by Day 5.</p>
               </div>
-              <span class="rm-work-est">~3.5d</span>
+              <span class="rm-work-est">~3d</span>
             </div>
             <div class="rm-ticket">
               <a class="gh-id" href="https://github.com/kmeyer4864/pm-case-study/issues/3" target="_blank" rel="noopener">#3 ↗</a>
@@ -1713,7 +1727,7 @@
                 <a class="rm-ticket-title" href="https://github.com/kmeyer4864/pm-case-study/issues/4" target="_blank" rel="noopener">Wk 2 · Implement per-channel consent rules &amp; explicit person roles</a>
                 <p class="rm-ticket-desc">Separate call/autodial/text flags where Clever opt-out beats partner flags (Keisha Grant), manual-only for implied consent, and never dial loan officers.</p>
               </div>
-              <span class="rm-work-est">~3d</span>
+              <span class="rm-work-est">~2.5d</span>
             </div>
             <div class="rm-ticket">
               <a class="gh-id" href="https://github.com/kmeyer4864/pm-case-study/issues/5" target="_blank" rel="noopener">#5 ↗</a>
@@ -1721,7 +1735,7 @@
                 <a class="rm-ticket-title" href="https://github.com/kmeyer4864/pm-case-study/issues/5" target="_blank" rel="noopener">Wk 3–4 · Wire Harbrook multi-person &amp; 2-deals/1-fee mapping + E2E QA</a>
                 <p class="rm-ticket-desc">Link co-borrowers to borrower deal, split buy+sell into 2 deals under 1 $150 fee, handle null zip, and pass sandbox QA for Thu Oct 29 launch (~$246k/mo).</p>
               </div>
-              <span class="rm-work-est">~6.5–7.5d</span>
+              <span class="rm-work-est">~6–7d</span>
             </div>
           </div>
         </details>
@@ -1901,8 +1915,8 @@
         </div>
         <div class="metric-card auto">
           <div class="scenario-kicker" style="color:var(--accent-blue);">Automation &amp; Guardrails</div>
-          <div class="metric-big">Same-day break detection · 0 opt-out breaches</div>
-          <p class="metric-desc">Format changes caught on payload #1 (vs. 3 days–3 weeks today) with AI-drafted fix PRs for human review; Ops stays inside its existing ~2 hrs/wk.</p>
+          <div class="metric-big">Incident count &amp; resolution velocity</div>
+          <p class="metric-desc">Track total intake incidents per month and how fast they are detected and resolved (same-day detection + AI-drafted fix PRs vs. 3 days–3 weeks today), with 0 opt-out breaches and Ops within ~2 hrs/wk.</p>
         </div>
       </div>
     </section>
@@ -1922,7 +1936,7 @@
         <div class="tradeoff-card chosen">
           <div class="scenario-kicker" style="color:var(--accent-green);">Chosen · Hits Oct 29 Safely</div>
           <h4 class="scenario-title" style="margin-bottom:6px;">Day-1 Blockers + Fast-Follow</h4>
-          <p class="scenario-body">Ships only what blocks a compliant Oct 29 launch (~18–19d inside 19 weekdays), uses any partner wait downtime for shared status updates, and fast-follows duplicate linking &amp; monitoring in November.</p>
+          <p class="scenario-body">Ships only what blocks a compliant Oct 29 launch (~16–17d inside 19 weekdays), uses any partner wait downtime for shared status updates, and fast-follows duplicate linking &amp; monitoring in November.</p>
         </div>
         <div class="tradeoff-card">
           <div class="scenario-kicker" style="color:#b91c1c;">Rejected · Misses Launch</div>
@@ -2294,15 +2308,15 @@
       </div>
       <div class="mbeat">
         <b>0:30 – 1:30 · Why I Made It</b>
-        <span>Pure Harbrook first breaches TCPA on the second test referral (Keisha Grant texted over opt-out) and wastes time on throwaway code. Fixing every downstream leak first misses Oct 29. Isolating true Day-1 blockers (~8d compliance &amp; Stage-1 lead core + ~10–11d Harbrook) keeps Day 1 compliant and lands cleanly on Thursday, Oct 29.</span>
+        <span>Pure Harbrook first breaches TCPA on the second test referral (Keisha Grant texted over opt-out) and wastes time on throwaway code. Fixing every downstream leak first misses Oct 29. Isolating true Day-1 blockers (~7d compliance &amp; Stage-1 lead core + ~9–10d Harbrook) keeps Day 1 compliant and lands cleanly on Thursday, Oct 29.</span>
       </div>
       <div class="mbeat">
         <b>1:30 – 2:15 · Why I’m Still Unsure</b>
-        <span>Even trimmed to ~18–19 eng-days inside 19 business days, buffer is tight: Harbrook is bespoke (borrower + co-borrower + loan officer, follow-up events, 2 deals / 1 fee), and a typical partner build already runs ~2 focused weeks. Any unexpected outage or late sandbox access puts Oct 29 under pressure.</span>
+        <span>Even at ~16–17 eng-days inside 19 business days, buffer is still tight: Harbrook is bespoke (borrower + co-borrower + loan officer, follow-up events, 2 deals / 1 fee), and a typical partner build already runs ~2 focused weeks. Any unexpected outage or late sandbox access puts Oct 29 under pressure.</span>
       </div>
       <div class="mbeat">
         <b>2:15 – 3:00 · What Would Change My Mind</b>
-        <span>Two gates: Dev’s real estimate for Harbrook’s bespoke logic on Day 1, and our Friday Oct 16 checkpoint. If Harbrook runs over ~10–11 days or incidents eat capacity, trigger Plan B (2–3 week contractor or temporary extra engineer) so Oct 29 still holds. Day-1 opt-out and consent fixes never slip.</span>
+        <span>Two gates: Dev’s real estimate for Harbrook’s bespoke logic on Day 1, and our Friday Oct 16 checkpoint. If Harbrook runs over ~9–10 days or incidents eat capacity, trigger Plan B (2–3 week contractor or temporary extra engineer) so Oct 29 still holds. Day-1 opt-out and consent fixes never slip.</span>
       </div>
     </div>
     <p style="margin-top:16px;font-size:12.5px">To swap in the recorded video, paste your Loom embed URL into <code>LOOM_EMBED_URL</code> at the top of <code>assets/site.js</code>.</p>
@@ -2449,7 +2463,7 @@
           quotes: [
             "<strong>Clever Q10 Response:</strong> “A couple of weeks of mostly focused time (build, internal test, partner test), longer with bespoke work; new builds are intermittent and the majority of the time goes to maintenance or unrelated work.”"
           ],
-          math: "Pre-launch calendar: 19 weekdays from Fri Oct 2 to Wed Oct 28 (before Thu Oct 29 launch)\nPre-launch scope: ~8d Day-1 compliance & Stage-1 Lead log + ~10–11d Harbrook = ~18–19 eng-days",
+          math: "Pre-launch calendar: 19 weekdays from Fri Oct 2 to Wed Oct 28 (before Thu Oct 29 launch)\nPre-launch scope: ~7d Day-1 compliance & Stage-1 Lead log (#1, #3, #4) + ~9–10d Harbrook (#2, #5) = ~16–17 eng-days",
           meta: "Source: Clever Q10 answer · Schedule audit"
         },
         "07": {
