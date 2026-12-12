@@ -2921,17 +2921,17 @@
         },
         "03": {
           title: "Audited Bottom-Up Recovery (~$45k/mo) vs. Top-Down Ceiling",
-          body: "Independently audited from the 90-day incident log and Packet §6 unit economics. Bottom-up recoverable intake fixes total ~$45.6k/mo (~$35k–$67k range; ~$90k/mo at 2× volume).",
+          body: "Forward-looking monthly run-rate we recover once the proposed fixes ship (~$45.6k/mo; ~$35k–$67k range; ~$90k/mo at 2× volume). It combines two distinct mechanisms: ~$39.5k/mo from closing ongoing rule gaps that Packet §6 confirms are still unfixed as of Oct 1 (NestQuote + MoveMate), plus ~$6.2k/mo from catching one-off partner schema breaks on payload #1 instead of days later (HomeBase).",
           bars: [
-            { label: "NestQuote status re-sends (base 30% signal)", val: "$32.3k/mo", pct: 71, cls: "" },
-            { label: "MoveMate no-phone → digital (40% proxy)", val: "$7.2k/mo", pct: 16, cls: "green" },
-            { label: "HomeBase rename (same-day catch, 1/qtr)", val: "$6.2k/mo", pct: 14, cls: "orange" },
-            { label: "Keyrock opt-out fix (TCPA risk avoided)", val: "$0 rev", pct: 2, cls: "red" }
+            { label: "NestQuote dup-flagged leads (ongoing rule gap · 30%)", val: "$32.3k/mo", pct: 71, cls: "" },
+            { label: "MoveMate no-phone → digital (ongoing rule gap · 40%)", val: "$7.2k/mo", pct: 16, cls: "green" },
+            { label: "HomeBase rename (1-off break · payload #1 catch, 1/qtr)", val: "$6.2k/mo", pct: 14, cls: "orange" },
+            { label: "Keyrock opt-out fix (ongoing compliance hole · $0 rev)", val: "$0 rev", pct: 2, cls: "red" }
           ],
-          math: "1. NestQuote: 340 leads ÷ 14d × 30.4d/mo = 738/mo\n   738 × $162/lead × 30% signal (est., 20–50%) × 90% capture = $32,293/mo ($22k–$54k)\n2. MoveMate: 112 leads ÷ 18d (mid-Aug→Sep 2) × 30.4d/mo = 189/mo\n   189 × $105/lead × 40% digital proxy (est.) × 90% capture = $7,150/mo\n3. HomeBase: 1,200/mo ÷ 30.4 × 3.3d (Sat Sep 5→Tue Sep 8) = 130.3 leads\n   130.3 × $264/lead × 60% late-email loss (est.) × 90% capture ÷ 3 mo = $6,190/mo\nTotal: $32.3k + $7.2k + $6.2k = $45,633/mo (~$45k/mo · ~$91k/mo at 2×)",
+          math: "ONGOING RULE GAPS (still unfixed as of Oct 1 per Packet §6):\n1. NestQuote: 340 leads ÷ 14d × 30.4d/mo = 738/mo\n   738 × $162/lead × 30% recoverable (est., 20–50%) × 90% capture = $32,293/mo ($22k–$54k)\n2. MoveMate: 112 leads ÷ 18d (mid-Aug→Sep 2) × 30.4d/mo = 189/mo\n   189 × $105/lead × 40% digital proxy (est.) × 90% capture = $7,150/mo\n\nONE-OFF PARTNER BREAKS (saved via automated drift alerts + fast patch):\n3. HomeBase: 1,200/mo ÷ 30.4 × 3.3d (Sat Sep 5→Tue Sep 8) = 130.3 leads\n   130.3 × $264/lead × 60% late-email loss (est.) × 90% capture ÷ 3 mo = $6,190/mo\n\nTotal: $32.3k + $7.2k + $6.2k = $45,633/mo (~$45k/mo · ~$91k/mo at 2×)",
           assumptions: [
+            "Still broken vs. patched as of Oct 1: Packet §6 (dated Oct 1) confirms only HomeBase’s field mapping was patched by Dev on Sep 8 (it took ~3.3 days to spot). NestQuote’s duplicate drops (18% failure rate), Keyrock’s email-only matching, and MoveMate’s missing no-phone route are all still live on Oct 1.",
             "Packet proof inside NestQuote’s 10 sample payloads (4 trip the 180-day dup rule): (1) Monica Reyes (nestquote_04) is a true false duplicate whose prior HomeBase deal was Lost 170 days ago (repeat leads convert ~2×); (2) Nina Castillo (nestquote_05, pre_approved 3 months after initial lead) & Tom Alvarez (nestquote_03, touring) are high-intent status updates disguised as lead.created; (3) Brian Tate (nestquote_09) is a true active cross-partner dup. That mix is why we count 30% (20–50% range), not 100% ($120k/mo).",
-            "Judgment calls explicitly flagged: 30% blended recoverable share on NestQuote dup-flagged leads, 40% digital-only proxy on MoveMate, 60% late-email loss on HomeBase, and 90% capture rate.",
             "MoveMate caveat: 189/mo (~10.5%) exceeds MoveMate’s reported 6% failure rate (108/mo), and 5 of 6 sample MoveMate leads lack a zip needed for digital concierge, so $7.2k/mo is an upper-end estimate.",
             "Why we don’t quote the ~$332k/mo top-down ceiling: ~76% of NestQuote failures are duplicate-flagged re-sends/matches, and ~1 in 20 Keyrock leads are duplicates already being worked."
           ],
@@ -2962,7 +2962,11 @@
             { label: "Target with same-day drift monitor (prototype)", val: "Payload #1", pct: 4, cls: "green" }
           ],
           math: "HomeBase: 1,200 leads/mo ÷ 30.4d × 3.3d (Sat–Tue) = 130.3 leads (~130)\nMoveMate: 112 leads untouched mid-Aug → Sep 2 (~18d ≈ ~2.6 weeks)\nIncident surface at 2×: (11 sources ÷ 7 sources) × 2× volume = 3.14× (~3×)",
-          meta: "Source: packet/5_incident_log.md · Sample Payloads",
+          assumptions: [
+            "Status as of Oct 1 (per Packet §5 & §6): Dev patched HomeBase’s phone_number rename quickly once Concierge spotted it (~3.3 days late), and Compliance halted Brightside autodialing the same morning (9:40 AM).",
+            "By contrast, the systemic rule gaps behind NestQuote (Jul 22), Keyrock email-only opt-outs (Aug 12), MoveMate no-phone leads (Sep 2), and Brightside’s missing consent field + manual overflow (Sep 15) all remain unfixed on Oct 1."
+          ],
+          meta: "Source: packet/5_incident_log.md · packet/6_numbers_and_current_state.md",
           link: "#prototype", linkLabel: "Inspect all 9 live alerts in Prototype ↓"
         },
         "06": {
