@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>keen. · Senior PM Case Study — Submission for Clever Team</title>
+  <title>keen. · Senior PM Case Study · Submission for Clever Team</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='11' fill='%230075EB'/%3E%3Cpath d='M12 10.5v15M12 18.2l7.6-7.2M15.8 15l6.8 10.5' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='25.5' cy='11.5' r='3' fill='%2300B373'/%3E%3C/svg%3E" />
   <meta name="robots" content="noindex,nofollow" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -214,35 +214,32 @@
       color: var(--muted-lead);
     }
 
-    /* Clickable blue superscript citations */
+    /* Compact clickable blue superscript citations */
     #resultsShell .cite {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-family: var(--font-mono);
-      font-size: 9.5px;
+      font-size: 8.5px;
       font-weight: 600;
       line-height: 1;
       color: var(--accent-blue);
       vertical-align: super;
-      margin-left: 2px;
-      padding: 2px 5px;
+      margin-left: 1px;
+      padding: 1px 4px;
       border-radius: 999px;
-      background: rgba(0, 117, 235, 0.08);
-      border: 1px solid rgba(0, 117, 235, 0.2);
+      background: rgba(0, 117, 235, 0.06);
+      border: none;
       cursor: pointer;
-      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, transform 120ms ease;
+      transition: background-color 140ms ease, color 140ms ease;
     }
     #resultsShell .cite:hover {
       color: #ffffff;
       background: var(--accent-blue);
-      border-color: var(--accent-blue);
-      transform: translateY(-1px);
     }
     #resultsShell .cite.active-ring {
       color: #ffffff;
       background: #161e26;
-      border-color: #161e26;
     }
 
     /* Problem Matrix (4-Group Holistic Audit) */
@@ -1393,7 +1390,7 @@
   <div class="hero-bg"></div>
   <div class="hero-inner">
     <h1 class="greet rv"><span data-greet>Hi Clever team!</span> <span class="wave" aria-hidden="true">👋</span></h1>
-    <p class="hero-sub rv d1">Thanks for the challenge. <b>Here is how I would go about getting the team prepared to handle double the amount of leads without increasing headcount.</b></p>
+    <p class="hero-sub rv d1">Thanks for the challenge. <b>Here’s how I’d get the team ready for double the leads without sacrificing growth.</b></p>
 
     <div class="vid studio rv d2" data-loom-slot role="button" tabindex="0" aria-label="Watch 3-minute Loom walkthrough or preview outline">
       <div class="st-grid" aria-hidden="true"></div>
@@ -1406,7 +1403,7 @@
       </span>
       <div class="st-cap">
         <b>The call I’m least sure of: Harbrook’s Oct 29 deadline</b>
-        <span>Why Plan A ships Harbrook + Day-1 compliance fixes in 19 business days—and what triggers Plan B</span>
+        <span>Why Plan A ships Harbrook + Day-1 compliance fixes in 19 business days, and what triggers Plan B</span>
       </div>
       <div class="st-bar" aria-hidden="true">
         <span class="st-time">0:00 / 3:00</span>
@@ -1487,20 +1484,24 @@
     <!-- ══════════════════ 2. THE PROBLEM ══════════════════ -->
     <section id="problem" class="editorial-section" data-sect>
       <p class="eyebrow">THE PROBLEM &amp; REFRAME</p>
-      <h2 class="section-heading">Double the leads, same ingestion team—and why standardizing partners isn’t the answer</h2>
+      <h2 class="section-heading">Double the leads, same ingestion team, and why standardizing partners isn’t the answer</h2>
 
       <div class="reframe-grid">
         <div class="reframe-card">
           <div class="scenario-kicker">What Clever Gave Us · The Original Problem</div>
-          <p class="scenario-body" style="margin-top:6px;">
-            Lead volume is projected to roughly <strong>double next year</strong> while the lead-ingestion team stays fixed at <strong>1 engineer and ~2 hours/week of Operations</strong>,<button class="cite" data-cite="05">05</button> and a major new lender (<strong>Harbrook Home Loans</strong>) is signed to go live by <strong>October 29</strong>. Inside Clever, <strong>Partnerships and Engineering disagree on the path forward</strong>: Engineering asked to pressure-test whether partners should conform to a standard lead endpoint instead of building more custom integrations, while Partnerships warned Harbrook sends one format to 30+ referral partners and won’t change quickly—with two more lenders and a referral network right behind them.<button class="cite" data-cite="09">09</button>
-          </p>
+          <ul class="seq-mini-list" style="margin-top:10px;gap:8px;color:var(--ink-primary);">
+            <li><strong>Double the leads, same team:</strong> Volume is projected to roughly double next year on 1 engineer and ~2 hrs/week of Ops.<button class="cite" data-cite="05">05</button></li>
+            <li><strong>Tight launch deadline:</strong> Harbrook Home Loans is signed to go live by <strong>October 29</strong>, with two more lenders and a referral network right behind them.</li>
+            <li><strong>Internal disagreement:</strong> Engineering asked whether partners should conform to a standard endpoint instead of custom one-offs, while Partnerships warned Harbrook sends one format to 30+ partners and won’t change quickly.<button class="cite" data-cite="09">09</button></li>
+          </ul>
         </div>
         <div class="reframe-card thesis">
           <div class="scenario-kicker" style="color:var(--accent-green);">The Reframe · Core Position</div>
-          <p class="scenario-body" style="margin-top:6px;">
-            <strong>Put the idea that all partners will conform to a standard endpoint to bed.</strong> High-value partners like Harbrook send one format to 30+ referral partners for a flat $150 fee—they won’t build to Clever’s spec, and <strong>we never want to be beholden to another company’s roadmap</strong>.<button class="cite" data-cite="09">09</button> Prioritizing custom integrations for high-value, high-converting partners is the <em>best</em> use of our engineer’s time. The real bottleneck is broken shared handling <em>after</em> leads arrive and silent maintenance work that steals engineering capacity<button class="cite" data-cite="02">02</button>—compounded by having <strong>no clear framework for deciding when a custom integration is worth building, or how to prioritize when multiple partners compete for the same engineer at once</strong>.<button class="cite" data-cite="17">17</button>
-          </p>
+          <ul class="seq-mini-list" style="margin-top:10px;gap:8px;color:var(--ink-primary);">
+            <li><strong>Drop the "everyone uses one endpoint" idea:</strong> High-value partners like Harbrook won’t rebuild for 1 of 30 partners, and we never want to be beholden to another company’s roadmap.<button class="cite" data-cite="09">09</button></li>
+            <li><strong>Custom builds for high-value partners are worth it:</strong> Prioritizing high-converting partners is a great use of engineering time, as long as we have a clear framework to decide who qualifies and who goes first.<button class="cite" data-cite="17">17</button></li>
+            <li><strong>Fix the real bottleneck:</strong> Broken shared handling after leads arrive and silent maintenance bugs are what actually steal engineering capacity.<button class="cite" data-cite="02">02</button></li>
+          </ul>
         </div>
       </div>
 
@@ -1515,7 +1516,7 @@
           <details class="quadrant-ex">
             <summary>View 4 packet examples</summary>
             <ul class="quadrant-list">
-              <li><strong>Aug 12 / Owen Pruitt:</strong> Opted-out customer returned via Keyrock with a new email and same phone—called &amp; texted anyway.</li>
+              <li><strong>Aug 12 / Owen Pruitt:</strong> Opted-out customer returned via Keyrock with a new email and same phone and got called and texted anyway.</li>
               <li><strong>Sep 15 Brightside:</strong> Implied-consent leads were autodialed because Clever’s standard endpoint has no consent field.</li>
               <li><strong>Harbrook test (Keisha Grant):</strong> Co-borrower sends <code>text: true</code> despite an existing Clever text opt-out.<button class="cite" data-cite="12">12</button></li>
               <li><strong>Sep 22 landing pages:</strong> Owned forms like <code>cash-offer-v3</code> shipped with no consent field or email.</li>
@@ -1545,13 +1546,13 @@
             <span>3. Data Model &amp; Attribution Gaps</span>
             <span class="quadrant-count">Structural <button class="cite" data-cite="02">02</button></span>
           </div>
-          <p class="quadrant-desc">There is no separate Lead record—every submission overwrites one customer phone/email and spawns one deal, breaking multi-person referrals, 1-fee buy+sell deals, and partner credit.</p>
+          <p class="quadrant-desc">There is no separate Lead record. Every submission overwrites one customer phone/email and spawns one deal, breaking multi-person referrals, 1-fee buy+sell deals, and partner credit.</p>
           <details class="quadrant-ex">
             <summary>View 4 packet examples</summary>
             <ul class="quadrant-list">
               <li><strong>Phone overwrites (Sam Cho):</strong> New submissions overwrite past phones/emails with zero audit trail.<button class="cite" data-cite="11">11</button></li>
               <li><strong>Harbrook structure:</strong> Sends borrower, co-borrower, and loan officer (never dial) plus 2 deals under 1 flat $150 fee.<button class="cite" data-cite="19">19</button></li>
-              <li><strong>Ruth Abernathy:</strong> 196-day active Brightside deal cleared the 180-day cutoff—HomeBase triggered a second call &amp; fee.<button class="cite" data-cite="07">07</button></li>
+              <li><strong>Ruth Abernathy:</strong> 196-day active Brightside deal cleared the 180-day cutoff, so HomeBase triggered a second call and fee.<button class="cite" data-cite="07">07</button></li>
               <li><strong>Keyrock disputes:</strong> ~5% (1 in 20) of payouts disputed due to ad-hoc cross-partner credit decisions.<button class="cite" data-cite="20">20</button></li>
             </ul>
           </details>
@@ -1577,7 +1578,7 @@
 
       <h3 class="sub-heading" style="margin-top:38px;">What these four problems cost Clever today</h3>
       <p class="body-para" style="margin-top:8px;color:var(--muted-lead);">
-        Quantified bottom-up from the 90-day incident log and packet figures—click any blue citation to inspect the full math, assumptions, and charts.
+        Quantified bottom-up from the 90-day incident log and packet figures. Click any blue citation to inspect the full math, assumptions, and charts.
       </p>
       <div class="stat-strip" style="margin-top:16px;">
         <div>
@@ -1586,7 +1587,7 @@
         </div>
         <div>
           <div class="stat-num">2 TCPA breaches <button class="cite" data-cite="04">04</button></div>
-          <div class="stat-label">Logged in 90 days (opted-out customer texted; implied-consent leads autodialed)—carrying per-message statutory legal exposure that scales with volume.</div>
+          <div class="stat-label">Logged in 90 days (opted-out customer texted; implied-consent leads autodialed), carrying per-message statutory legal exposure that scales with volume.</div>
         </div>
         <div>
           <div class="stat-num">3 days – 3 weeks <button class="cite" data-cite="06">06</button></div>
@@ -1600,7 +1601,7 @@
       <p class="eyebrow">THE PLAN &amp; ROADMAP</p>
       <h2 class="section-heading">Standardize what we control. Translate high-value partners into one shared intake layer.</h2>
       <p class="lead-para">
-        Instead of trying to force major partners onto our schema—or building fragile one-off glue code for each one—we separate <em>how leads arrive</em> from <em>how Clever handles them</em>. High-value partners (including Harbrook, Keyrock, NestQuote, and HomeBase) are translated on our side into one shared intake layer and staged <strong>Lead → People &amp; Roles → Deals</strong> model, while small partners and Clever’s own landing pages conform to an upgraded standard endpoint.<button class="cite" data-cite="09">09</button>
+        Instead of trying to force major partners onto our schema or building fragile one-off glue code for each one, we separate <em>how leads arrive</em> from <em>how Clever handles them</em>. High-value partners (including Harbrook, Keyrock, NestQuote, and HomeBase) are translated on our side into one shared intake layer and staged <strong>Lead → People &amp; Roles → Deals</strong> model, while small partners and Clever’s own landing pages conform to an upgraded standard endpoint.<button class="cite" data-cite="09">09</button>
       </p>
 
       <!-- Before vs. After Architecture & Data Model (Architectural Shift) -->
@@ -1629,7 +1630,7 @@
           <h3 class="scenario-title" style="margin:0;">Two clean entry paths → one shared rules &amp; Lead layer</h3>
           <div class="ba-step">
             <span class="ba-step-lbl">1. Standardize what we control · translate high-value partners</span>
-            <strong>High-Value Adapters</strong> (Keyrock, NestQuote, HomeBase, Harbrook — translated on our side) + <strong>Upgraded Standard API &amp; Clever Pages</strong> (&lt;$50k/mo partners &amp; owned forms, consent required).
+            <strong>High-Value Adapters</strong> (Keyrock, NestQuote, HomeBase, Harbrook, translated on our side) + <strong>Upgraded Standard API &amp; Clever Pages</strong> (&lt;$50k/mo partners &amp; owned forms, consent required).
           </div>
           <div class="ba-arrow">↓</div>
           <div class="ba-step">
@@ -1650,13 +1651,13 @@
       </div>
 
       <div class="rollout-callout">
-        <strong>Why we roll this data model out in two safe stages:</strong> We intentionally capture the highest-leverage compliance and audit benefits <em>before</em> Harbrook launches on Oct 29—adding the append-only <code>Inbound Lead</code> log, person roles, and contact history alongside today’s tables with zero breaking migration risk—then complete the full <strong>Lead → People → Deals</strong> cutover across all existing sources right after launch as a fast follow.
+        <strong>Why we roll this data model out in two safe stages:</strong> We intentionally capture the highest-leverage compliance and audit benefits <em>before</em> Harbrook launches on Oct 29 by adding the append-only <code>Inbound Lead</code> log, person roles, and contact history alongside today’s tables with zero breaking migration risk. Right after launch, we complete the full <strong>Lead → People → Deals</strong> cutover across all existing sources as a fast follow.
       </div>
 
       <!-- Concise Sequencing Strategy -->
       <h3 class="sub-heading">How I’d sequence the work</h3>
       <p class="body-para" style="margin-top:8px;color:var(--muted-lead);">
-        Isolate true Day-1 launch blockers so Harbrook ships safely on October 29, fill partner wait time with internal fixes, and fast-follow automation right behind it.<button class="cite" data-cite="10">10</button>
+        Isolate true Day-1 launch blockers so Harbrook ships safely on October 29, use any partner downtime opportunistically, and fast-follow automation right behind it.<button class="cite" data-cite="10">10</button>
       </p>
 
       <div class="scenarios-grid" style="margin-top:18px;gap:16px;">
@@ -1665,16 +1666,16 @@
           <h4 class="scenario-title" style="margin-bottom:6px;">Hit Oct 29 Safely</h4>
           <ul class="seq-mini-list">
             <li><strong>Wk 1:</strong> Additive Lead log + Harbrook webhooks so partner sandbox starts Day 5.</li>
-            <li><strong>Wk 2:</strong> Phone/email opt-outs<button class="cite" data-cite="11">11</button> &amp; per-channel consent<button class="cite" data-cite="12">12</button> during sandbox wait.</li>
+            <li><strong>Wk 2:</strong> Phone/email opt-outs<button class="cite" data-cite="11">11</button> &amp; per-channel consent<button class="cite" data-cite="12">12</button> during sandbox setup.</li>
             <li><strong>Wk 3–4:</strong> Multi-person / 2-deals-1-fee wiring &amp; E2E QA for Thu Oct 29.</li>
           </ul>
         </div>
         <div class="seq-card">
-          <div class="scenario-kicker" style="color:var(--accent-orange);">2 · Partner Wait Windows</div>
-          <h4 class="scenario-title" style="margin-bottom:6px;">Use Wait Time Productively</h4>
+          <div class="scenario-kicker" style="color:var(--accent-orange);">2 · Only If We’re Waiting on Harbrook</div>
+          <h4 class="scenario-title" style="margin-bottom:6px;">Pull Internal Fixes Into Any Downtime</h4>
           <ul class="seq-mini-list">
-            <li><strong>Zero idle days:</strong> Custom builds always include waiting on partner IT &amp; QA.<button class="cite" data-cite="13">13</button></li>
-            <li><strong>Shared status updates:</strong> Pull NestQuote + Harbrook deal updates into open wait windows (~$32k/mo).</li>
+            <li><strong>Opportunistic buffer:</strong> Custom builds often have idle gaps waiting on partner IT, sandbox access, or QA.<button class="cite" data-cite="13">13</button></li>
+            <li><strong>If downtime opens up:</strong> Pull in shared status updates (NestQuote + Harbrook, ~$32k/mo). If not, it ships right after Oct 29.</li>
           </ul>
         </div>
         <div class="seq-card">
@@ -1692,7 +1693,7 @@
         <div>
           <h3 class="sub-heading" style="margin:0;">Prioritized engineering backlog &amp; roadmap</h3>
           <p class="body-para" style="margin-top:6px;color:var(--muted-lead);">
-            Every ticket below is written as an engineer-ready GitHub Issue with scope, acceptance criteria, and tests—grounded in Clever’s ~2-week build baseline.<button class="cite" data-cite="21">21</button>
+            Every ticket below is written as an engineer-ready GitHub Issue with scope, acceptance criteria, and tests, grounded in Clever’s ~2-week build baseline.<button class="cite" data-cite="21">21</button>
           </p>
         </div>
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
@@ -1887,7 +1888,7 @@
               <a class="gh-id" href="https://github.com/kmeyer4864/pm-case-study/issues/15" target="_blank" rel="noopener">#15 ↗</a>
               <div>
                 <a class="rm-ticket-title" href="https://github.com/kmeyer4864/pm-case-study/issues/15" target="_blank" rel="noopener">Build self-serve partner payload validator &amp; AI spec onboarding kit</a>
-                <p class="rm-ticket-desc">Let incoming partners test payload fields, consent flags, and retries self-serve before engineering starts—cutting multi-week coordination back-and-forth.</p>
+                <p class="rm-ticket-desc">Let incoming partners test payload fields, consent flags, and retries self-serve before engineering starts, cutting multi-week coordination back-and-forth.</p>
               </div>
               <span class="rm-work-est">~4d</span>
             </div>
@@ -1919,80 +1920,15 @@
           <p class="team-win">Concierges stop double-calling active deals or dialing loan officers and get high-intent NestQuote alerts; Marketing gets a clean consent-ready landing page contract.</p>
         </div>
       </div>
-
-      <!-- Interactive Partner Valuation & Prioritization Calculator -->
-      <div class="calculator-frame" id="valuationCalc">
-        <span class="calc-badge">Interactive Calculator · Try Editing Any Field</span>
-        <h3 class="calc-title">Partner Valuation &amp; Prioritization Calculator</h3>
-        <p class="calc-sub">Use this tool to decide <strong>whether a new partner earns a custom integration</strong>—and <strong>which partner goes first</strong> when multiple partnerships compete for our one engineer. Click a real partner preset below or type your own numbers.<button class="cite" data-cite="17">17</button></p>
-
-        <div class="calc-formula-bar">
-          <span>Formula: <strong>Monthly Leads × Conversion % × Net Rev/Conversion</strong> (after partner fees) = <strong>Monthly Net Rev</strong></span>
-          <span>Priority rank: <strong>Monthly Net Rev ÷ Eng-Days</strong></span>
-        </div>
-
-        <div class="calc-grid">
-          <div class="calc-col">
-            <label class="calc-label" for="calcLeads">01 Monthly leads</label>
-            <div class="calc-input-box">
-              <input type="number" id="calcLeads" class="calc-input" value="250" min="0" />
-              <button class="cite" data-cite="18">18</button>
-            </div>
-            <span class="calc-note" id="noteLeads">Harbrook launch volume</span>
-          </div>
-          <div class="calc-col">
-            <label class="calc-label" for="calcConv">02 Conversion %</label>
-            <div class="calc-input-box">
-              <input type="number" id="calcConv" class="calc-input" value="22" min="0" max="100" step="0.5" />
-              <span class="calc-unit">%</span>
-            </div>
-            <span class="calc-note" id="noteConv">Pre-approved benchmark</span>
-          </div>
-          <div class="calc-col">
-            <label class="calc-label" for="calcRev">03 Net rev / conversion</label>
-            <div class="calc-input-box">
-              <span class="calc-unit">$</span>
-              <input type="number" id="calcRev" class="calc-input" value="4481" min="0" step="10" />
-              <button class="cite" data-cite="19">19</button>
-            </div>
-            <span class="calc-note" id="noteRev">After $150 fee + 33% dual mix</span>
-          </div>
-          <div class="calc-col">
-            <label class="calc-label" for="calcDays">04 Est. eng-days</label>
-            <div class="calc-input-box">
-              <input type="number" id="calcDays" class="calc-input" value="10" min="1" />
-              <span class="calc-unit">d</span>
-            </div>
-            <span class="calc-note" id="noteDays">Custom build + testing</span>
-          </div>
-        </div>
-
-        <div class="calc-output-row" id="calcOutputRow">
-          <div class="calc-metrics" id="calcMetrics">Monthly net rev $246,455 ($2.96M/yr) · $24,646 / eng-day</div>
-          <div class="verdict-tag" id="calcVerdict">TIER 1 — PRIORITY CUSTOM (≥ $150k/mo)</div>
-        </div>
-
-        <div class="calc-presets">
-          <span style="font-family:var(--font-mono);font-size:10px;color:var(--muted-nav);text-transform:uppercase;">Presets:</span>
-          <button type="button" class="preset-btn harbrook" data-preset="harbrook">Harbrook ($246k/mo)</button>
-          <button type="button" class="preset-btn" data-preset="keyrock">Keyrock ($1.69M/mo)</button>
-          <button type="button" class="preset-btn" data-preset="homebase">HomeBase ($317k/mo)</button>
-          <button type="button" class="preset-btn" data-preset="movemate">MoveMate ($189k/mo)</button>
-          <button type="button" class="preset-btn" data-preset="midtier">Mid-Tier ($79k/mo)</button>
-          <button type="button" class="preset-btn" data-preset="small">Small Partner ($12k/mo)</button>
-          <button type="button" class="preset-btn clear" data-preset="clear">Reset</button>
-        </div>
-
-        <div class="calc-tiers-ref">
-          <strong>Why the $50k/mo floor &amp; $150k/mo priority line (backed by Clever’s own partners):</strong> Today’s smallest custom-integrated partner is <strong>HomeBase ($317k/mo)</strong>, smallest named partner is <strong>MoveMate ($189k/mo)</strong>, and <em>all</em> unidentified small partners combined total only <strong>$72k/mo</strong> (~$10k–$20k/mo each). A 10-day custom build (~$8k–$10k loaded cost) pays back in ~1 week at <strong>$50k/mo ($600k/yr)</strong>—so <strong>≥ $150k/mo = Tier 1 Priority Custom</strong>, <strong>$50k–$149k/mo = Tier 2 Queue-Eligible Custom</strong> (ranked by net rev/eng-day behind higher-ROI work), and <strong>&lt; $50k/mo = Standard Endpoint Only</strong>.
-        </div>
-      </div>
+      <p class="body-para" style="margin-top:16px;font-size:12px;color:var(--muted-lead);">
+        Want to test how we score prospective partners against our $50k / $150k custom-integration cutoffs? <a href="#valuationCalc" style="color:var(--accent-blue);text-decoration:underline;">Try the Interactive Partner Calculator below the prototype ↓</a>
+      </p>
     </section>
 
     <!-- ══════════════════ 4. TRADE-OFFS, METRICS & RISKS ══════════════════ -->
     <section id="tradeoffs" class="editorial-section" data-sect>
       <p class="eyebrow">TRADE-OFFS, METRICS &amp; RISKS</p>
-      <h2 class="section-heading">Why this sequence wins—and how we measure success</h2>
+      <h2 class="section-heading">Why this sequence wins, and how we measure success</h2>
 
       <!-- Prominent, Digestible Success Metrics -->
       <h3 class="sub-heading" style="margin-top:24px;">How we measure success</h3>
@@ -2005,7 +1941,7 @@
         <div class="metric-card">
           <div class="scenario-kicker">Team Capacity Proof</div>
           <div class="metric-big">Every partner ≥ $50k/mo shipped on the same team</div>
-          <p class="metric-desc">Measured by the share of engineering time spent shipping high-value custom integrations vs. firefighting bugs—protected by our valuation framework.</p>
+          <p class="metric-desc">Measured by the share of engineering time spent shipping high-value custom integrations vs. firefighting bugs, protected by our valuation framework.</p>
         </div>
         <div class="metric-card auto">
           <div class="scenario-kicker" style="color:var(--accent-blue);">Automation &amp; Guardrails</div>
@@ -2025,12 +1961,12 @@
         <div class="tradeoff-card chosen">
           <div class="scenario-kicker" style="color:var(--accent-green);">Chosen · Hits Oct 29 Safely</div>
           <h4 class="scenario-title" style="margin-bottom:6px;">Day-1 Blockers + Fast-Follow</h4>
-          <p class="scenario-body">Ships only what blocks a compliant Oct 29 launch (~18–19d inside 19 weekdays), pulls shared status updates into partner wait windows, and fast-follows duplicate linking &amp; monitoring in November.</p>
+          <p class="scenario-body">Ships only what blocks a compliant Oct 29 launch (~18–19d inside 19 weekdays), pulls shared status updates into any partner wait windows, and fast-follows duplicate linking &amp; monitoring in November.</p>
         </div>
         <div class="tradeoff-card">
           <div class="scenario-kicker" style="color:#b91c1c;">Rejected · Misses Launch</div>
           <h4 class="scenario-title" style="margin-bottom:6px;">Fix Everything Before Harbrook</h4>
-          <p class="scenario-body" style="color:var(--muted-lead);">Rebuilding every rule, duplicate engine, and monitoring loop before starting Harbrook takes ~50+ eng-days—guaranteed to blow past Oct 29 and stall ~$246k/mo.</p>
+          <p class="scenario-body" style="color:var(--muted-lead);">Rebuilding every rule, duplicate engine, and monitoring loop before starting Harbrook takes ~50+ eng-days, guaranteed to blow past Oct 29 and stall ~$246k/mo.</p>
         </div>
       </div>
 
@@ -2042,7 +1978,7 @@
           <ul class="seq-mini-list">
             <li><strong>Force all partners onto standard API:</strong> Harbrook won’t change for 1 of 30 partners, and Brightside already broke on our standard API.<button class="cite" data-cite="24">24</button></li>
             <li><strong>Build config mappings before shared rules:</strong> Field renames are cheap; downstream compliance &amp; update gaps cost the money.</li>
-            <li><strong>Route ambiguous matches to Ops review:</strong> ~840 cases/mo crushes Ops’s ~2 hrs/wk budget—written defaults are required.<button class="cite" data-cite="20">20</button></li>
+            <li><strong>Route ambiguous matches to Ops review:</strong> ~840 cases/mo crushes Ops’s ~2 hrs/wk budget, so written defaults are required.<button class="cite" data-cite="20">20</button></li>
           </ul>
         </div>
         <div class="tradeoff-card">
@@ -2078,7 +2014,7 @@
         <div class="proto-box">
           <div class="scenario-kicker">Input Population · 44 Payloads</div>
           <p class="scenario-body" style="margin-top:6px;">
-            <strong>41 real payloads from Clever’s packet</strong> across all 5 active partners (Keyrock, NestQuote, Brightside, HomeBase v1/v2, MoveMate), Clever web pages (<code>cash-offer-v3</code>, <code>agent-match</code>), and Harbrook’s 3-referral test batch—plus <strong>3 labeled synthetic Harbrook retry/event payloads</strong>, checked against Clever’s live customer &amp; opt-out table.
+            <strong>41 real payloads from Clever’s packet</strong> across all 5 active partners (Keyrock, NestQuote, Brightside, HomeBase v1/v2, MoveMate), Clever web pages (<code>cash-offer-v3</code>, <code>agent-match</code>), and Harbrook’s 3-referral test batch, plus <strong>3 labeled synthetic Harbrook retry/event payloads</strong>, checked against Clever’s live customer &amp; opt-out table.
           </p>
         </div>
         <div class="proto-box before-bad">
@@ -2223,7 +2159,7 @@
                 <button type="button" class="run-btn" id="runSingleBtn">▶ Run Payload</button>
               </div>
               <textarea class="sandbox-editor" id="sandboxJson" spellcheck="false" aria-label="Editable raw JSON payload"></textarea>
-              <div class="sandbox-hint">Try editing any field live—change <code>phone</code> to <code>phone_number</code>, flip <code>text</code> or <code>tcpa_consent</code>, remove a phone, or switch Harbrook’s <code>purpose</code> to <code>"purchase_and_sale"</code>—then hit <strong>Run Payload</strong>.</div>
+              <div class="sandbox-hint">Try editing any field live (change <code>phone</code> to <code>phone_number</code>, flip <code>text</code> or <code>tcpa_consent</code>, remove a phone, or switch Harbrook’s <code>purpose</code> to <code>"purchase_and_sale"</code>), then hit <strong>Run Payload</strong>.</div>
             </div>
 
             <div class="sandbox-pane">
@@ -2278,6 +2214,74 @@
           </div>
         </div>
       </div>
+
+      <!-- Interactive Partner Valuation & Prioritization Calculator (placed cleanly below the Python run) -->
+      <div class="calculator-frame" id="valuationCalc" style="margin-top:44px;scroll-margin-top:84px;">
+        <span class="calc-badge">Interactive Calculator · Try Editing Any Field</span>
+        <h3 class="calc-title">Partner Valuation &amp; Prioritization Calculator</h3>
+        <p class="calc-sub">Use this tool to decide <strong>whether a new partner earns a custom integration</strong> and <strong>which partner goes first</strong> when multiple partnerships compete for our one engineer. Click a real partner preset below or type your own numbers.<button class="cite" data-cite="17">17</button></p>
+
+        <div class="calc-formula-bar">
+          <span>Formula: <strong>Monthly Leads × Conversion % × Net Rev/Conversion</strong> (after partner fees) = <strong>Monthly Net Rev</strong></span>
+          <span>Priority rank: <strong>Monthly Net Rev ÷ Eng-Days</strong></span>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-col">
+            <label class="calc-label" for="calcLeads">01 Monthly leads</label>
+            <div class="calc-input-box">
+              <input type="number" id="calcLeads" class="calc-input" value="250" min="0" />
+              <button class="cite" data-cite="18">18</button>
+            </div>
+            <span class="calc-note" id="noteLeads">Harbrook launch volume</span>
+          </div>
+          <div class="calc-col">
+            <label class="calc-label" for="calcConv">02 Conversion %</label>
+            <div class="calc-input-box">
+              <input type="number" id="calcConv" class="calc-input" value="22" min="0" max="100" step="0.5" />
+              <span class="calc-unit">%</span>
+            </div>
+            <span class="calc-note" id="noteConv">Pre-approved benchmark</span>
+          </div>
+          <div class="calc-col">
+            <label class="calc-label" for="calcRev">03 Net rev / conversion</label>
+            <div class="calc-input-box">
+              <span class="calc-unit">$</span>
+              <input type="number" id="calcRev" class="calc-input" value="4481" min="0" step="10" />
+              <button class="cite" data-cite="19">19</button>
+            </div>
+            <span class="calc-note" id="noteRev">After $150 fee + 33% dual mix</span>
+          </div>
+          <div class="calc-col">
+            <label class="calc-label" for="calcDays">04 Est. eng-days</label>
+            <div class="calc-input-box">
+              <input type="number" id="calcDays" class="calc-input" value="10" min="1" />
+              <span class="calc-unit">d</span>
+            </div>
+            <span class="calc-note" id="noteDays">Custom build + testing</span>
+          </div>
+        </div>
+
+        <div class="calc-output-row" id="calcOutputRow">
+          <div class="calc-metrics" id="calcMetrics">Monthly net rev $246,455 ($2.96M/yr) · $24,646 / eng-day</div>
+          <div class="verdict-tag" id="calcVerdict">TIER 1: PRIORITY CUSTOM (≥ $150k/mo)</div>
+        </div>
+
+        <div class="calc-presets">
+          <span style="font-family:var(--font-mono);font-size:10px;color:var(--muted-nav);text-transform:uppercase;">Presets:</span>
+          <button type="button" class="preset-btn harbrook" data-preset="harbrook">Harbrook ($246k/mo)</button>
+          <button type="button" class="preset-btn" data-preset="keyrock">Keyrock ($1.69M/mo)</button>
+          <button type="button" class="preset-btn" data-preset="homebase">HomeBase ($317k/mo)</button>
+          <button type="button" class="preset-btn" data-preset="movemate">MoveMate ($189k/mo)</button>
+          <button type="button" class="preset-btn" data-preset="midtier">Mid-Tier ($79k/mo)</button>
+          <button type="button" class="preset-btn" data-preset="small">Small Partner ($12k/mo)</button>
+          <button type="button" class="preset-btn clear" data-preset="clear">Reset</button>
+        </div>
+
+        <div class="calc-tiers-ref">
+          <strong>Why the $50k/mo floor &amp; $150k/mo priority line (backed by Clever’s own partners):</strong> Today’s smallest custom-integrated partner is <strong>HomeBase ($317k/mo)</strong>, smallest named partner is <strong>MoveMate ($189k/mo)</strong>, and <em>all</em> unidentified small partners combined total only <strong>$72k/mo</strong> (~$10k–$20k/mo each). A 10-day custom build (~$8k–$10k loaded cost) pays back in ~1 week at <strong>$50k/mo ($600k/yr)</strong>, so <strong>≥ $150k/mo = Tier 1 Priority Custom</strong>, <strong>$50k–$149k/mo = Tier 2 Queue-Eligible Custom</strong> (ranked by net rev/eng-day behind higher-ROI work), and <strong>&lt; $50k/mo = Standard Endpoint Only</strong>.
+        </div>
+      </div>
     </section>
 
     <!-- ══════════════════ 6. FOLLOW-ON OPPORTUNITY & TEAM SUPPORT ══════════════════ -->
@@ -2287,7 +2291,7 @@
 
       <div class="followon-box" style="margin-top:22px;">
         <p class="body-para" style="margin-top:0;">
-          Brightside leads are among Clever’s most valuable (~$420/lead), and ~90 arrive each business day while manual-dial capacity is ~60/day.<button class="cite" data-cite="26">26</button> This follow-on opportunity assumes <strong>neither Brightside nor TCPA/FCC law changes</strong>—and that <strong>taking lower-value dials (auto or manual) off home concierges’ plates frees capacity to work all 90 Brightside leads per day manually</strong>.
+          Brightside leads are among Clever’s most valuable (~$420/lead), and ~90 arrive each business day while manual-dial capacity is ~60/day.<button class="cite" data-cite="26">26</button> This follow-on opportunity assumes <strong>neither Brightside nor TCPA/FCC law changes</strong>, and that <strong>taking lower-value dials (auto or manual) off home concierges’ plates frees capacity to work all 90 Brightside leads per day manually</strong>.
         </p>
         <ul class="editorial-list" style="margin-top:14px;">
           <li><strong>1. Reserve human manual-dial capacity for Brightside:</strong> prioritize manual-dial slots so concierges can work all ~90 Brightside leads/day inside the 5-minute window instead of losing ~30/day to overflow.</li>
@@ -2353,7 +2357,7 @@
           <button type="button" id="openFirstCite">Citations 01–30 ↗</button>
         </div>
       </div>
-      <p class="colophon">© 2026 Keenan Meyer — Senior Product Manager Case Study · Built on the Oct 1, 2026 packet (Jul–Sep incident log + 44 payloads)</p>
+      <p class="colophon">© 2026 Keenan Meyer · Senior Product Manager Case Study · Built on the Oct 1, 2026 packet (Jul–Sep incident log + 44 payloads)</p>
     </div>
   </footer>
 </div>
@@ -2396,7 +2400,7 @@
     <div class="mbeats">
       <div class="mbeat">
         <b>0:00 – 0:30 · The Decision</b>
-        <span>Hit Harbrook’s Oct 29 launch by scoping pre-launch strictly to true Day-1 blockers (phone + email opt-outs, per-channel consent where our opt-out wins, additive Lead &amp; retry log, and Harbrook’s webhooks)—using partner wait windows to pull shared updates forward, and fast-following duplicate linking right after launch.</span>
+        <span>Hit Harbrook’s Oct 29 launch by scoping pre-launch strictly to true Day-1 blockers (phone + email opt-outs, per-channel consent where our opt-out wins, additive Lead &amp; retry log, and Harbrook’s webhooks). If any partner wait windows open up, pull shared updates forward; fast-follow duplicate linking right after launch.</span>
       </div>
       <div class="mbeat">
         <b>0:30 – 1:30 · Why I Made It</b>
@@ -2408,7 +2412,7 @@
       </div>
       <div class="mbeat">
         <b>2:15 – 3:00 · What Would Change My Mind</b>
-        <span>Two gates: Dev’s real estimate for Harbrook’s bespoke logic on Day 1, and our Friday Oct 16 checkpoint. If Harbrook runs over ~10–11 days or incidents eat capacity, trigger Plan B (2–3 week contractor or temporary extra engineer) so Oct 29 still holds—Day-1 opt-out and consent fixes never slip.</span>
+        <span>Two gates: Dev’s real estimate for Harbrook’s bespoke logic on Day 1, and our Friday Oct 16 checkpoint. If Harbrook runs over ~10–11 days or incidents eat capacity, trigger Plan B (2–3 week contractor or temporary extra engineer) so Oct 29 still holds. Day-1 opt-out and consent fixes never slip.</span>
       </div>
     </div>
     <p style="margin-top:16px;font-size:12.5px">To swap in the recorded video, paste your Loom embed URL into <code>LOOM_EMBED_URL</code> at the top of <code>assets/site.js</code>.</p>
@@ -2427,7 +2431,7 @@
     const resultsShell = document.getElementById("resultsShell");
     const systemsCard = document.getElementById("systemsLaunchCard");
     const systemsState = document.getElementById("systemsCardState");
-    const resultHashes = new Set(["#problem", "#plan", "#tradeoffs", "#prototype", "#follow-on"]);
+    const resultHashes = new Set(["#problem", "#plan", "#tradeoffs", "#prototype", "#valuationCalc", "#follow-on"]);
 
     function openResultsAndScroll(targetHash) {
       const wasOpen = resultsShell.classList.contains("is-open");
@@ -2513,7 +2517,7 @@
           math: "1. NestQuote: 340 leads ÷ 14d × 30.4d/mo = 738/mo\n   738 × $162/lead × 30% signal (est., 20–50%) × 90% capture = $32,293/mo ($22k–$54k)\n2. MoveMate: 112 leads ÷ 18d (mid-Aug→Sep 2) × 30.4d/mo = 189/mo\n   189 × $105/lead × 40% digital proxy (est.) × 90% capture = $7,150/mo\n3. HomeBase: 1,200/mo ÷ 30.4 × 3.3d (Sat Sep 5→Tue Sep 8) = 130.3 leads\n   130.3 × $264/lead × 60% late-email loss (est.) × 90% capture ÷ 3 mo = $6,190/mo\nTotal: $32.3k + $7.2k + $6.2k = $45,633/mo (~$45k/mo · ~$91k/mo at 2×)",
           assumptions: [
             "Judgment calls explicitly flagged: 30% recoverable signal on NestQuote re-sends (pre-approved buyers likely convert above 9% average, making 30% conservative), 40% digital-only proxy on MoveMate, 60% late-email loss on HomeBase, and 90% capture rate.",
-            "MoveMate caveat: 189/mo (~10.5%) exceeds MoveMate’s reported 6% failure rate (108/mo), and 5 of 6 sample MoveMate leads lack a zip needed for digital concierge—so $7.2k/mo is an upper-end estimate.",
+            "MoveMate caveat: 189/mo (~10.5%) exceeds MoveMate’s reported 6% failure rate (108/mo), and 5 of 6 sample MoveMate leads lack a zip needed for digital concierge, so $7.2k/mo is an upper-end estimate.",
             "Why we don’t quote the ~$332k/mo top-down ceiling: ~76% of NestQuote failures are status re-sends on active deals, and ~1 in 20 Keyrock leads are duplicates already being worked."
           ],
           meta: "Source: packet/5_incident_log.md · packet/6_numbers_and_current_state.md · incident-math.md",
@@ -2521,14 +2525,14 @@
         },
         "04": {
           title: "Two TCPA Compliance Breaches in 90 Days",
-          body: "Both logged compliance escalations were systemic intake failures—not one-off human errors—and statutory TCPA exposure accrues per call or text.",
+          body: "Both logged compliance escalations were systemic intake failures (not one-off human errors), and statutory TCPA exposure accrues per call or text.",
           quotes: [
             "<strong>Marcy Hale (Compliance, Aug 12):</strong> “A customer who opted out of all contact last year got a text yesterday. He came back through Keyrock with a different email address. How did this happen?”",
             "<strong>Marcy Hale (Compliance, Sep 15):</strong> “Brightside leads have been going to the autodialer all morning. Those members agreed to be contacted through their membership terms, which isn’t consent to autodial. Pulled them at 9:40. We need a rule.”"
           ],
           assumptions: [
             "Owen Pruitt (keyrock_05.json) replays the Aug 12 hole: same phone (602-555-0159) as opted-out C-413491, different email.",
-            "Brightside uses Clever’s standard JSON endpoint (/api/leads), which has no consent field—proving the current standard endpoint didn’t prevent our biggest compliance breach."
+            "Brightside uses Clever’s standard JSON endpoint (/api/leads), which has no consent field. That proves the current standard endpoint didn’t prevent our biggest compliance breach."
           ],
           meta: "Source: packet/5_incident_log.md (Aug 12 & Sep 15)",
           link: "#prototype", linkLabel: "See Owen Pruitt blocked in Prototype ↓"
@@ -2590,7 +2594,7 @@
             "<strong>Rachel Ng (Partnerships, 10:15 AM):</strong> “Heads up: they send that same format to all 30-some partners, so I’d expect getting them to change anything on their side to be slow. And we need to move quickly on this one.”"
           ],
           assumptions: [
-            "Harbrook pays/receives a flat $150 referral fee across 30+ referral partners—Clever is 1 of 30+, so waiting puts a ~$246k/mo launch at the bottom of another company’s roadmap."
+            "Harbrook pays a flat $150 referral fee across 30+ referral partners. Clever is 1 of 30+, so waiting puts a ~$246k/mo launch at the bottom of another company’s roadmap."
           ],
           meta: "Source: packet/4_slack_thread.md · Harbrook API Spec v3"
         },
@@ -2612,8 +2616,8 @@
           meta: "Source: packet/6_numbers_and_current_state.md + Sam Cho payload"
         },
         "12": {
-          title: "Keisha Grant — Harbrook Day-1 TCPA Proof",
-          body: "In Harbrook’s 3-referral test batch (harbrook_test_02.json), co-borrower Keisha Grant arrives with text: true and a consent certificate—while Clever’s customer record (C-391451) shows she opted out of Texts.",
+          title: "Keisha Grant: Harbrook Day-1 TCPA Proof",
+          body: "In Harbrook’s 3-referral test batch (harbrook_test_02.json), co-borrower Keisha Grant arrives with text: true and a consent certificate, while Clever’s customer record (C-391451) shows she opted out of Texts.",
           math: "Harbrook payload: consent = { call: true, text: true, certificate_url: ... }\nClever customers.csv (C-391451): opt_out = 'Texts'\nProposed rule: Clever opt-out ALWAYS beats partner consent → Call: Yes (if borrower unreachable), Text: BLOCKED",
           meta: "Source: packet/8_new_partner_spec/test_batch/harbrook_test_02.json · customers.csv",
           link: "#prototype", linkLabel: "See Keisha Grant decision ↓"
@@ -2631,7 +2635,7 @@
         },
         "15": {
           title: "Automated Incident → AI Research → Guarded Fix PR Loop",
-          body: "Same-day format/volume monitoring catches renames like HomeBase on payload #1. Retained raw payloads give an AI coding agent deterministic context to draft a regression test and fix PR—always requiring human engineering review.",
+          body: "Same-day format/volume monitoring catches renames like HomeBase on payload #1. Retained raw payloads give an AI coding agent deterministic context to draft a regression test and fix PR, always requiring human engineering review.",
           assumptions: [
             "Bare-minimum floor: instant awareness via daily digest with named owners.",
             "Hard CI safety rule: zero auto-merge on consent, opt-out, or billing logic."
@@ -2691,7 +2695,7 @@
         },
         "20": {
           title: "Why Human Review Queues Collapse (~840/mo vs. ~8.7 Ops hrs)",
-          body: "Flagging every ambiguous phone match and cross-partner duplicate for human review immediately exceeds Operations’ entire monthly intake budget—even before volume doubles.",
+          body: "Flagging every ambiguous phone match and cross-partner duplicate for human review immediately exceeds Operations’ entire monthly intake budget, even before volume doubles.",
           bars: [
             { label: "Total Ops intake budget (~2 hrs/wk)", val: "8.7 hrs/mo", pct: 31, cls: "green" },
             { label: "Manual queue today (~840 cases × 1 min)", val: "~14.0 hrs/mo", pct: 50, cls: "orange" },
@@ -2752,7 +2756,7 @@
           ],
           math: "Overflow share = (90 − 60) ÷ 90 = 1/3 (33.3%) of Brightside’s 2,000 leads/mo\nOverflow volume = 2,000 × 1/3 = 666.7 leads/mo (~670/mo)\nBrightside value/lead = 12% conv × $3,500 = $420/lead\nLow (5–30m late → 70% of normal = 30% loss): 666.7 × $420 × 30% = $84,000/mo\nHigh (>1 hr late → 40% of normal = 60% loss): 666.7 × $420 × 60% = $168,000/mo",
           assumptions: [
-            "FCC 2024 ruling classifies AI voice as ‘artificial voice’ under TCPA, requiring prior express written consent—so AI voice cannot call Brightside’s implied-consent leads directly, only lower-value express-consent leads (subject to Compliance sign-off) to free human concierges for Brightside.",
+            "FCC 2024 ruling classifies AI voice as ‘artificial voice’ under TCPA, requiring prior express written consent. That means AI voice cannot call Brightside’s implied-consent leads directly, only lower-value express-consent leads (subject to Compliance sign-off) to free human concierges for Brightside.",
             "Assumes $420/lead reflects the pre-Sep-15 <5-minute dial baseline."
           ],
           meta: "Source: packet/5_incident_log.md (Sep 15) · packet/6_numbers_and_current_state.md · incident-math.md"
@@ -2762,7 +2766,7 @@
           body: "Standard-library Python pipeline (prototype/, 1,311 lines incl. 20 passing unit/end-to-end tests) runs 41 real packet payloads + 3 synthetic Harbrook retry/event fixtures through the exact shared rules.",
           math: "44 payloads in → 45 auditable decisions (harbrook_test_02 has 2 consumer contacts):\n19 autodial + 7 manual + 5 digital + 12 linked/updated/idempotent + 1 suppressed + 1 ops exception = 45\nAlerts emitted: 9 live monitor alerts · Tests passing: 20 / 20",
           assumptions: [
-            "Honest boundary: proves rule logic, schema normalization, compliance precedence, and drift detection—does not prove production DB migration, live dialer webhooks, or load."
+            "Honest boundary: proves rule logic, schema normalization, compliance precedence, and drift detection. Does not prove production DB migration, live dialer webhooks, or load."
           ],
           meta: "Source: prototype/README.md · prototype/out/decisions.json"
         },
@@ -2942,9 +2946,9 @@
         metricsEl.textContent = `Monthly net rev $${monthly.toLocaleString()} (${annualStr}) · $${perDay.toLocaleString()} / eng-day`;
         verdictEl.className = "verdict-tag";
         if (monthly >= 150000 && perDay >= 15000) {
-          verdictEl.textContent = "TIER 1 — PRIORITY CUSTOM (≥ $150k/mo)";
+          verdictEl.textContent = "TIER 1: PRIORITY CUSTOM (≥ $150k/mo)";
         } else if (monthly >= 50000) {
-          verdictEl.textContent = "TIER 2 — QUEUE-ELIGIBLE CUSTOM ($50k–$149k/mo)";
+          verdictEl.textContent = "TIER 2: QUEUE-ELIGIBLE CUSTOM ($50k–$149k/mo)";
           verdictEl.classList.add("tier2");
         } else {
           verdictEl.textContent = "STANDARD ENDPOINT ONLY (< $50k/mo)";
