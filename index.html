@@ -3844,7 +3844,39 @@
       const runSingleBtn = document.getElementById("runSingleBtn");
       if (runSingleBtn) runSingleBtn.addEventListener("click", runSandbox);
       loadPreset("owen");
+
+      // Lightweight GoatCounter interaction milestones (safe no-op if blocked)
+      function trackEvent(path, title) {
+        try {
+          if (window.goatcounter && typeof window.goatcounter.count === "function") {
+            window.goatcounter.count({ path, title, event: true });
+          }
+        } catch (e) {}
+      }
+      const seenEvents = new Set();
+      function trackOnce(path, title) {
+        if (seenEvents.has(path)) return;
+        seenEvents.add(path);
+        trackEvent(path, title);
+      }
+      if (systemsCard) systemsCard.addEventListener("click", () => trackOnce("event/opened-case-study", "Opened Case Study"));
+      document.querySelectorAll("[data-open-results]").forEach((a) => {
+        a.addEventListener("click", () => trackOnce("event/opened-case-study", "Opened Case Study"));
+      });
+      const runAllTrack = document.getElementById("runAllBtn");
+      if (runAllTrack) runAllTrack.addEventListener("click", () => trackOnce("event/ran-prototype", "Ran 44-Lead Prototype"));
+      const revealTrack = document.getElementById("revealProtoDirect");
+      if (revealTrack) revealTrack.addEventListener("click", () => trackOnce("event/ran-prototype", "Ran 44-Lead Prototype"));
+      document.querySelectorAll("#resultsShell .cite").forEach((b) => {
+        b.addEventListener("click", () => trackOnce("event/opened-citation", "Opened Citation Drawer"));
+      });
+      document.querySelectorAll("#roadmapAccordion details.roadmap-phase").forEach((d) => {
+        d.addEventListener("toggle", () => { if (d.open) trackOnce("event/expanded-roadmap", "Expanded Roadmap Phase"); });
+      });
+      if (backToLoomBtn) backToLoomBtn.addEventListener("click", () => trackOnce("event/back-to-loom", "Clicked Back to Loom"));
+      if (gateWatchAnywayBtn) gateWatchAnywayBtn.addEventListener("click", () => trackOnce("event/loom-watch-anyway", "Clicked Watch Loom Early"));
   })();
 </script>
+<script data-goatcounter="https://kmeyer.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
