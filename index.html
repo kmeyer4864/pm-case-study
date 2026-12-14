@@ -47,37 +47,56 @@
       color: #FDE68A;
     }
 
-    /* Hero Loom context badge + Bottom Back-to-Loom CTA */
-    .vid.studio .st-top {
-      right: 22px;
-      justify-content: space-between;
-      gap: 10px;
+    /* Hero Loom live embed + context-gate shield + floating tag */
+    .vid.studio {
+      width: min(764px, 88vw, calc((100svh - 450px) * 1.7778));
+      min-width: min(88vw, 480px);
     }
-    .vid.studio .st-pill {
-      white-space: nowrap;
+    .vid.studio.has-embed:hover {
+      transform: none;
     }
-    .st-hint-pill {
+    .vid.studio .loom-gate-shield {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      cursor: pointer;
+      background: linear-gradient(180deg, rgba(15, 23, 34, 0.04) 0%, rgba(15, 23, 34, 0.14) 100%);
+      transition: opacity 220ms ease;
+    }
+    .vid.studio.is-unlocked .loom-gate-shield {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .vid.studio .st-hint-pill {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      z-index: 4;
       font-family: 'Poppins', -apple-system, sans-serif;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.88);
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 4px 11px;
+      color: #ffffff;
+      background: rgba(15, 23, 34, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 6px 13px;
       border-radius: 999px;
-      backdrop-filter: blur(6px);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
       white-space: nowrap;
-      transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
+      pointer-events: none;
+      transition: background 200ms ease, color 200ms ease, border-color 200ms ease, opacity 200ms ease;
     }
-    .st-hint-pill.is-ready {
-      background: rgba(0, 179, 115, 0.22);
-      border-color: rgba(0, 179, 115, 0.55);
-      color: #a7f3d0;
+    .vid.studio .st-hint-pill.is-ready {
+      background: rgba(6, 78, 59, 0.92);
+      border-color: rgba(52, 211, 153, 0.6);
+      color: #d1fae5;
+    }
+    .vid.studio.is-unlocked:hover .st-hint-pill.is-ready {
+      opacity: 0;
     }
     @media (max-width: 600px) {
-      .vid.studio .st-top { left: 12px; right: 12px; top: 10px; gap: 6px; }
-      .vid.studio .st-pill { font-size: 9px; padding: 3px 8px; letter-spacing: 0.08em; }
-      .st-hint-pill { font-size: 9.5px; padding: 3px 8px; }
+      .vid.studio { min-width: 0; width: 92vw; }
+      .vid.studio .st-hint-pill { right: 10px; bottom: 10px; font-size: 10px; padding: 4px 10px; }
     }
     .modal-box {
       max-height: 90vh;

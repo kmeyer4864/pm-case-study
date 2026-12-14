@@ -40,16 +40,34 @@
     a.setAttribute('href', base + sep + 'name=' + encodeURIComponent(resolvedName) + hash);
   });
 
-  /* ---------- Loom slot hydration (context-gated until reader scrolls the case study) ---------- */
+  /* ---------- Loom slot hydration (real Loom shown immediately; click-gated until reader scrolls) ---------- */
   var loomUnlocked = false;
+
+  function mountLiveLoomSlots() {
+    if (!LOOM_EMBED_URL) return;
+    document.querySelectorAll('[data-loom-slot]').forEach(function (slot) {
+      if (slot.dataset.mounted === '1') return;
+      slot.dataset.mounted = '1';
+      slot.classList.add('has-embed');
+      slot.innerHTML =
+        '<iframe class="loom-frame" src="' + LOOM_EMBED_URL + '" allowfullscreen allow="autoplay; fullscreen; picture-in-picture" title="3-minute Loom walkthrough"></iframe>' +
+        '<div class="loom-gate-shield" data-loom-shield aria-label="Loom walkthrough (best watched after reading)"></div>' +
+        '<span class="st-hint-pill" data-loom-badge>Best watched after reading ↓</span>';
+      var shield = slot.querySelector('[data-loom-shield]');
+      if (shield) {
+        shield.addEventListener('click', function (e) {
+          e.stopPropagation();
+          handleLoomClick();
+        });
+      }
+    });
+  }
 
   function launchLoomDirectly() {
     if (LOOM_EMBED_URL) {
+      mountLiveLoomSlots();
       document.querySelectorAll('[data-loom-slot]').forEach(function (slot) {
-        if (!slot.classList.contains('live')) {
-          slot.classList.add('live');
-          slot.innerHTML = '<iframe class="loom-frame" src="' + LOOM_EMBED_URL + '" allowfullscreen allow="autoplay; fullscreen; picture-in-picture" title="3-minute Loom walkthrough"></iframe>';
-        }
+        slot.classList.add('is-unlocked');
       });
     } else {
       var modal = document.getElementById('loomModal');
@@ -63,15 +81,10 @@
       el.textContent = '✓ Ready to watch';
       el.classList.add('is-ready');
     });
-    if (LOOM_EMBED_URL) {
-      document.querySelectorAll('[data-loom-slot]').forEach(function (slot) {
-        if (!slot.classList.contains('live')) {
-          slot.classList.add('live');
-          slot.innerHTML = '<iframe class="loom-frame" src="' + LOOM_EMBED_URL + '" allowfullscreen allow="autoplay; fullscreen; picture-in-picture" title="3-minute Loom walkthrough"></iframe>';
-        }
-      });
-    }
-    if (autoLaunch) launchLoomDirectly();
+    document.querySelectorAll('[data-loom-slot]').forEach(function (slot) {
+      slot.classList.add('is-unlocked');
+    });
+    if (autoLaunch && !LOOM_EMBED_URL) launchLoomDirectly();
   }
 
   window.KEEN.unlockLoom = unlockLoom;
@@ -87,14 +100,16 @@
     }
   }
 
+  mountLiveLoomSlots();
+
   document.querySelectorAll('[data-loom-slot]').forEach(function (slot) {
     slot.addEventListener('click', function () {
-      if (slot.classList.contains('live')) return;
+      if (loomUnlocked && LOOM_EMBED_URL) return;
       handleLoomClick();
     });
     slot.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') {
-        if (slot.classList.contains('live')) return;
+        if (loomUnlocked && LOOM_EMBED_URL) return;
         e.preventDefault();
         handleLoomClick();
       }
