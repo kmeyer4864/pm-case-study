@@ -4,11 +4,9 @@
   'use strict';
 
   /* ============================================================
-     LOOM CONFIGURATION — paste your Loom embed URL here later:
-     e.g. "https://www.loom.com/embed/YOUR_VIDEO_ID"
-     Every Loom slot on Overview & Systems updates automatically.
+     LOOM CONFIGURATION — embedded Loom walkthrough URL
      ============================================================ */
-  var LOOM_EMBED_URL = '';
+  var LOOM_EMBED_URL = 'https://www.loom.com/embed/c41e73315c6f417eb8bb08e67d73591c';
 
   /* ---------- URL params: ?name=Luke ---------- */
   var qs = new URLSearchParams(location.search);
