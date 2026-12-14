@@ -1,37 +1,45 @@
-# Phase 1 intake pipeline (prototype)
+# Shared Lead Intake Pipeline (Reference Prototype)
 
-Runs every payload in the packet through the phase-1 plan (decision-log 029) and a silent-failure monitor (032).
+Zero-dependency Python 3.9+ reference implementation that runs every payload in the case study packet through the proposed shared intake layer and silent-failure drift monitor.
 
-    python3 -I run.py ../packet                      # writes out/report.html + out/decisions.json
-    python3 -I tests/test_pipeline.py ../packet      # 20 tests
+```bash
+python3 -I run.py <path-to-packet>                  # writes out/report.html + out/decisions.json
+python3 -I tests/test_pipeline.py <path-to-packet>  # 20 automated tests
+```
 
-Python 3.9+, standard library only.
+## Module map
 
-| File | What it does | Fix list |
+| File | What it does | Related GitHub Issues |
 | --- | --- | --- |
-| `intake/adapters.py` | Raw payload → one standard lead. Simple partners are a field-alias **config** (`MAPPINGS`), not code; only NestQuote, MoveMate and Harbrook need logic | F9 (preview), F10 |
-| `intake/normalize.py` | Phones (extensions, +1), emails, zips, prices ("$300,000", "400-450k", ranges), buy/sell wording | — |
-| `intake/rules.py` | Identity: email, then phone; phone matches link and flag, never silently merge. Per-channel eligibility: our opt-outs always win | F1, F2, F8 (partial) |
-| `intake/ledger.py` | Updates vs new leads, idempotent retries, duplicates **linked not dropped**, partner credit + fee recorded, one call per person | F4, F6, F7 (partial) |
-| `intake/monitor.py` | Format drift vs each source's baseline, not-dialable share, pages without consent capture, capacity | F3 |
-| `intake/report.py` | One HTML page: today's rules vs this pipeline, alerts, source health, every decision with reasons | — |
+| `intake/adapters.py` | Normalizes raw partner and web payloads into one standard lead shape. Simple field-alias partners are config (`MAPPINGS`), while NestQuote, MoveMate, and Harbrook use dedicated adapters. | `#2`, `#5`, `#14` |
+| `intake/normalize.py` | Normalizes phones (extensions, `+1`), emails, zip codes, price strings (`"$300,000"`, `"400-450k"`, ranges), and buy/sell intent wording. | `#1`, `#3` |
+| `intake/rules.py` | Identity matching (email, then phone; household phone matches link without silently merging) and per-channel eligibility where Clever opt-outs always override partner consent flags. | `#3`, `#4`, `#10` |
+| `intake/ledger.py` | Routes status updates vs. new leads, deduplicates retries idempotently, links duplicates instead of dropping them, logs partner credit/fee attribution, and enforces one call per person. | `#1`, `#6`, `#9` |
+| `intake/monitor.py` | Detects schema drift on payload #1 against each source's baseline, flags high not-dialable shares, catches landing pages missing consent capture, and tracks manual-dial capacity. | `#11`, `#13` |
+| `intake/report.py` | Generates a standalone HTML report (`out/report.html`) comparing today's rules vs. the proposed pipeline, plus all alerts, source health, and auditable decisions with reasons. | `#1`, `#11` |
 
-**Synthetic inputs (labeled):** two Harbrook events (`fixtures/harbrook_events_SYNTHETIC.json`, shaped on the spec's example) and one Harbrook referral retry (`run.py`). The packet has no events, and retries are in the spec.
+## Synthetic test fixtures (explicitly labeled)
 
-**Assumptions: only the ones we had to make** (decision-log 034). Everything else follows a rule stated in the packet.
+- `fixtures/harbrook_events_SYNTHETIC.json` — Two synthetic Harbrook follow-up events shaped on Harbrook's API v3 spec, plus one synthetic referral retry in `run.py` (since the raw packet includes Harbrook's 3 initial referrals but no follow-up event or retry payloads).
 
-| Rule in the code | Basis |
+## Explicit rule assumptions
+
+Everything else follows a rule directly stated in the packet; only the boundary conditions below required explicit product judgment:
+
+| Rule in prototype | Basis |
 | --- | --- |
-| Implied consent (Brightside) → manual dial only | Packet §6 + Sep 15 incident |
-| No consent field (e.g. landing pages) → not call-eligible | Packet §6: call-eligible needs consent Yes or Implied |
-| A partner consent certificate counts for texting | Packet §7: "consent to text, or a consent certificate" |
-| Duplicates aren't paid | Packet §6 fee rule; Harbrook flagged, since its terms don't say |
-| Location match for duplicates = zip (or seller address) | Today's duplicate rule, minus the 180-day cutoff for *active* deals (the fix) |
-| Partner credit on a cross-partner match | **Not decided.** Facts recorded (who sent first, whose deal is active); marked pending Partnerships' rule |
-| Phone matches a different person | **Not decided.** Linked and flagged for review, including that person's opt-out status |
-| A buyer with an active buy deal in another zip | **Not decided.** Flagged "same transaction?" for review |
-| Explicit `text: false` beats a certificate | Reading of Harbrook's own per-channel data, not an assumption |
-| `tcpa_consent: Y` / `tcpa: true` / `call_consent=yes` → consent Yes | **Assumption (reading):** a partner's TCPA flag means consent recorded as Yes |
-| Resubmission window 24 h; one call per person within 10 min | **Tunable parameters**, not policy |
+| Implied consent (Brightside) → manual dial only | Packet §6 + Sep 15 compliance incident |
+| No consent field (e.g. `cash-offer-v3`) → not call-eligible | Packet §6: call-eligible requires consent recorded as Yes or Implied |
+| Partner consent certificate satisfies texting consent | Packet §7: "consent to text, or a consent certificate" |
+| Explicit `text: false` overrides a certificate | Direct reading of Harbrook's per-channel consent schema |
+| Duplicates are not paid a second $150 fee | Packet §6 fee rule (Harbrook flagged for confirmation where terms are silent) |
+| Duplicate location match = zip (or seller address) | Existing duplicate rule, removing the 180-day cutoff for *active* deals |
+| Partner credit on cross-partner match | **Logged for policy:** records who sent first and whose deal is active |
+| Phone match to a different household person | **Linked, never auto-merged:** preserves separate people and checks opt-out status |
+| Buyer with active buy deal in another zip | Flagged for context rather than silently dropped |
+| `tcpa_consent: Y` / `tcpa: true` / `call_consent=yes` → Yes | Partner TCPA consent flag treated as recorded express consent |
+| Resubmission merge window `24h`; rapid multi-submit `10m` | Tunable operational parameters |
 
-**Not built:** HTTP endpoints, a database, real alert delivery, the geocoder, MoveMate intent inference.
+## Intentionally out of scope for the prototype
+
+Live HTTP/webhook servers, persistent database migrations, alert delivery integrations (Slack/PagerDuty), geocoding service calls, and NLP intent inference on free-text MoveMate notes.

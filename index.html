@@ -2910,7 +2910,7 @@
       });
     }
 
-    // Auto-open if landing directly on a case-study hash (e.g. from systems.html / pipeline.html / thinking.html redirects)
+    // Auto-open if landing directly on a case-study section hash
     if (window.location.hash && resultHashes.has(window.location.hash)) {
       openResultsAndScroll(window.location.hash);
     }
@@ -3844,13 +3844,6 @@
       const runSingleBtn = document.getElementById("runSingleBtn");
       if (runSingleBtn) runSingleBtn.addEventListener("click", runSandbox);
       loadPreset("owen");
-
-      // Local-only click-to-comment review mode (?review=1 on localhost)
-      if (new URLSearchParams(window.location.search).get("review") === "1") {
-        const s = document.createElement("script");
-        s.src = "assets/review-mode.js";
-        document.body.appendChild(s);
-      }
   })();
 </script>
 </body>
